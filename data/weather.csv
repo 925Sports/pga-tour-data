@@ -1,52 +1,52 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: Albany | Updated: 11/27/2026, 6:55:18 PM",,,,,,,,,,,
+Hero World Challenge – Hourly Weather Forecast,,,,,,,,,,,
+"Location: Albany | Updated: 11/29/2026, 2:55:19 AM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
-Fri Nov 27,12:00 AM,69.4,71,0,0,Clear,4.2,7.4,NW,0,72
-Fri Nov 27,1:00 AM,68.9,70.8,0,0,Clear,3.8,8.7,WNW,3,74
-Fri Nov 27,2:00 AM,68.7,71.1,0,0,Clear,1.6,6.5,WNW,5,72
-Fri Nov 27,3:00 AM,68.2,69.4,0,0,Clear,3.5,6.7,NNW,0,70
-Fri Nov 27,4:00 AM,67.7,69.7,0,0,Clear,2,5.4,NNW,0,73
-Fri Nov 27,5:00 AM,67.2,69.3,0,0,Clear,2.3,4.9,NW,3,75
-Fri Nov 27,6:00 AM,67.4,69.2,0,0,Clear,2.9,5.1,NW,18,74
-Fri Nov 27,7:00 AM,67.6,69.5,0,0,Clear,2.2,4,NNW,8,73
-Fri Nov 27,8:00 AM,71.1,74.9,0,0,Clear,3.7,5.1,NNW,0,80
-Fri Nov 27,9:00 AM,75.5,79.6,0,0,Overcast,4.3,6.5,NNW,100,72
-Fri Nov 27,10:00 AM,76.5,80.2,0,0,Mainly Clear,4.1,4.7,NW,20,67
-Fri Nov 27,11:00 AM,77.1,81.4,0,0,Overcast,5.8,6.5,NW,100,68
-Fri Nov 27,12:00 PM,77.2,80.7,0,0,Mainly Clear,7.6,9.4,NW,25,69
-Fri Nov 27,1:00 PM,76.9,80,0,0,Clear,9.3,12.5,NW,15,68
-Fri Nov 27,2:00 PM,76.9,79.7,0,0,Mainly Clear,7.7,10.3,NW,45,66
-Fri Nov 27,3:00 PM,76,77.8,1,0,Mainly Clear,8.2,10.7,NNW,46,68
-Fri Nov 27,4:00 PM,74.5,77.4,1,0,Overcast,6.5,10.7,NNW,96,73
-Fri Nov 27,5:00 PM,72.7,76.5,1,0,Overcast,4.6,9.8,N,98,78
-Fri Nov 27,6:00 PM,70.8,74.1,1,0,Partly Cloudy,5.1,12.3,NNW,65,81
-Fri Nov 27,7:00 PM,70.3,73.6,1,0,Overcast,4.8,12.3,NNW,100,82
-Fri Nov 27,8:00 PM,69.8,72.7,1,0,Overcast,4.9,11.6,NNW,100,81
-Fri Nov 27,9:00 PM,69.4,71.8,1,0,Overcast,5.2,10.5,NNW,100,80
-Fri Nov 27,10:00 PM,69.1,71.4,1,0,Overcast,5,9.2,NNW,100,79
-Fri Nov 27,11:00 PM,68.7,70.8,1,0,Overcast,5.2,9.4,NNW,100,80
-Sat Nov 28,12:00 AM,68.4,70.7,1,0,Overcast,5,9.2,NNW,100,81
-Sat Nov 28,1:00 AM,68.1,70.2,1,0,Overcast,5.1,10.5,NNW,100,81
-Sat Nov 28,2:00 AM,67.9,69.7,1,0,Overcast,5.1,10.3,NNW,100,80
-Sat Nov 28,3:00 AM,67.8,69.4,1,0,Overcast,5.4,10.3,NNW,100,80
-Sat Nov 28,4:00 AM,67.7,69.1,1,0,Overcast,5.5,11.4,NNW,100,79
-Sat Nov 28,5:00 AM,67.6,69.1,1,0,Overcast,4.8,9.6,NNW,100,78
-Sat Nov 28,6:00 AM,67.4,68.7,1,0,Overcast,5.2,10.1,NNW,100,78
-Sat Nov 28,7:00 AM,67.7,69.2,1,0,Overcast,4.2,7.4,NNW,100,76
-Sat Nov 28,8:00 AM,70.1,73.2,1,0,Overcast,4,8.7,NNW,100,79
-Sat Nov 28,9:00 AM,73.8,77.2,1,0,Overcast,4.7,8.3,NNW,100,73
-Sat Nov 28,10:00 AM,75.2,78,1,0,Overcast,5,6.7,N,100,67
-Sat Nov 28,11:00 AM,75.7,78.2,2,0,Overcast,6.1,7.2,NNW,100,66
-Sat Nov 28,12:00 PM,75.7,78.7,2,0,Overcast,5.8,7.2,N,100,69
-Sat Nov 28,1:00 PM,75.7,79.1,2,0,Overcast,5.7,7.2,N,100,71
-Sat Nov 28,2:00 PM,75.6,78.9,2,0,Overcast,5.8,7.2,N,100,71
-Sat Nov 28,3:00 PM,75.2,78.3,3,0,Overcast,5.8,7.4,N,100,71
-Sat Nov 28,4:00 PM,74.3,77.9,3,0,Overcast,4.9,7.4,NNE,100,74
-Sat Nov 28,5:00 PM,72.5,77,3,0,Overcast,4.1,8.7,N,100,81
-Sat Nov 28,6:00 PM,70.8,74.4,3,0,Overcast,4.7,10.1,NNE,100,82
-Sat Nov 28,7:00 PM,70.3,73.9,4,0,Overcast,4.1,9.2,NNE,100,82
-Sat Nov 28,8:00 PM,69.9,73.2,4,0,Overcast,4.5,10.3,NNE,100,82
-Sat Nov 28,9:00 PM,69.5,72.8,4,0,Overcast,4.5,9.8,NE,100,84
-Sat Nov 28,10:00 PM,69.4,72.7,3,0,Overcast,4.3,8.9,NE,100,83
-Sat Nov 28,11:00 PM,69,71.9,3,0,Overcast,4.8,9.4,ENE,100,83
+Sun Nov 29,12:00 AM,67.7,71.1,0,0,Partly Cloudy,3.8,11.2,NE,51,88
+Sun Nov 29,1:00 AM,67.7,71,0,0,Mainly Clear,3.9,9.8,NE,44,87
+Sun Nov 29,2:00 AM,67.8,71.3,0,0,Overcast,3.4,9.2,ENE,98,87
+Sun Nov 29,3:00 AM,67.8,70.5,0,0,Overcast,4.7,10.5,ENE,100,85
+Sun Nov 29,4:00 AM,68,70.7,0,0,Overcast,5.1,11.6,ENE,100,86
+Sun Nov 29,5:00 AM,68.1,71,1,0,Overcast,5,11.4,NE,100,86
+Sun Nov 29,6:00 AM,68.9,72,1,0,Overcast,5.5,13.6,ENE,100,87
+Sun Nov 29,7:00 AM,69.7,73.2,1,0,Overcast,5.1,12.3,ENE,100,86
+Sun Nov 29,8:00 AM,73,79.7,1,0,Overcast,3.6,10.7,NNE,100,92
+Sun Nov 29,9:00 AM,77.9,86.2,1,0,Overcast,4.6,9.4,ENE,100,88
+Sun Nov 29,10:00 AM,79.7,87.5,1,0,Overcast,6.3,9.8,ENE,100,84
+Sun Nov 29,11:00 AM,80.1,87.1,2,0,Overcast,7.3,9.8,E,100,81
+Sun Nov 29,12:00 PM,80.6,87.7,3,0,Overcast,7.9,10.7,ENE,100,81
+Sun Nov 29,1:00 PM,81.5,89.7,11,0,Overcast,8.6,11,E,100,82
+Sun Nov 29,2:00 PM,80.3,87.4,14,0,Overcast,8.9,13,E,100,84
+Sun Nov 29,3:00 PM,78.3,86,13,0,Overcast,8.1,15.9,ENE,100,91
+Sun Nov 29,4:00 PM,78.7,87.5,3,0,Overcast,5.6,11.9,E,100,90
+Sun Nov 29,5:00 PM,77.6,85.1,7,0,Overcast,6.7,13.2,SE,100,89
+Sun Nov 29,6:00 PM,76.8,84.4,2,0,Overcast,6.6,15.2,SE,100,92
+Sun Nov 29,7:00 PM,77.1,84.1,2,0,Overcast,7.8,14.8,SE,100,90
+Sun Nov 29,8:00 PM,77,83.8,3,0,Overcast,7.8,15.4,SE,100,90
+Sun Nov 29,9:00 PM,76.9,83.8,2,0,Overcast,6.9,12.3,SSE,100,89
+Sun Nov 29,10:00 PM,76.6,83.3,1,0,Overcast,6.7,11.6,SSE,100,88
+Sun Nov 29,11:00 PM,76.1,82.8,1,0,Overcast,6.2,10.7,SSE,100,88
+Mon Nov 30,12:00 AM,75.7,81.8,1,0,Overcast,6.1,11.4,SSE,100,86
+Mon Nov 30,1:00 AM,75.5,81.4,1,0,Overcast,6.3,12.1,SSE,100,86
+Mon Nov 30,2:00 AM,75.2,81.1,4,0,Overcast,6.5,12.1,SSE,100,87
+Mon Nov 30,3:00 AM,75.4,81.1,24,0,Overcast,7,13,SSE,100,87
+Mon Nov 30,4:00 AM,75.6,81.1,19,0,Overcast,7.8,15,SSE,100,87
+Mon Nov 30,5:00 AM,75.8,81.1,1,0,Overcast,8.4,15.9,SSE,99,87
+Mon Nov 30,6:00 AM,75.9,81.4,2,0,Overcast,8.1,14.8,SSE,100,87
+Mon Nov 30,7:00 AM,76.2,81,1,0,Overcast,9.8,16.6,SSE,100,86
+Mon Nov 30,8:00 AM,78.4,84.5,5,0,Overcast,10.5,17.2,SSE,100,88
+Mon Nov 30,9:00 AM,80.1,87.7,2,0,Overcast,9.4,15.9,SSE,100,88
+Mon Nov 30,10:00 AM,80.8,87,1,0,Overcast,11.8,16.8,SSE,100,84
+Mon Nov 30,11:00 AM,81.2,88.6,1,0,Overcast,11.3,16.8,SSE,100,86
+Mon Nov 30,12:00 PM,81,87.9,1,0,Overcast,10.5,15.7,S,100,84
+Mon Nov 30,1:00 PM,81.3,89.1,0,0,Overcast,9.2,13.9,S,100,85
+Mon Nov 30,2:00 PM,81.3,89.9,0,0,Overcast,7.2,12.3,S,100,85
+Mon Nov 30,3:00 PM,80.9,89.2,0,0,Overcast,6.9,11.2,SSE,99,84
+Mon Nov 30,4:00 PM,80.1,87.7,1,0,Overcast,8.6,13,SSE,100,86
+Mon Nov 30,5:00 PM,78.4,84.8,1,0,Overcast,8.5,14.5,SSE,96,85
+Mon Nov 30,6:00 PM,77.4,84.1,1,0,Overcast,7.4,12.5,SSE,99,87
+Mon Nov 30,7:00 PM,77,84,1,0,Overcast,6.8,11.2,SSE,100,88
+Mon Nov 30,8:00 PM,77,84.1,2,0,Overcast,6.7,11.6,SSE,100,89
+Mon Nov 30,9:00 PM,76.7,83.6,2,0,Overcast,6.8,11.9,SSE,100,89
+Mon Nov 30,10:00 PM,76.3,83.6,2,0,Overcast,4.9,8.9,SSE,100,88
+Mon Nov 30,11:00 PM,76.1,83.1,2,0,Overcast,5.2,8.7,SSE,100,88
