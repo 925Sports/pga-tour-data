@@ -1,5 +1,5 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: Albany | Updated: 11/30/2026, 12:55:20 PM",,,,,,,,,,,
+Hero World Challenge – Hourly Weather Forecast,,,,,,,,,,,
+"Location: Albany | Updated: 11/30/2026, 2:55:18 PM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
 Mon Nov 30,12:00 AM,75.4,81.6,0,0,Clear,6,12.8,SE,2,87
@@ -15,38 +15,38 @@ Mon Nov 30,9:00 AM,80,89.1,3,0,Partly Cloudy,6.9,12.1,ESE,51,90
 Mon Nov 30,10:00 AM,81,88.4,0,0,Overcast,8.7,14.8,SSE,99,83
 Mon Nov 30,11:00 AM,81.8,89,0,0,Mainly Clear,10.5,16.8,SSE,32,80
 Mon Nov 30,12:00 PM,81.7,90.8,0,0,Clear,9.6,17,SSE,10,84
-Mon Nov 30,1:00 PM,81.4,90,0,0,Overcast,9.3,16.1,SSE,100,83
-Mon Nov 30,2:00 PM,80.9,89.5,0,0,Overcast,9.1,16.3,SSE,100,86
-Mon Nov 30,3:00 PM,80.5,88.4,0,0,Overcast,8.7,15,SSE,100,87
-Mon Nov 30,4:00 PM,80,88.6,0,0,Overcast,7.1,13.9,SE,100,88
-Mon Nov 30,5:00 PM,78.4,87.4,0,0,Overcast,5.1,12.3,SE,100,91
-Mon Nov 30,6:00 PM,77,85.8,0,0,Overcast,3.5,9.4,ESE,100,91
-Mon Nov 30,7:00 PM,76,84.3,1,0,Overcast,2.9,7.2,E,100,90
-Mon Nov 30,8:00 PM,75.9,83,1,0,Overcast,6.4,12.1,ESE,100,92
-Mon Nov 30,9:00 PM,75.6,83.4,1,0,Overcast,4.1,10.1,ESE,100,91
-Mon Nov 30,10:00 PM,75,82.2,2,0,Overcast,4.3,8.7,ESE,100,90
-Mon Nov 30,11:00 PM,75,81.8,3,0,Overcast,5.1,8.7,SE,100,90
-Tue Dec 1,12:00 AM,75,81.9,2,0,Overcast,4.8,9.2,SE,100,90
-Tue Dec 1,1:00 AM,74.5,81.3,4,0,Partly Cloudy,5.2,8.5,ESE,68,91
-Tue Dec 1,2:00 AM,74.4,80.9,9,0,Overcast,5.3,8.9,ESE,100,90
-Tue Dec 1,3:00 AM,74.1,80.3,3,0,Overcast,6.3,10.5,E,100,92
-Tue Dec 1,4:00 AM,73.6,79.5,0,0,Overcast,4,8.1,E,100,86
-Tue Dec 1,5:00 AM,73.8,79.7,0,0,Overcast,5.1,8.7,ESE,100,88
-Tue Dec 1,6:00 AM,74.3,79.7,0,0,Overcast,6.6,10.5,SE,100,87
-Tue Dec 1,7:00 AM,74.4,80.2,0,0,Overcast,5.7,10.1,SE,100,87
-Tue Dec 1,8:00 AM,77.5,83.8,2,0,Overcast,8.3,14.1,SE,100,87
-Tue Dec 1,9:00 AM,79.4,86.5,0,0,Overcast,9.1,15.2,SE,100,87
-Tue Dec 1,10:00 AM,80.1,87.2,0,0,Overcast,9.2,14.8,SE,100,85
-Tue Dec 1,11:00 AM,80.5,88.2,0,0,Overcast,7.8,12.8,SSE,100,84
-Tue Dec 1,12:00 PM,80.6,88.4,0,0,Overcast,7.3,10.3,SSE,100,83
-Tue Dec 1,1:00 PM,80.7,89.6,0,0,Overcast,5.5,9.2,S,100,83
-Tue Dec 1,2:00 PM,80.5,89.3,3,0,Overcast,4.5,8.5,S,100,83
-Tue Dec 1,3:00 PM,80.3,89.3,2,0,Overcast,3.3,6.7,S,100,82
-Tue Dec 1,4:00 PM,79.7,88.5,2,0,Overcast,2.7,5.6,SSE,100,81
-Tue Dec 1,5:00 PM,78.2,87.3,1,0,Overcast,2.2,4.7,ESE,100,86
-Tue Dec 1,6:00 PM,76.3,84.4,1,0,Overcast,2.7,4.3,ENE,100,87
-Tue Dec 1,7:00 PM,75.2,82.3,1,0,Overcast,3.8,4.7,ENE,100,88
-Tue Dec 1,8:00 PM,74.2,80.9,1,0,Overcast,4.3,4.9,NE,100,90
-Tue Dec 1,9:00 PM,73.5,80.1,1,0,Overcast,4,5.1,NE,100,90
-Tue Dec 1,10:00 PM,73,79,1,0,Overcast,4.2,5.6,NE,100,89
-Tue Dec 1,11:00 PM,72.7,78.4,0,0,Overcast,4.9,6.9,NNE,100,90
+Mon Nov 30,1:00 PM,81.7,91,0,0,Partly Cloudy,9.3,15.9,SSE,77,85
+Mon Nov 30,2:00 PM,81.5,90.5,0,0,Clear,8.4,14.5,SSE,18,85
+Mon Nov 30,3:00 PM,80.8,89.1,0,0,Mainly Clear,7.4,12.3,SSE,23,85
+Mon Nov 30,4:00 PM,80.1,88.6,0,0,Overcast,6.8,12.5,SSE,100,87
+Mon Nov 30,5:00 PM,78.4,87.3,0,0,Overcast,5.1,11.9,SSE,100,90
+Mon Nov 30,6:00 PM,77,85.6,0,0,Overcast,3.6,8.9,SE,100,90
+Mon Nov 30,7:00 PM,76.1,84.1,1,0,Overcast,3.6,8.3,ESE,100,90
+Mon Nov 30,8:00 PM,75.8,83.2,1,0,Overcast,5.2,9.6,ESE,100,91
+Mon Nov 30,9:00 PM,75.9,83.1,0,0,Mainly Clear,5.8,11.6,SE,40,91
+Mon Nov 30,10:00 PM,75.7,83.3,0,0,Overcast,4.3,11.2,SE,100,90
+Mon Nov 30,11:00 PM,75.2,82.1,1,0,Overcast,5,10.5,SE,100,90
+Tue Dec 1,12:00 AM,75,82.1,1,0,Overcast,4.5,9.4,ESE,100,90
+Tue Dec 1,1:00 AM,74.9,81.8,4,0,Overcast,4.9,8.7,ESE,100,90
+Tue Dec 1,2:00 AM,74.9,81.9,10,0,Overcast,4.2,7.2,ESE,100,89
+Tue Dec 1,3:00 AM,75.6,82.7,4,0,Overcast,4.8,7.4,SE,100,89
+Tue Dec 1,4:00 AM,75.6,82.5,0,0,Overcast,5.9,10.1,SE,100,90
+Tue Dec 1,5:00 AM,75.6,81.8,0,0,Overcast,7,11.2,SSE,100,89
+Tue Dec 1,6:00 AM,75.7,81.8,0,0,Overcast,7.4,12.5,SE,100,89
+Tue Dec 1,7:00 AM,75.5,81,0,0,Overcast,7.2,12.3,SE,100,86
+Tue Dec 1,8:00 AM,77.4,84.2,2,0,Overcast,7,12.3,SE,100,87
+Tue Dec 1,9:00 AM,79.3,85.9,0,0,Overcast,7.6,12.1,SE,100,82
+Tue Dec 1,10:00 AM,79.8,86.5,0,0,Overcast,9.2,13.9,SE,100,84
+Tue Dec 1,11:00 AM,80.4,87.8,0,0,Overcast,10,14.8,SSE,100,84
+Tue Dec 1,12:00 PM,80.7,89.5,0,0,Overcast,6.5,9.2,SSE,100,82
+Tue Dec 1,1:00 PM,81,90.5,0,0,Overcast,5.2,7.4,SSE,100,80
+Tue Dec 1,2:00 PM,80.9,89.5,1,0,Overcast,4.7,7.4,SSE,100,79
+Tue Dec 1,3:00 PM,80.4,88.8,1,0,Overcast,3.3,6.5,SSE,100,79
+Tue Dec 1,4:00 PM,79.8,88.2,1,0,Overcast,3.1,5.6,SE,100,80
+Tue Dec 1,5:00 PM,78.3,87.5,1,0,Overcast,1.8,4.7,E,100,85
+Tue Dec 1,6:00 PM,76.2,83.8,1,0,Overcast,3.8,5.1,E,100,87
+Tue Dec 1,7:00 PM,74.9,82.1,1,0,Overcast,4.2,6,ENE,100,90
+Tue Dec 1,8:00 PM,74.1,81,1,0,Overcast,3.7,5.4,NE,100,90
+Tue Dec 1,9:00 PM,73.5,80.1,1,0,Overcast,4,5.8,NE,100,90
+Tue Dec 1,10:00 PM,73.4,79.7,1,0,Overcast,4.3,6.3,NE,100,90
+Tue Dec 1,11:00 PM,73.3,79.3,0,0,Overcast,4.3,7.2,NNE,100,89
