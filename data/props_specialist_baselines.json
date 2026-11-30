@@ -1,13 +1,13 @@
 {
   "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
   "event_name": "The RSM Classic",
-  "trait_sig": "DESIGNER:PETE DYE | STYLE:PARKLAND | GREENS:BERMUDA | GREENS (2):POA | FAIRWAYS:BERMUDA | LENGTH:NORMAL | PAR:72.0 | SCORING:NORMAL | WEATHER:FAIR | TYPE:FULL | FAIRWAY WIDTH:SMALL | GREEN WIDTH:SMALL | GREEN SPEEDS:12.0 | GREEN SPEEDS.1:NORMAL | ROUGH LENGTH:NORMAL | WATER HAZARDS:4.0 | ROUGH AMOUNT:NORMAL | BUNKERS:64.0 | LOCATION:CALIFORNIA | Redesigned:JACK NICKLAUS | DRAINAGE:GOOD | RAIN:NO",
+  "trait_sig": "DESIGNER:TOM FAZIO | STYLE:PARKLAND | GREENS:BERMUDA | GREENS (2):POA | FAIRWAYS:BERMUDA | LENGTH:NORMAL | PAR:72.0 | SCORING:NORMAL | WEATHER:FAIR | TYPE:FULL | FAIRWAY WIDTH:SMALL | GREEN WIDTH:SMALL | GREEN SPEEDS:12.0 | GREEN SPEEDS.1:NORMAL | ROUGH LENGTH:NORMAL | WATER HAZARDS:4.0 | ROUGH AMOUNT:NORMAL | BUNKERS:64.0 | LOCATION:CALIFORNIA | Redesigned:JACK NICKLAUS | DRAINAGE:GOOD | RAIN:NO",
   "traits": [
     {
       "key": "designer",
       "label": "DESIGNER",
-      "value": "PETE DYE",
-      "count": 3241,
+      "value": "TOM FAZIO",
+      "count": 3613,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -43,7 +43,7 @@
       "key": "fairways",
       "label": "FAIRWAYS",
       "value": "BERMUDA",
-      "count": 13522,
+      "count": 13937,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -88,7 +88,7 @@
       "key": "type",
       "label": "TYPE",
       "value": "FULL",
-      "count": 23783,
+      "count": 24198,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -97,7 +97,7 @@
       "key": "fairway_width",
       "label": "FAIRWAY WIDTH",
       "value": "SMALL",
-      "count": 12682,
+      "count": 13097,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -106,7 +106,7 @@
       "key": "green_width",
       "label": "GREEN WIDTH",
       "value": "SMALL",
-      "count": 23739,
+      "count": 24154,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -133,7 +133,7 @@
       "key": "rough_length",
       "label": "ROUGH LENGTH",
       "value": "NORMAL",
-      "count": 11824,
+      "count": 12239,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -151,7 +151,7 @@
       "key": "rough_amount",
       "label": "ROUGH AMOUNT",
       "value": "NORMAL",
-      "count": 10968,
+      "count": 11383,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -187,7 +187,7 @@
       "key": "drainage",
       "label": "DRAINAGE",
       "value": "GOOD",
-      "count": 13204,
+      "count": 13619,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -196,19 +196,19 @@
       "key": "rain",
       "label": "RAIN",
       "value": "NO",
-      "count": 24821,
+      "count": 25236,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
     }
   ],
   "field_avgs": {
-    "birdies_plus": 3.7984,
-    "strokes": 70.2286,
-    "bogeys": 2.3526,
-    "pars": 11.25,
-    "fw_pct": 61.5073,
-    "gir_pct": 66.8558,
+    "birdies_plus": 3.8605,
+    "strokes": 70.1532,
+    "bogeys": 2.344,
+    "pars": 11.3365,
+    "fw_pct": 61.7859,
+    "gir_pct": 66.9588,
     "n_rounds_sample": 8000,
     "window": "24"
   },
