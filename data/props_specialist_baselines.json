@@ -1,13 +1,13 @@
 {
   "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
   "event_name": "The RSM Classic",
-  "trait_sig": "DESIGNER:TOM FAZIO | STYLE:PARKLAND | GREENS:BERMUDA | GREENS (2):POA | FAIRWAYS:BERMUDA | LENGTH:NORMAL | PAR:72.0 | SCORING:NORMAL | WEATHER:FAIR | TYPE:FULL | FAIRWAY WIDTH:SMALL | GREEN WIDTH:SMALL | GREEN SPEEDS:12.0 | GREEN SPEEDS.1:NORMAL | ROUGH LENGTH:NORMAL | WATER HAZARDS:4.0 | ROUGH AMOUNT:NORMAL | BUNKERS:64.0 | LOCATION:CALIFORNIA | Redesigned:JACK NICKLAUS | DRAINAGE:GOOD | RAIN:NO",
+  "trait_sig": "DESIGNER:PETE DYE | STYLE:PARKLAND | GREENS:BERMUDA | GREENS (2):TIFEAGLE | FAIRWAYS:BERMUDA | LENGTH:LONG | PAR:72.0 | SCORING:HARD | WEATHER:FAIR | TYPE:FULL | FAIRWAY WIDTH:SMALL | GREEN WIDTH:SMALL | GREEN SPEEDS:12.0 | GREEN SPEEDS.1:NORMAL | ROUGH LENGTH:NORMAL | WATER HAZARDS:1.0 | ROUGH AMOUNT:NORMAL | BUNKERS:74.0 | LOCATION:CALIFORNIA | Redesigned:REES JONES | DRAINAGE:GOOD | RAIN:NO",
   "traits": [
     {
       "key": "designer",
       "label": "DESIGNER",
-      "value": "TOM FAZIO",
-      "count": 3613,
+      "value": "PETE DYE",
+      "count": 742,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -16,7 +16,7 @@
       "key": "style",
       "label": "STYLE",
       "value": "PARKLAND",
-      "count": 13091,
+      "count": 3248,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -25,7 +25,7 @@
       "key": "greens",
       "label": "GREENS",
       "value": "BERMUDA",
-      "count": 10224,
+      "count": 2263,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -33,8 +33,8 @@
     {
       "key": "greens_2",
       "label": "GREENS (2)",
-      "value": "POA",
-      "count": 5331,
+      "value": "TIFEAGLE",
+      "count": 1194,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -43,7 +43,7 @@
       "key": "fairways",
       "label": "FAIRWAYS",
       "value": "BERMUDA",
-      "count": 13937,
+      "count": 2728,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -51,8 +51,8 @@
     {
       "key": "length",
       "label": "LENGTH",
-      "value": "NORMAL",
-      "count": 11818,
+      "value": "LONG",
+      "count": 2790,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -61,7 +61,7 @@
       "key": "par",
       "label": "PAR",
       "value": "72.0",
-      "count": 13017,
+      "count": 2469,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -69,8 +69,8 @@
     {
       "key": "scoring",
       "label": "SCORING",
-      "value": "NORMAL",
-      "count": 10828,
+      "value": "HARD",
+      "count": 2831,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -79,7 +79,7 @@
       "key": "weather",
       "label": "WEATHER",
       "value": "FAIR",
-      "count": 8715,
+      "count": 2016,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -88,7 +88,7 @@
       "key": "type",
       "label": "TYPE",
       "value": "FULL",
-      "count": 24198,
+      "count": 4299,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -97,7 +97,7 @@
       "key": "fairway_width",
       "label": "FAIRWAY WIDTH",
       "value": "SMALL",
-      "count": 13097,
+      "count": 2667,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -106,7 +106,7 @@
       "key": "green_width",
       "label": "GREEN WIDTH",
       "value": "SMALL",
-      "count": 24154,
+      "count": 5286,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -115,7 +115,7 @@
       "key": "green_speeds",
       "label": "GREEN SPEEDS",
       "value": "12.0",
-      "count": 3504,
+      "count": 874,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -124,7 +124,7 @@
       "key": "green_speeds_1",
       "label": "GREEN SPEEDS.1",
       "value": "NORMAL",
-      "count": 5365,
+      "count": 1270,
       "green": true,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -133,7 +133,7 @@
       "key": "rough_length",
       "label": "ROUGH LENGTH",
       "value": "NORMAL",
-      "count": 12239,
+      "count": 2333,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -141,8 +141,8 @@
     {
       "key": "water_hazards",
       "label": "WATER HAZARDS",
-      "value": "4.0",
-      "count": 3890,
+      "value": "1.0",
+      "count": 842,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -151,7 +151,7 @@
       "key": "rough_amount",
       "label": "ROUGH AMOUNT",
       "value": "NORMAL",
-      "count": 11383,
+      "count": 2264,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -159,8 +159,8 @@
     {
       "key": "bunkers",
       "label": "BUNKERS",
-      "value": "64.0",
-      "count": 1951,
+      "value": "74.0",
+      "count": 512,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -169,7 +169,7 @@
       "key": "location",
       "label": "LOCATION",
       "value": "CALIFORNIA",
-      "count": 4661,
+      "count": 976,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -177,8 +177,8 @@
     {
       "key": "redesigned",
       "label": "Redesigned",
-      "value": "JACK NICKLAUS",
-      "count": 1949,
+      "value": "REES JONES",
+      "count": 269,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -187,7 +187,7 @@
       "key": "drainage",
       "label": "DRAINAGE",
       "value": "GOOD",
-      "count": 13619,
+      "count": 3166,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
@@ -196,19 +196,19 @@
       "key": "rain",
       "label": "RAIN",
       "value": "NO",
-      "count": 25236,
+      "count": 5069,
       "green": false,
       "course_name": "Sea Island Golf Club (Seaside Course);Sea Island Golf Club (Plantation Course)",
       "event_name": "The RSM Classic"
     }
   ],
   "field_avgs": {
-    "birdies_plus": 3.8605,
-    "strokes": 70.1532,
-    "bogeys": 2.344,
-    "pars": 11.3365,
-    "fw_pct": 61.7859,
-    "gir_pct": 66.9588,
+    "birdies_plus": 3.9552,
+    "strokes": 69.9501,
+    "bogeys": 2.2516,
+    "pars": 11.1668,
+    "fw_pct": 61.115,
+    "gir_pct": 67.1545,
     "n_rounds_sample": 8000,
     "window": "24"
   },
