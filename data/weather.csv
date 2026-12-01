@@ -1,52 +1,52 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: Sea Island Golf Club (Seaside) | Updated: 12/1/2026, 1:55:19 AM",,,,,,,,,,,
+The RSM Classic – Hourly Weather Forecast,,,,,,,,,,,
+"Location: Sea Island Golf Club (Seaside) | Updated: 12/1/2026, 4:55:20 AM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
 Tue Dec 1,12:00 AM,50.7,49.4,0,0,Partly Cloudy,1.9,9.6,NW,60,91
-Tue Dec 1,1:00 AM,49.9,47.5,0,0,Overcast,4.4,11.9,N,100,93
-Tue Dec 1,2:00 AM,49.2,46.3,0,0,Overcast,5.2,13.2,N,100,93
-Tue Dec 1,3:00 AM,49.4,46.7,0,0,Overcast,4.9,13.2,NNE,100,93
-Tue Dec 1,4:00 AM,49.3,46.7,0,0,Overcast,4.3,11.9,N,100,92
-Tue Dec 1,5:00 AM,49.2,46.6,0,0,Overcast,4.3,12.8,N,100,92
-Tue Dec 1,6:00 AM,49.1,46.1,1,0,Overcast,5,15.7,N,92,92
-Tue Dec 1,7:00 AM,49.6,46.7,1,0,Overcast,5.4,13.9,N,100,93
-Tue Dec 1,8:00 AM,51.2,49.2,1,0,Overcast,4.7,13.2,N,100,95
-Tue Dec 1,9:00 AM,56,54.5,1,0,Overcast,6.3,11.9,NNE,100,92
-Tue Dec 1,10:00 AM,61.2,60.6,1,0,Overcast,6.7,13.9,NE,100,86
-Tue Dec 1,11:00 AM,63.6,63,0,0,Overcast,8.9,13,NE,100,86
-Tue Dec 1,12:00 PM,64.4,63.9,0,0,Overcast,8.9,12.1,NE,100,84
-Tue Dec 1,1:00 PM,64.8,64.4,0,0,Overcast,9,12.5,NNE,100,84
-Tue Dec 1,2:00 PM,64.4,64.1,0,0,Overcast,8.7,12.3,NE,100,85
-Tue Dec 1,3:00 PM,63.5,62.6,0,0,Overcast,9.3,14.3,NNE,100,85
-Tue Dec 1,4:00 PM,62.1,60.8,0,0,Overcast,8.6,14.8,NNE,100,84
-Tue Dec 1,5:00 PM,59.7,58.8,0,0,Overcast,6.4,16.8,NNE,100,87
-Tue Dec 1,6:00 PM,58.2,57.3,0,0,Overcast,6.1,17.9,N,100,89
-Tue Dec 1,7:00 PM,58.7,58,0,0,Overcast,6,16.3,NNE,100,90
-Tue Dec 1,8:00 PM,58.1,57.3,0,0,Overcast,5.9,17,NNE,97,91
-Tue Dec 1,9:00 PM,57.8,57.5,0,0,Overcast,4.7,18.1,NNE,100,92
-Tue Dec 1,10:00 PM,57.3,57.2,0,0,Overcast,3.6,16.6,N,100,90
-Tue Dec 1,11:00 PM,56.3,56,0,0,Overcast,3.4,13.9,NNW,100,91
-Wed Dec 2,12:00 AM,56.3,56.1,0,0,Mainly Clear,3.7,10.5,N,23,92
-Wed Dec 2,1:00 AM,55.2,54,0,0,Mainly Clear,5,11.9,N,27,93
-Wed Dec 2,2:00 AM,54,53.1,0,0,Overcast,3.9,11.4,N,86,94
-Wed Dec 2,3:00 AM,54.6,54,0,0,Overcast,4.2,10.5,N,100,96
-Wed Dec 2,4:00 AM,55.4,54.9,0,0,Overcast,4.7,12.3,N,100,97
-Wed Dec 2,5:00 AM,55.8,55.4,0,0,Fog,4.8,11.6,N,100,98
-Wed Dec 2,6:00 AM,56.2,55.7,0,0,Fog,5.5,11,N,100,99
-Wed Dec 2,7:00 AM,56.3,55.6,0,0,Fog,6.5,12.3,N,100,100
-Wed Dec 2,8:00 AM,56.4,55.3,0,0,Overcast,6.8,13.2,N,100,97
-Wed Dec 2,9:00 AM,57,55.8,0,0,Overcast,6.7,14.3,N,89,94
-Wed Dec 2,10:00 AM,57.6,56.2,0,0,Mainly Clear,7.6,14.3,N,32,93
-Wed Dec 2,11:00 AM,59.3,58.1,0,0,Mainly Clear,8.3,17.4,N,49,92
-Wed Dec 2,12:00 PM,61.7,61.4,0,0,Mainly Clear,7.8,16.3,NNE,23,90
-Wed Dec 2,1:00 PM,62.9,62.4,0,0,Mainly Clear,8.1,15,NNE,22,86
-Wed Dec 2,2:00 PM,64,63.1,0,0,Mainly Clear,9.3,16.3,NE,29,84
-Wed Dec 2,3:00 PM,63.2,62,0,0,Mainly Clear,9.2,17.4,NE,46,84
-Wed Dec 2,4:00 PM,62.5,61.4,0,0,Mainly Clear,8.4,18.1,NE,22,84
-Wed Dec 2,5:00 PM,60.1,60.2,0,0,Clear,5.5,16.8,NE,6,90
-Wed Dec 2,6:00 PM,57.8,58.2,0,0,Clear,5.7,15.4,NE,5,93
-Wed Dec 2,7:00 PM,57.5,59.4,0,0,Clear,6,12.4,ENE,12,94
-Wed Dec 2,8:00 PM,58.3,60.6,1,0,Mainly Clear,5.5,7.6,NE,31,95
-Wed Dec 2,9:00 PM,57.5,61,1,0,Overcast,5.9,6.9,NE,100,96
-Wed Dec 2,10:00 PM,56.5,61,1,0,Overcast,5.9,8.7,NE,100,97
-Wed Dec 2,11:00 PM,57.4,60.9,1,0,Partly Cloudy,6.1,8.3,NNE,64,97
+Tue Dec 1,1:00 AM,49.9,48.3,0,0,Mainly Clear,2.4,9.8,NNW,21,93
+Tue Dec 1,2:00 AM,49.8,48.4,0,0,Mainly Clear,1.6,8.9,NNW,40,91
+Tue Dec 1,3:00 AM,49.7,47.4,0,0,Overcast,3.2,11.6,N,91,89
+Tue Dec 1,4:00 AM,50,47.9,0,0,Partly Cloudy,2.6,8.9,NNW,77,87
+Tue Dec 1,5:00 AM,49.2,46.5,0,0,Overcast,4.4,11.9,N,100,91
+Tue Dec 1,6:00 AM,49.2,46.5,0,0,Overcast,4.6,12.3,N,100,92
+Tue Dec 1,7:00 AM,49.1,46.2,0,0,Overcast,4.9,12.5,NNW,100,92
+Tue Dec 1,8:00 AM,50.7,48.7,0,0,Overcast,4.1,13,N,100,94
+Tue Dec 1,9:00 AM,56.3,55.7,0,0,Overcast,4.3,13.4,NNE,100,92
+Tue Dec 1,10:00 AM,62,61.3,0,0,Overcast,7.8,14.1,NE,100,86
+Tue Dec 1,11:00 AM,63.5,62.8,0,0,Overcast,9.1,13,NE,100,86
+Tue Dec 1,12:00 PM,64.6,64.3,0,0,Overcast,8.8,12.1,NE,100,85
+Tue Dec 1,1:00 PM,64.7,64.3,0,0,Overcast,9.3,12.8,NE,100,86
+Tue Dec 1,2:00 PM,64.4,63.9,0,0,Overcast,9.4,13.4,NE,100,86
+Tue Dec 1,3:00 PM,63.4,62.4,0,0,Overcast,9.8,15.2,NNE,100,87
+Tue Dec 1,4:00 PM,62.4,61,0,0,Overcast,9.6,16.8,NNE,98,86
+Tue Dec 1,5:00 PM,59.8,58.3,0,0,Overcast,7.7,18.8,NNE,97,86
+Tue Dec 1,6:00 PM,58,56.8,0,0,Overcast,6,16.1,NNE,100,88
+Tue Dec 1,7:00 PM,57.4,56.6,0,0,Overcast,5.6,16.1,N,100,91
+Tue Dec 1,8:00 PM,58.3,57.4,0,0,Overcast,6.5,17.7,N,100,91
+Tue Dec 1,9:00 PM,57.8,56.6,0,0,Overcast,6.4,14.5,NNE,100,90
+Tue Dec 1,10:00 PM,57.3,56,0,0,Overcast,6.4,13.6,NE,100,90
+Tue Dec 1,11:00 PM,56.3,55.6,0,0,Clear,4.5,11.6,NNE,15,92
+Wed Dec 2,12:00 AM,56.3,55.4,0,0,Mainly Clear,5.4,12.5,NNE,22,93
+Wed Dec 2,1:00 AM,55.2,54.7,0,0,Mainly Clear,3.9,11.6,NNW,37,95
+Wed Dec 2,2:00 AM,54,53.4,0,0,Partly Cloudy,3.4,10.3,NNW,64,95
+Wed Dec 2,3:00 AM,54.6,54.6,0,0,Overcast,2.9,8.7,NNW,100,97
+Wed Dec 2,4:00 AM,55.4,54.8,0,0,Fog,5.2,10.3,N,100,98
+Wed Dec 2,5:00 AM,55.8,55.4,0,0,Fog,4.9,11.2,N,100,98
+Wed Dec 2,6:00 AM,56.2,56.2,0,0,Overcast,4,11.2,N,100,97
+Wed Dec 2,7:00 AM,56.3,55.8,0,0,Fog,5.9,12.1,N,100,99
+Wed Dec 2,8:00 AM,56.4,55.9,0,0,Fog,6.1,11,NNW,100,100
+Wed Dec 2,9:00 AM,57,56.8,0,0,Fog,5.7,10.5,N,100,100
+Wed Dec 2,10:00 AM,57.6,57.7,0,0,Fog,5.8,9.8,N,100,100
+Wed Dec 2,11:00 AM,59.3,59.4,0,0,Overcast,6.6,12.1,N,100,98
+Wed Dec 2,12:00 PM,61.7,62.4,0,0,Overcast,6.3,12.1,N,100,93
+Wed Dec 2,1:00 PM,62.9,63.9,0,0,Overcast,6.2,9.6,NNE,94,92
+Wed Dec 2,2:00 PM,64,64.7,0,0,Mainly Clear,6.9,10.5,NE,44,89
+Wed Dec 2,3:00 PM,63.2,63.5,0,0,Mainly Clear,6.8,12.5,NE,38,88
+Wed Dec 2,4:00 PM,62.5,62.4,0,0,Clear,7.2,12.3,NE,6,88
+Wed Dec 2,5:00 PM,60.1,60.2,0,0,Clear,5.3,14.5,NE,6,90
+Wed Dec 2,6:00 PM,57.8,57.8,0,0,Clear,4.2,15,NE,16,92
+Wed Dec 2,7:00 PM,57.5,57.6,0,0,Partly Cloudy,3.9,15,NE,73,93
+Wed Dec 2,8:00 PM,58.3,58.5,1,0,Mainly Clear,4.5,13.6,NE,38,94
+Wed Dec 2,9:00 PM,57.5,57.1,1,0,Overcast,4.8,14.1,NE,91,92
+Wed Dec 2,10:00 PM,56.5,55.6,1,0,Overcast,4.8,11.4,NNE,86,90
+Wed Dec 2,11:00 PM,57.4,57.8,1,0,Overcast,3.6,10.5,NNE,100,95
