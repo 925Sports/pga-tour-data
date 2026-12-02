@@ -1,189 +1,178 @@
 player_name,stat_type,prizepicks_line,underdog_line,average_line,higher_price_ud,lower_price_ud,book_avg,sg_total_avg,proj,is_matchup
-Adam Scott,Birdies Or Better,,4.5,4.5,140.0,-173.0,4.2313829787234045,,4.2313829787234045,False
+Adam Scott,Birdies Or Better,,4.5,4.5,140.0,-173.0,4.261627906976744,,4.261627906976744,False
 Adam Scott,Bogeys or Worse,,2.5,2.5,100.0,-122.0,2.2697368421052633,,2.2697368421052633,False
 Adam Scott,Fairways Hit,,8.5,8.5,129.0,-159.0,8.7,,8.7,False
 Adam Scott,Greens In Regulation,,12.5,12.5,108.0,-132.0,12.5,,12.5,False
 Adam Scott,Round Strokes,,68.5,68.5,-112.0,-112.0,67.83333333333333,,67.83333333333333,False
-Adam Scott,Strokes,69.0,,69.0,,,70.86363636363636,,70.86363636363636,False
+Adam Scott,Strokes,69.0,,69.0,,,71.01724137931035,,71.01724137931035,False
 Adam Scott,Tourney Finishing Position,,5.5,5.5,,-110.0,5.5,,5.5,False
-Akshay Bhatia,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Akshay Bhatia,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Akshay Bhatia,Bogeys or Worse,2.5,,2.5,,,2.2697368421052633,,2.2697368421052633,False
 Akshay Bhatia,Pars,11.0,,11.0,,,10.825,,10.825,False
-Akshay Bhatia,Strokes,70.5,,70.5,,,70.86363636363636,,70.86363636363636,False
-Alejandro Del Rey,Strokes,72.5,,72.5,,,70.86363636363636,,70.86363636363636,False
-Alex Noren,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Alex Noren,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Angel Ayora,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Antoine Rozner,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Ben Griffin,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Ben Griffin,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Bernd Wiesberger,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Branden Grace,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Brian Harman,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Brian Harman,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Bryson DeChambeau,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Bryson DeChambeau,Strokes,71.0,,71.0,,,70.86363636363636,,70.86363636363636,False
-Bubba Watson,Strokes,73.0,,73.0,,,70.86363636363636,,70.86363636363636,False
-Cameron Davis,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Cameron Davis,Strokes,70.5,,70.5,,,70.86363636363636,,70.86363636363636,False
-Cameron Smith,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Cameron Smith,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Cameron Young,Birdies Or Better,5.5,4.5,5.0,108.0,-134.0,4.2313829787234045,,4.2313829787234045,False
+Akshay Bhatia,Strokes,70.5,,70.5,,,71.01724137931035,,71.01724137931035,False
+Alejandro Del Rey,Strokes,72.5,,72.5,,,71.01724137931035,,71.01724137931035,False
+Angel Ayora,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Antoine Rozner,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Ben Griffin,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Ben Griffin,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Bernd Wiesberger,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Branden Grace,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Brian Harman,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Brian Harman,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Bryson DeChambeau,Birdies Or Better,4.0,,4.0,,,4.261627906976744,,4.261627906976744,False
+Bryson DeChambeau,Strokes,71.0,,71.0,,,71.01724137931035,,71.01724137931035,False
+Bubba Watson,Strokes,73.0,,73.0,,,71.01724137931035,,71.01724137931035,False
+Cameron Smith,Birdies Or Better,4.0,,4.0,,,4.261627906976744,,4.261627906976744,False
+Cameron Smith,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Cameron Young,Birdies Or Better,5.5,4.5,5.0,108.0,-134.0,4.261627906976744,,4.261627906976744,False
 Cameron Young,Bogeys or Worse,2.0,2.5,2.25,133.0,-164.0,2.2697368421052633,,2.2697368421052633,False
 Cameron Young,Fairways Hit,,8.5,8.5,103.0,-125.0,8.7,,8.7,False
 Cameron Young,Greens In Regulation,,12.5,12.5,-113.0,-109.0,12.5,,12.5,False
 Cameron Young,Pars,10.5,,10.5,,,10.825,,10.825,False
 Cameron Young,Round Strokes,,67.5,67.5,-148.0,121.0,67.83333333333333,,67.83333333333333,False
-Cameron Young,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
+Cameron Young,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
 Cameron Young,Tourney Finishing Position,,5.5,5.5,,195.0,5.5,,5.5,False
-Casey Jarvis,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Chris Gotterup,Birdies Or Better,4.5,4.5,4.5,-120.0,-103.0,4.2313829787234045,,4.2313829787234045,False
+Casey Jarvis,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Chris Gotterup,Birdies Or Better,4.5,4.5,4.5,-120.0,-103.0,4.261627906976744,,4.261627906976744,False
 Chris Gotterup,Bogeys or Worse,,2.5,2.5,127.0,-157.0,2.2697368421052633,,2.2697368421052633,False
 Chris Gotterup,Fairways Hit,,7.5,7.5,-132.0,108.0,8.7,,8.7,False
 Chris Gotterup,Greens In Regulation,,12.5,12.5,110.0,-134.0,12.5,,12.5,False
 Chris Gotterup,Pars,10.5,,10.5,,,10.825,,10.825,False
 Chris Gotterup,Round Strokes,,67.5,67.5,-136.0,111.0,67.83333333333333,,67.83333333333333,False
-Chris Gotterup,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
+Chris Gotterup,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
 Chris Gotterup,Tourney Finishing Position,,5.5,5.5,,-154.0,5.5,,5.5,False
-Christiaan Bezuidenhout,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Corey Conners,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-David Puig,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-David Puig,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Dean Burmester,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Ewen Ferguson,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Francesco Laporta,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Hennie du Plessis,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Hideki Matsuyama,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Christiaan Bezuidenhout,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+David Puig,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+David Puig,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Dean Burmester,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Ewen Ferguson,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Francesco Laporta,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Hennie du Plessis,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Hideki Matsuyama,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Hideki Matsuyama,Pars,11.0,,11.0,,,10.825,,10.825,False
-Hideki Matsuyama,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-J.J. Spaun,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Hideki Matsuyama,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+J.J. Spaun,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 J.J. Spaun,Pars,11.0,,11.0,,,10.825,,10.825,False
-J.J. Spaun,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Jacob Bridgeman,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+J.J. Spaun,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
+Jacob Bridgeman,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Jacob Bridgeman,Pars,11.0,,11.0,,,10.825,,10.825,False
-Jacob Bridgeman,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Jacob Skov Olesen,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Jayden Schaper,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Jayden Schaper,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Joaquin Niemann,Strokes,69.0,,69.0,,,70.86363636363636,,70.86363636363636,False
-Joe Dean,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-John Parry,Strokes,72.5,,72.5,,,70.86363636363636,,70.86363636363636,False
-Jordan L. Smith,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Jordan L. Smith,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Justin Rose,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Justin Rose,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Justin Thomas,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Jacob Bridgeman,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Jacob Skov Olesen,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Jayden Schaper,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Jayden Schaper,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Joaquin Niemann,Strokes,69.0,,69.0,,,71.01724137931035,,71.01724137931035,False
+Joe Dean,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+John Parry,Strokes,72.5,,72.5,,,71.01724137931035,,71.01724137931035,False
+Jordan L. Smith,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Jordan L. Smith,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Justin Rose,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Justin Rose,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Justin Thomas,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Justin Thomas,Pars,11.0,,11.0,,,10.825,,10.825,False
-Justin Thomas,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Keegan Bradley,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Justin Thomas,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
+Keegan Bradley,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Keegan Bradley,Pars,11.0,,11.0,,,10.825,,10.825,False
-Keegan Bradley,Strokes,70.5,,70.5,,,70.86363636363636,,70.86363636363636,False
-Kristoffer Reitan,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Louis Oosthuizen,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Lucas Herbert,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Lucas Herbert,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Ludvig Åberg,Birdies Or Better,,4.5,4.5,112.0,-137.0,4.2313829787234045,,4.2313829787234045,False
+Keegan Bradley,Strokes,70.5,,70.5,,,71.01724137931035,,71.01724137931035,False
+Kristoffer Reitan,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Louis Oosthuizen,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Ludvig Åberg,Birdies Or Better,,4.5,4.5,112.0,-137.0,4.261627906976744,,4.261627906976744,False
 Ludvig Åberg,Bogeys or Worse,,2.5,2.5,134.0,-164.0,2.2697368421052633,,2.2697368421052633,False
 Ludvig Åberg,Fairways Hit,,8.5,8.5,-108.0,-114.0,8.7,,8.7,False
 Ludvig Åberg,Greens In Regulation,,12.5,12.5,-130.0,106.0,12.5,,12.5,False
 Ludvig Åberg,Round Strokes,,67.5,67.5,-115.0,-107.0,67.83333333333333,,67.83333333333333,False
 Ludvig Åberg,Tourney Finishing Position,,5.5,5.5,,-173.0,5.5,,5.5,False
-Marc Leishman,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Marco Penge,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Marco Penge,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Matt Fitzpatrick,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Marco Penge,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Marco Penge,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Matt Fitzpatrick,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Matt Fitzpatrick,Bogeys or Worse,2.0,,2.0,,,2.2697368421052633,,2.2697368421052633,False
 Matt Fitzpatrick,Pars,11.0,,11.0,,,10.825,,10.825,False
-Matt Fitzpatrick,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Matt Wallace,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Matt Wallace,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Matthew Jordan,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Michael Brennan,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Matt Fitzpatrick,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
+Matt Wallace,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Matt Wallace,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Matthew Jordan,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Michael Brennan,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Michael Brennan,Bogeys or Worse,2.5,,2.5,,,2.2697368421052633,,2.2697368421052633,False
 Michael Brennan,Pars,10.5,,10.5,,,10.825,,10.825,False
-Michael Brennan,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Mikael Lindberg,Strokes,72.5,,72.5,,,70.86363636363636,,70.86363636363636,False
-Min Woo Lee,Birdies Or Better,4.0,4.5,4.25,138.0,-170.0,4.2313829787234045,,4.2313829787234045,False
+Michael Brennan,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Mikael Lindberg,Strokes,72.5,,72.5,,,71.01724137931035,,71.01724137931035,False
+Min Woo Lee,Birdies Or Better,,4.5,4.5,138.0,-170.0,4.261627906976744,,4.261627906976744,False
 Min Woo Lee,Bogeys or Worse,,2.5,2.5,100.0,-122.0,2.2697368421052633,,2.2697368421052633,False
 Min Woo Lee,Fairways Hit,,8.5,8.5,123.0,-152.0,8.7,,8.7,False
 Min Woo Lee,Greens In Regulation,,11.5,11.5,-134.0,110.0,12.5,,12.5,False
 Min Woo Lee,Round Strokes,,68.5,68.5,-112.0,-112.0,67.83333333333333,,67.83333333333333,False
-Min Woo Lee,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
 Min Woo Lee,Tourney Finishing Position,,10.5,10.5,,109.0,5.5,,5.5,False
-Nathan Kimsey,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Nicolai Højgaard,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Nicolai Højgaard,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Oliver Lindell,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Oliver Lindell,Strokes,72.0,,72.0,,,70.86363636363636,,70.86363636363636,False
-Rasmus Neergaard-Petersen,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Rasmus Neergaard-Petersen,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Rickie Fowler,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Nathan Kimsey,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Nicolai Højgaard,Birdies Or Better,4.0,,4.0,,,4.261627906976744,,4.261627906976744,False
+Nicolai Højgaard,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Oliver Lindell,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Oliver Lindell,Strokes,72.0,,72.0,,,71.01724137931035,,71.01724137931035,False
+Rasmus Neergaard-Petersen,Birdies Or Better,4.0,,4.0,,,4.261627906976744,,4.261627906976744,False
+Rasmus Neergaard-Petersen,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Rickie Fowler,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Rickie Fowler,Bogeys or Worse,2.5,,2.5,,,2.2697368421052633,,2.2697368421052633,False
 Rickie Fowler,Pars,11.0,,11.0,,,10.825,,10.825,False
-Rickie Fowler,Strokes,70.5,,70.5,,,70.86363636363636,,70.86363636363636,False
-Robert MacIntyre,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Rickie Fowler,Strokes,70.5,,70.5,,,71.01724137931035,,71.01724137931035,False
+Robert MacIntyre,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Robert MacIntyre,Pars,11.0,,11.0,,,10.825,,10.825,False
-Robert MacIntyre,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Rory McIlroy,Birdies Or Better,4.5,4.5,4.5,-134.0,108.0,4.2313829787234045,,4.2313829787234045,False
+Robert MacIntyre,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Rory McIlroy,Birdies Or Better,,4.5,4.5,-134.0,108.0,4.261627906976744,,4.261627906976744,False
 Rory McIlroy,Bogeys or Worse,,2.5,2.5,130.0,-159.0,2.2697368421052633,,2.2697368421052633,False
 Rory McIlroy,Fairways Hit,,7.5,7.5,-170.0,138.0,8.7,,8.7,False
 Rory McIlroy,Greens In Regulation,,12.5,12.5,-122.0,100.0,12.5,,12.5,False
 Rory McIlroy,Round Strokes,,67.5,67.5,101.0,-124.0,67.83333333333333,,67.83333333333333,False
-Rory McIlroy,Strokes,68.5,,68.5,,,70.86363636363636,,70.86363636363636,False
 Rory McIlroy,Tourney Finishing Position,,5.5,5.5,,138.0,5.5,,5.5,False
-Russell Henley,Birdies Or Better,,4.5,4.5,122.0,-150.0,4.2313829787234045,,4.2313829787234045,False
+Russell Henley,Birdies Or Better,,4.5,4.5,122.0,-150.0,4.261627906976744,,4.261627906976744,False
 Russell Henley,Bogeys or Worse,,2.5,2.5,157.0,-197.0,2.2697368421052633,,2.2697368421052633,False
 Russell Henley,Fairways Hit,,10.5,10.5,129.0,-159.0,8.7,,8.7,False
 Russell Henley,Greens In Regulation,,12.5,12.5,114.0,-139.0,12.5,,12.5,False
 Russell Henley,Round Strokes,,67.5,67.5,-170.0,139.0,67.83333333333333,,67.83333333333333,False
 Russell Henley,Tourney Finishing Position,,10.5,10.5,,-110.0,5.5,,5.5,False
-Ryan Fox,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Ryan Gerard,Birdies Or Better,4.5,4.5,4.5,128.0,-159.0,4.2313829787234045,,4.2313829787234045,False
+Ryan Gerard,Birdies Or Better,4.5,4.5,4.5,128.0,-159.0,4.261627906976744,,4.261627906976744,False
 Ryan Gerard,Bogeys or Worse,,2.5,2.5,-106.0,-117.0,2.2697368421052633,,2.2697368421052633,False
 Ryan Gerard,Fairways Hit,,8.5,8.5,-152.0,123.0,8.7,,8.7,False
 Ryan Gerard,Greens In Regulation,,11.5,11.5,-157.0,128.0,12.5,,12.5,False
 Ryan Gerard,Pars,11.0,,11.0,,,10.825,,10.825,False
 Ryan Gerard,Round Strokes,,68.5,68.5,101.0,-124.0,67.83333333333333,,67.83333333333333,False
-Ryan Gerard,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
+Ryan Gerard,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
 Ryan Gerard,Tourney Finishing Position,,5.5,5.5,,-358.0,5.5,,5.5,False
-Sam Burns,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Sam Burns,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Sam Burns,Bogeys or Worse,2.0,,2.0,,,2.2697368421052633,,2.2697368421052633,False
 Sam Burns,Pars,11.0,,11.0,,,10.825,,10.825,False
-Sam Burns,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Scottie Scheffler,Birdies Or Better,5.5,5.5,5.5,128.0,-159.0,4.2313829787234045,,4.2313829787234045,False
+Sam Burns,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
+Scottie Scheffler,Birdies Or Better,5.5,5.5,5.5,128.0,-159.0,4.261627906976744,,4.261627906976744,False
 Scottie Scheffler,Bogeys or Worse,1.5,1.5,1.5,-124.0,101.0,2.2697368421052633,,2.2697368421052633,False
 Scottie Scheffler,Fairways Hit,,9.5,9.5,131.0,-162.0,8.7,,8.7,False
 Scottie Scheffler,Greens In Regulation,,13.5,13.5,111.0,-136.0,12.5,,12.5,False
 Scottie Scheffler,Pars,10.5,,10.5,,,10.825,,10.825,False
 Scottie Scheffler,Round Strokes,,65.5,65.5,-170.0,139.0,67.83333333333333,,67.83333333333333,False
-Scottie Scheffler,Strokes,68.0,,68.0,,,70.86363636363636,,70.86363636363636,False
+Scottie Scheffler,Strokes,68.0,,68.0,,,71.01724137931035,,71.01724137931035,False
 Scottie Scheffler,Tourney Finishing Position,,5.5,5.5,,-358.0,5.5,,5.5,False
-Sepp Straka,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Sepp Straka,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Sepp Straka,Pars,10.5,,10.5,,,10.825,,10.825,False
-Sepp Straka,Strokes,70.5,,70.5,,,70.86363636363636,,70.86363636363636,False
-Shaun Norris,Strokes,72.5,,72.5,,,70.86363636363636,,70.86363636363636,False
-Si Woo Kim,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Sepp Straka,Strokes,70.5,,70.5,,,71.01724137931035,,71.01724137931035,False
+Shaun Norris,Strokes,72.5,,72.5,,,71.01724137931035,,71.01724137931035,False
+Si Woo Kim,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Si Woo Kim,Bogeys or Worse,2.0,,2.0,,,2.2697368421052633,,2.2697368421052633,False
 Si Woo Kim,Pars,11.0,,11.0,,,10.825,,10.825,False
-Si Woo Kim,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
-Tiger Woods,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
+Si Woo Kim,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
+Tiger Woods,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
 Tiger Woods,Bogeys or Worse,4.0,,4.0,,,2.2697368421052633,,2.2697368421052633,False
 Tiger Woods,Pars,10.0,,10.0,,,10.825,,10.825,False
-Tiger Woods,Strokes,73.0,,73.0,,,70.86363636363636,,70.86363636363636,False
-Tom Kim,Birdies Or Better,4.5,,4.5,,,4.2313829787234045,,4.2313829787234045,False
+Tiger Woods,Strokes,73.0,,73.0,,,71.01724137931035,,71.01724137931035,False
+Tom Kim,Birdies Or Better,4.5,,4.5,,,4.261627906976744,,4.261627906976744,False
 Tom Kim,Bogeys or Worse,2.0,,2.0,,,2.2697368421052633,,2.2697368421052633,False
 Tom Kim,Pars,11.0,,11.0,,,10.825,,10.825,False
-Tom Kim,Strokes,70.0,,70.0,,,70.86363636363636,,70.86363636363636,False
-Victor Perez,Birdies Or Better,3.5,,3.5,,,4.2313829787234045,,4.2313829787234045,False
-Victor Perez,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Viktor Hovland,Birdies Or Better,,4.5,4.5,124.0,-152.0,4.2313829787234045,,4.2313829787234045,False
+Tom Kim,Strokes,70.0,,70.0,,,71.01724137931035,,71.01724137931035,False
+Victor Perez,Birdies Or Better,3.5,,3.5,,,4.261627906976744,,4.261627906976744,False
+Victor Perez,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Viktor Hovland,Birdies Or Better,,4.5,4.5,124.0,-152.0,4.261627906976744,,4.261627906976744,False
 Viktor Hovland,Bogeys or Worse,,2.5,2.5,107.0,-132.0,2.2697368421052633,,2.2697368421052633,False
 Viktor Hovland,Fairways Hit,,9.5,9.5,129.0,-159.0,8.7,,8.7,False
 Viktor Hovland,Greens In Regulation,,12.5,12.5,120.0,-148.0,12.5,,12.5,False
 Viktor Hovland,Round Strokes,,67.5,67.5,-170.0,139.0,67.83333333333333,,67.83333333333333,False
-Wyndham Clark,Birdies Or Better,4.0,,4.0,,,4.2313829787234045,,4.2313829787234045,False
-Wyndham Clark,Strokes,71.5,,71.5,,,70.86363636363636,,70.86363636363636,False
-Xander Schauffele,Birdies Or Better,5.5,,5.5,,,4.2313829787234045,,4.2313829787234045,False
+Wyndham Clark,Birdies Or Better,4.0,,4.0,,,4.261627906976744,,4.261627906976744,False
+Wyndham Clark,Strokes,71.5,,71.5,,,71.01724137931035,,71.01724137931035,False
+Xander Schauffele,Birdies Or Better,5.5,,5.5,,,4.261627906976744,,4.261627906976744,False
 Xander Schauffele,Bogeys or Worse,2.0,,2.0,,,2.2697368421052633,,2.2697368421052633,False
 Xander Schauffele,Pars,11.0,,11.0,,,10.825,,10.825,False
-Xander Schauffele,Strokes,69.5,,69.5,,,70.86363636363636,,70.86363636363636,False
+Xander Schauffele,Strokes,69.5,,69.5,,,71.01724137931035,,71.01724137931035,False
