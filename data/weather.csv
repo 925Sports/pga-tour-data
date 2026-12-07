@@ -1,52 +1,52 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: Albany | Updated: 12/6/2026, 7:55:18 PM",,,,,,,,,,,
+Hero World Challenge – Hourly Weather Forecast,,,,,,,,,,,
+"Location: Albany | Updated: 12/7/2026, 1:55:21 AM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
-Sun Dec 6,12:00 AM,74.3,81,0,0,Mainly Clear,4.8,11,ENE,24,90
-Sun Dec 6,1:00 AM,73.8,79.8,0,0,Clear,4.8,11,E,2,88
-Sun Dec 6,2:00 AM,73.1,79.1,0,0,Clear,4.6,10.5,E,0,90
-Sun Dec 6,3:00 AM,72.7,78.6,0,0,Clear,4.9,10.3,ENE,0,91
-Sun Dec 6,4:00 AM,72.5,78.4,0,0,Clear,5.2,11.4,ENE,2,93
-Sun Dec 6,5:00 AM,72.7,78.3,0,0,Clear,4.8,11.9,ENE,0,89
-Sun Dec 6,6:00 AM,72.4,78.2,0,0,Clear,4.1,10.3,ENE,0,90
-Sun Dec 6,7:00 AM,71.9,77.5,0,0,Clear,4.2,9.6,ENE,2,90
-Sun Dec 6,8:00 AM,76.1,84.4,0,0,Mainly Clear,3.9,11.6,ENE,32,92
-Sun Dec 6,9:00 AM,79.6,87.2,1,0,Clear,7.2,11.9,E,9,85
-Sun Dec 6,10:00 AM,80.7,87,0,0,Clear,9.4,12.8,ESE,5,80
-Sun Dec 6,11:00 AM,81.9,89,0,0,Clear,9.7,13,ESE,0,78
-Sun Dec 6,12:00 PM,82.2,90.1,0,0,Clear,10.1,12.8,ESE,0,79
-Sun Dec 6,1:00 PM,82.1,90.1,0,0,Clear,9.7,11.9,ESE,11,79
-Sun Dec 6,2:00 PM,82,88.8,0,0,Clear,10.2,12.8,SE,0,78
-Sun Dec 6,3:00 PM,81.5,88.1,0,0,Clear,9.4,12.5,SE,0,79
-Sun Dec 6,4:00 PM,80.4,86.6,0,0,Clear,8.4,12.1,SE,0,79
-Sun Dec 6,5:00 PM,78.6,85.1,0,0,Clear,6.5,10.7,SE,0,81
-Sun Dec 6,6:00 PM,76.8,83,0,0,Clear,5.3,10.5,ESE,4,82
-Sun Dec 6,7:00 PM,75.9,82.8,0,0,Clear,5.2,10.3,E,3,88
-Sun Dec 6,8:00 PM,75.2,82,0,0,Clear,5,10.5,E,6,89
-Sun Dec 6,9:00 PM,75.1,81.8,0,0,Clear,5.4,13,E,4,90
-Sun Dec 6,10:00 PM,74.8,81.5,0,0,Clear,4.7,12.3,E,4,89
-Sun Dec 6,11:00 PM,74.7,80.7,2,0,Clear,5.4,11.9,ESE,3,87
-Mon Dec 7,12:00 AM,74.6,80.7,5,0,Clear,5.6,11.6,ESE,6,88
-Mon Dec 7,1:00 AM,74.7,80.4,4,0,Clear,5.7,11,ESE,8,86
-Mon Dec 7,2:00 AM,74.6,80.2,2,0,Mainly Clear,5.5,10.1,SE,42,85
-Mon Dec 7,3:00 AM,74.3,79.7,2,0,Partly Cloudy,4.9,9.4,SE,51,83
-Mon Dec 7,4:00 AM,73.8,79.2,2,0,Mainly Clear,5.3,8.3,ESE,26,86
-Mon Dec 7,5:00 AM,74.4,80.5,1,0,Mainly Clear,5.8,9.8,SE,28,89
-Mon Dec 7,6:00 AM,74.2,79.5,1,0,Clear,5.5,8.3,SE,15,85
-Mon Dec 7,7:00 AM,73.6,78.3,1,0,Overcast,5.6,8.1,SE,100,83
-Mon Dec 7,8:00 AM,76.6,83.8,0,0,Overcast,4.1,7.6,SE,100,85
-Mon Dec 7,9:00 AM,79.6,88.1,0,0,Overcast,3.5,8.1,SE,100,82
-Mon Dec 7,10:00 AM,80.2,88.2,0,0,Overcast,5.1,7.2,SSE,100,81
-Mon Dec 7,11:00 AM,80.6,88.5,0,0,Mainly Clear,4.8,5.6,SSE,21,79
-Mon Dec 7,12:00 PM,81,89.4,0,0,Mainly Clear,5.3,6,SSE,31,78
-Mon Dec 7,1:00 PM,81.2,86.6,0,0,Clear,7.8,8.7,SE,11,68
-Mon Dec 7,2:00 PM,81,86.6,0,0,Clear,7.3,8.3,SE,5,70
-Mon Dec 7,3:00 PM,80.5,85.1,0,0,Clear,7.1,8.3,SE,16,69
-Mon Dec 7,4:00 PM,79.4,84,0,0,Clear,6.4,8.1,SE,10,70
-Mon Dec 7,5:00 PM,76.9,82.1,0,0,Overcast,4.4,7.2,ESE,100,75
-Mon Dec 7,6:00 PM,75.1,79.6,0,0,Partly Cloudy,4,5.8,ESE,53,75
-Mon Dec 7,7:00 PM,73.7,77.9,0,0,Overcast,4.3,5.6,E,100,77
-Mon Dec 7,8:00 PM,73,77.1,0,0,Overcast,4.5,6.7,E,100,79
-Mon Dec 7,9:00 PM,72.5,76.6,0,0,Overcast,4.2,8.1,ENE,100,80
-Mon Dec 7,10:00 PM,71.9,75.9,0,0,Overcast,4,7.6,ENE,100,80
-Mon Dec 7,11:00 PM,71.5,75.5,0,0,Overcast,4,6.9,NE,100,81
+Mon Dec 7,12:00 AM,72.8,78.2,3,0,Clear,5,10.1,E,4,88
+Mon Dec 7,1:00 AM,72.5,77.8,4,0,Clear,4.7,10.7,ENE,2,88
+Mon Dec 7,2:00 AM,72.7,77.5,3,0,Clear,5.6,11.6,E,3,86
+Mon Dec 7,3:00 AM,73.2,77.6,1,0,Clear,6,10.5,ESE,0,84
+Mon Dec 7,4:00 AM,73,77.4,1,0,Clear,5.2,9.2,ESE,0,82
+Mon Dec 7,5:00 AM,72.7,77.5,1,0,Clear,4.3,9.4,ESE,6,83
+Mon Dec 7,6:00 AM,73.2,77.1,1,0,Clear,6.5,10.1,SE,0,82
+Mon Dec 7,7:00 AM,73.4,77.7,0,0,Clear,6.5,10.5,SE,0,84
+Mon Dec 7,8:00 AM,76.4,83,0,0,Clear,7.6,13.4,ESE,7,90
+Mon Dec 7,9:00 AM,78.8,85.4,0,0,Clear,7.6,10.1,ESE,2,83
+Mon Dec 7,10:00 AM,79.7,86,0,0,Clear,8.2,10.1,SE,6,80
+Mon Dec 7,11:00 AM,80.5,88.2,0,0,Mainly Clear,6.3,8.3,SSE,34,80
+Mon Dec 7,12:00 PM,80.6,88.2,0,0,Clear,5.8,6.9,SSE,19,79
+Mon Dec 7,1:00 PM,80.8,89.4,1,0,Mainly Clear,4.7,4.9,SSE,27,79
+Mon Dec 7,2:00 PM,80.7,88.4,1,0,Clear,5.9,6.7,SSE,9,77
+Mon Dec 7,3:00 PM,80.6,87.4,0,0,Clear,5.2,6,SE,5,75
+Mon Dec 7,4:00 PM,79.7,86.4,0,0,Clear,5.6,6.9,SE,0,77
+Mon Dec 7,5:00 PM,77.9,85.8,0,0,Clear,3,5.1,SE,0,82
+Mon Dec 7,6:00 PM,76,82,0,0,Clear,4.8,7.2,ESE,0,82
+Mon Dec 7,7:00 PM,75.2,81,0,0,Clear,4.5,6.9,ESE,0,82
+Mon Dec 7,8:00 PM,74.5,79.9,0,0,Clear,4.5,7.6,ESE,0,82
+Mon Dec 7,9:00 PM,73.8,79.5,0,0,Clear,3.7,8.1,E,0,84
+Mon Dec 7,10:00 PM,73.2,78.1,0,0,Partly Cloudy,4.6,9.4,E,74,83
+Mon Dec 7,11:00 PM,72.7,77.2,0,0,Clear,4.9,9.8,E,19,83
+Tue Dec 8,12:00 AM,72.7,76.5,0,0,Clear,4.9,8.9,ESE,4,79
+Tue Dec 8,1:00 AM,72.5,75.6,0,0,Overcast,4.9,7.6,ESE,100,75
+Tue Dec 8,2:00 AM,72.4,75.2,0,0,Clear,6,7.8,SE,6,77
+Tue Dec 8,3:00 AM,72.4,75.3,0,0,Mainly Clear,5.8,7.6,SE,27,77
+Tue Dec 8,4:00 AM,72.2,75.6,0,0,Mainly Clear,4.2,6,SE,38,76
+Tue Dec 8,5:00 AM,71.9,75.4,0,0,Clear,3.2,5.4,SE,4,75
+Tue Dec 8,6:00 AM,71.9,75.2,0,0,Overcast,3.6,5.1,SSE,100,75
+Tue Dec 8,7:00 AM,71.4,75.7,0,0,Clear,1.2,3.6,SE,7,76
+Tue Dec 8,8:00 AM,74.5,81.2,0,0,Clear,1.9,3.8,E,11,83
+Tue Dec 8,9:00 AM,78.4,86.8,0,0,Clear,0.8,2.5,ENE,18,79
+Tue Dec 8,10:00 AM,79.7,87.5,0,0,Mainly Clear,1.6,2.7,S,24,75
+Tue Dec 8,11:00 AM,80.2,87.5,0,0,Clear,3.2,3.4,SW,11,73
+Tue Dec 8,12:00 PM,80.6,88.2,1,0,Clear,4.7,4.9,SW,6,71
+Tue Dec 8,1:00 PM,80.6,88.2,1,0,Clear,4.9,5.4,WSW,8,71
+Tue Dec 8,2:00 PM,80.6,87.7,1,0,Clear,5,5.4,WNW,4,73
+Tue Dec 8,3:00 PM,79.9,85.4,1,0,Clear,5.5,5.8,NW,1,71
+Tue Dec 8,4:00 PM,79.1,85,1,0,Clear,3.5,3.8,NNW,0,71
+Tue Dec 8,5:00 PM,77,82.2,1,0,Clear,4.9,6.3,NNE,0,76
+Tue Dec 8,6:00 PM,76.5,80.7,1,0,Clear,5.9,6.6,NE,0,74
+Tue Dec 8,7:00 PM,77.2,80.6,1,0,Clear,7.7,8.3,ENE,0,72
+Tue Dec 8,8:00 PM,78.5,81.1,1,0,Clear,9.8,10.1,ENE,0,69
+Tue Dec 8,9:00 PM,78.5,80.8,1,0,Clear,10.6,11,ENE,0,69
+Tue Dec 8,10:00 PM,78.4,80.6,1,0,Clear,10.6,10.7,ENE,0,69
+Tue Dec 8,11:00 PM,78.4,80.4,1,0,Clear,10.8,11,ENE,0,69
