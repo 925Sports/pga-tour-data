@@ -1,52 +1,52 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: TPC Sawgrass | Updated: 12/9/2026, 8:55:18 PM",,,,,,,,,,,
+PGA Tour Q-School presented by Korn Ferry – Hourly Weather Forecast,,,,,,,,,,,
+"Location: TPC Sawgrass | Updated: 12/10/2026, 4:55:18 AM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
-Wed Dec 9,12:00 AM,62.9,62.4,0,0,Overcast,11.1,16.1,NNW,100,97
-Wed Dec 9,1:00 AM,62.9,62.8,0,0,Overcast,9.9,14.5,NNW,100,95
-Wed Dec 9,2:00 AM,62.6,61.5,0,0,Overcast,11.3,18.3,NNW,100,94
-Wed Dec 9,3:00 AM,62.5,61.8,0,0,Overcast,10.3,16.3,NNW,100,94
-Wed Dec 9,4:00 AM,62.4,62.7,0,0,Overcast,7.8,14.1,N,100,93
-Wed Dec 9,5:00 AM,62.1,63.4,0,0,Overcast,4.9,8.7,NNW,100,92
-Wed Dec 9,6:00 AM,62,63.1,0,0,Overcast,5.1,7.4,NNW,100,93
-Wed Dec 9,7:00 AM,61.4,63.1,0,0,Fog,3.7,6,NW,100,94
-Wed Dec 9,8:00 AM,61.3,63.3,0,0,Overcast,4.2,6.5,NW,100,98
-Wed Dec 9,9:00 AM,62.6,64.2,0,0,Fog,5,6.7,NNW,100,94
-Wed Dec 9,10:00 AM,64,66,0,0,Overcast,4.6,5.8,NNW,100,91
-Wed Dec 9,11:00 AM,65.7,67.5,0,0,Mainly Clear,4.6,6,NNW,38,84
-Wed Dec 9,12:00 PM,66.4,67.8,0,0,Partly Cloudy,5.4,5.8,N,50,82
-Wed Dec 9,1:00 PM,66.5,67,0,0,Overcast,8.9,10.1,NNE,88,85
-Wed Dec 9,2:00 PM,66,69,2,0,Overcast,4.1,5.4,NNE,98,91
-Wed Dec 9,3:00 PM,66.7,69.7,3,0,Overcast,3.6,4,NNE,98,87
-Wed Dec 9,4:00 PM,66.1,67.5,2,0,Overcast,6.7,9.4,NNE,92,87
-Wed Dec 9,5:00 PM,65,65.1,4,0,Overcast,8.5,13.2,NNE,100,86
-Wed Dec 9,6:00 PM,63.4,62.3,14,0.016,Light Drizzle,11.4,14.8,N,100,91
-Wed Dec 9,7:00 PM,63.8,63.6,20,0,Overcast,10.1,13,NE,100,93
-Wed Dec 9,8:00 PM,63.4,61.5,27,0,Overcast,13.1,17,NE,100,91
-Wed Dec 9,9:00 PM,63.3,61.8,48,0.055,Slight Rain,11.5,16.1,NE,100,89
-Wed Dec 9,10:00 PM,63.3,62.2,43,0.24,Moderate Rain,12,17,NE,100,94
-Wed Dec 9,11:00 PM,64.3,63.7,48,0,Overcast,12.1,17.2,NE,100,95
-Thu Dec 10,12:00 AM,64.7,65.5,21,0,Overcast,9.4,12.3,NNE,100,96
-Thu Dec 10,1:00 AM,63.4,62.2,18,0,Overcast,12.8,15.7,NNE,100,95
-Thu Dec 10,2:00 AM,63,63.3,19,0.028,Moderate Drizzle,9.2,12.1,NE,100,96
-Thu Dec 10,3:00 AM,63.9,66.4,46,0,Overcast,4.5,6.5,NE,100,95
-Thu Dec 10,4:00 AM,64,66.2,51,0,Overcast,5.9,6.9,NW,100,97
-Thu Dec 10,5:00 AM,63.7,66.4,64,0.028,Moderate Drizzle,4.1,5.4,W,100,96
-Thu Dec 10,6:00 AM,63.4,65.9,65,0.043,Dense Drizzle,4.5,5.1,W,100,97
-Thu Dec 10,7:00 AM,63.5,66.6,68,0,Overcast,3.3,4.5,W,100,97
-Thu Dec 10,8:00 AM,63.1,64.8,54,0,Overcast,6,11.2,W,100,96
-Thu Dec 10,9:00 AM,64.5,66.1,25,0,Overcast,6.6,15.2,WSW,100,93
-Thu Dec 10,10:00 AM,64.8,65.3,13,0,Overcast,10,19.2,WNW,100,94
-Thu Dec 10,11:00 AM,64.5,64.3,7,0,Overcast,10.7,22.8,WNW,100,93
-Thu Dec 10,12:00 PM,63.7,63.3,3,0,Overcast,10.7,19.5,WNW,100,94
-Thu Dec 10,1:00 PM,63.4,62.2,2,0,Overcast,11.5,23.3,WNW,100,91
-Thu Dec 10,2:00 PM,62.8,62,1,0,Overcast,9.9,19.7,WNW,86,91
-Thu Dec 10,3:00 PM,62.4,60.8,1,0,Overcast,11,21.7,W,100,89
-Thu Dec 10,4:00 PM,61.7,59.8,0,0,Overcast,10.6,23.7,W,100,87
-Thu Dec 10,5:00 PM,60.6,57.8,0,0,Overcast,11.7,25.7,W,100,87
-Thu Dec 10,6:00 PM,58.6,54.8,0,0,Clear,12.1,28.6,W,12,85
-Thu Dec 10,7:00 PM,57.5,54.1,0,0,Clear,10.1,29.1,W,3,85
-Thu Dec 10,8:00 PM,56,51.3,0,0,Clear,11.9,28.2,W,12,83
-Thu Dec 10,9:00 PM,55.2,50.3,0,0,Overcast,11.6,31.1,WNW,100,82
-Thu Dec 10,10:00 PM,53.7,47.8,0,0,Overcast,12.1,30,W,100,78
-Thu Dec 10,11:00 PM,52.3,46.6,0,0,Clear,11.1,30.6,W,11,79
+Thu Dec 10,12:00 AM,62,60.3,32,0.016,Light Drizzle,10.8,15.4,NNE,100,89
+Thu Dec 10,1:00 AM,61.7,60.6,27,0.016,Light Drizzle,9.9,13.9,NE,100,92
+Thu Dec 10,2:00 AM,62,60.2,40,0,Overcast,11.7,16.3,ENE,100,92
+Thu Dec 10,3:00 AM,62.6,63,60,0.028,Moderate Drizzle,7.6,11,NNE,100,93
+Thu Dec 10,4:00 AM,62.9,64.9,61,0.055,Slight Rain,4.9,6.7,NNE,100,95
+Thu Dec 10,5:00 AM,63.2,65.3,69,0,Overcast,4.9,7.6,E,100,95
+Thu Dec 10,6:00 AM,63.8,65.8,47,0,Overcast,5.1,12.3,SE,100,94
+Thu Dec 10,7:00 AM,63.9,66.5,49,0,Overcast,5,8.5,WSW,100,97
+Thu Dec 10,8:00 AM,63.8,66,34,0.299,Heavy Rain,5.9,7.8,W,100,98
+Thu Dec 10,9:00 AM,63.8,66.2,23,0,Overcast,5,8.3,WNW,100,97
+Thu Dec 10,10:00 AM,63.4,63.9,17,0.071,Slight Rain,9.3,14.5,WNW,100,97
+Thu Dec 10,11:00 AM,61.7,60.6,5,0,Overcast,10.9,17.7,NW,100,95
+Thu Dec 10,12:00 PM,61.2,59.7,3,0,Overcast,11.5,19.7,NW,100,95
+Thu Dec 10,1:00 PM,60.9,58.9,1,0,Overcast,11.5,20.4,WNW,100,93
+Thu Dec 10,2:00 PM,62,61.4,1,0,Overcast,8.5,20.4,WNW,91,90
+Thu Dec 10,3:00 PM,62.6,61.4,1,0,Overcast,10.3,18.3,WNW,100,89
+Thu Dec 10,4:00 PM,61.7,59.3,0,0,Overcast,11.7,23,WNW,100,87
+Thu Dec 10,5:00 PM,60.5,57.5,0,0,Overcast,11.9,25.3,W,100,86
+Thu Dec 10,6:00 PM,59.2,55.4,0,0,Overcast,12.1,27.1,W,81,84
+Thu Dec 10,7:00 PM,57.1,53.4,0,0,Clear,10.7,26.6,W,2,85
+Thu Dec 10,8:00 PM,55.7,50.7,0,0,Clear,12.4,30,W,0,82
+Thu Dec 10,9:00 PM,54,48.2,0,0,Clear,12.5,32,W,13,80
+Thu Dec 10,10:00 PM,53,46.8,0,0,Partly Cloudy,13,31.3,WNW,64,80
+Thu Dec 10,11:00 PM,52.6,46.6,0,0,Overcast,11.7,31.1,W,100,78
+Fri Dec 11,12:00 AM,51.7,45.2,0,0,Clear,12.1,31.8,W,0,76
+Fri Dec 11,1:00 AM,50.8,44.6,0,0,Clear,11.6,32.7,W,0,80
+Fri Dec 11,2:00 AM,50.1,42.9,0,0,Clear,13.5,33.8,WNW,0,80
+Fri Dec 11,3:00 AM,49,41,0,0,Clear,14.7,34.9,WNW,0,79
+Fri Dec 11,4:00 AM,47.7,39.7,0,0,Clear,13.9,34.2,WNW,0,78
+Fri Dec 11,5:00 AM,46.9,38.9,0,0,Clear,13.6,34.7,WNW,0,78
+Fri Dec 11,6:00 AM,46.3,38.6,0,0,Clear,12.8,32.2,WNW,1,80
+Fri Dec 11,7:00 AM,45.8,38.4,0,0,Clear,12.1,30.6,WNW,3,81
+Fri Dec 11,8:00 AM,46.3,38.8,0,0,Clear,12.4,29.3,WNW,7,81
+Fri Dec 11,9:00 AM,48.3,40.4,0,0,Clear,13.7,26.4,WNW,10,77
+Fri Dec 11,10:00 AM,49.5,41.5,0,0,Clear,14.3,25.1,WNW,12,75
+Fri Dec 11,11:00 AM,51,43.5,0,0,Clear,13.4,22.8,WNW,9,73
+Fri Dec 11,12:00 PM,52.3,45.8,0,0,Clear,12.8,19.9,WNW,8,71
+Fri Dec 11,1:00 PM,53.6,47.3,0,0,Clear,12.3,17.7,WNW,11,67
+Fri Dec 11,2:00 PM,54.2,47.3,0,0,Clear,12.1,19.5,WNW,9,65
+Fri Dec 11,3:00 PM,54.5,47.9,0,0,Clear,11.3,18.1,WNW,6,64
+Fri Dec 11,4:00 PM,53.8,47.7,0,0,Clear,10,16.8,WNW,5,66
+Fri Dec 11,5:00 PM,51.5,46.5,0,0,Clear,7.4,15,WNW,1,71
+Fri Dec 11,6:00 PM,49.4,44.9,0,0,Clear,6.3,15,WNW,0,77
+Fri Dec 11,7:00 PM,48.5,43.4,0,0,Clear,6.9,16.3,WNW,0,76
+Fri Dec 11,8:00 PM,47.6,42.2,0,0,Clear,7.3,17.7,NW,0,76
+Fri Dec 11,9:00 PM,46.7,40.5,0,0,Clear,9,17.9,NW,2,76
+Fri Dec 11,10:00 PM,46,39.9,0,0,Clear,8.6,19.2,NNW,0,77
+Fri Dec 11,11:00 PM,45.2,39,0,0,Clear,8.2,17.9,NW,0,76
