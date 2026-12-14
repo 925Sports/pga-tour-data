@@ -1,52 +1,52 @@
-Error fetching weather: Open-Meteo HTTP 429,,,,,,,,,,,
-"Location: TPC Sawgrass | Updated: 12/13/2026, 3:55:19 AM",,,,,,,,,,,
+PGA Tour Q-School presented by Korn Ferry – Hourly Weather Forecast,,,,,,,,,,,
+"Location: TPC Sawgrass | Updated: 12/13/2026, 6:55:27 PM",,,,,,,,,,,
 ,,,,,,,,,,,
 Date,Time,Temp (°F),Feels Like (°F),Precip %,Precip (in),Conditions,Wind (mph),Gusts (mph),Wind Dir,Cloud Cover %,Humidity %
 Sun Dec 13,12:00 AM,62.3,61.4,11,0,Overcast,7,13.6,ENE,99,81
 Sun Dec 13,1:00 AM,62.6,62.8,4,0,Overcast,6.5,13.4,ENE,100,88
 Sun Dec 13,2:00 AM,64.3,63.5,1,0,Mainly Clear,10.6,17.2,ENE,25,88
-Sun Dec 13,3:00 AM,62,63,1,0,Mainly Clear,2.9,11.9,SSE,27,83
-Sun Dec 13,4:00 AM,59.4,58.8,1,0,Overcast,5.4,5.4,NW,100,86
-Sun Dec 13,5:00 AM,58.4,57.7,3,0,Overcast,4.9,5.4,NW,100,86
-Sun Dec 13,6:00 AM,58.8,58.9,1,0,Overcast,2.9,2.5,N,100,85
-Sun Dec 13,7:00 AM,59.4,59.7,1,0,Overcast,3,3.1,NNE,100,85
-Sun Dec 13,8:00 AM,60.8,61,7,0,Overcast,5.9,4.5,NE,96,91
-Sun Dec 13,9:00 AM,64,65.4,3,0,Overcast,6,9.2,ENE,100,91
-Sun Dec 13,10:00 AM,68,69,11,0,Overcast,9.6,13.4,E,100,87
-Sun Dec 13,11:00 AM,69.9,72.4,6,0,Overcast,8.6,11,ESE,100,89
-Sun Dec 13,12:00 PM,70.1,73.4,12,0,Overcast,8.1,9.6,ESE,100,91
-Sun Dec 13,1:00 PM,70.3,73.3,12,0,Overcast,7.9,24.2,E,100,88
-Sun Dec 13,2:00 PM,71.8,73.7,20,0,Overcast,10.8,24.2,ESE,100,85
-Sun Dec 13,3:00 PM,71.1,72.2,15,0,Overcast,11.4,29.1,SE,100,83
-Sun Dec 13,4:00 PM,69.2,69.8,23,0,Overcast,10.9,24.2,SE,100,84
-Sun Dec 13,5:00 PM,68.4,69,14,0,Overcast,9.8,21,SE,100,83
-Sun Dec 13,6:00 PM,67.7,67.8,20,0,Overcast,11.2,21.3,SE,100,86
-Sun Dec 13,7:00 PM,68.1,67.9,9,0,Overcast,12.2,23.3,SE,100,86
-Sun Dec 13,8:00 PM,68,67.8,12,0,Overcast,11.7,23.9,SE,100,85
-Sun Dec 13,9:00 PM,67.7,69.7,22,0,Overcast,7.3,21.5,SE,100,88
-Sun Dec 13,10:00 PM,68.1,69.1,46,0,Overcast,11.4,23.5,SE,100,92
-Sun Dec 13,11:00 PM,68,69.2,82,0,Overcast,11.5,21.9,SSE,100,94
-Mon Dec 14,12:00 AM,68.3,68.3,80,0.028,Moderate Drizzle,15.2,25.7,SE,100,95
-Mon Dec 14,1:00 AM,68.3,70,96,0.043,Dense Drizzle,10.3,20.1,S,100,93
-Mon Dec 14,2:00 AM,67.8,71.2,85,0.055,Slight Rain,6.5,15.9,SSE,100,95
-Mon Dec 14,3:00 AM,67.8,71.3,68,0,Overcast,6.3,14.1,S,100,95
-Mon Dec 14,4:00 AM,67,70.7,46,0,Overcast,5.6,13,SE,100,97
-Mon Dec 14,5:00 AM,67.8,70.8,46,0,Overcast,7.7,14.3,SSE,100,96
-Mon Dec 14,6:00 AM,68.3,71.1,34,0.157,Moderate Rain,8.9,16.3,SSE,100,96
-Mon Dec 14,7:00 AM,68.6,71.2,28,0,Overcast,9.2,15.4,SSE,100,95
-Mon Dec 14,8:00 AM,69.3,73,26,0.028,Moderate Drizzle,7.5,12.8,SSE,100,95
-Mon Dec 14,9:00 AM,69.9,74.5,29,0,Overcast,6.3,13.4,SSE,100,96
-Mon Dec 14,10:00 AM,71.9,76.2,28,0,Overcast,8.3,16.3,SSW,100,92
-Mon Dec 14,11:00 AM,72.6,75.8,27,0.028,Moderate Drizzle,11.5,26.4,SSW,100,92
-Mon Dec 14,12:00 PM,70.4,74.8,15,0.197,Moderate Rain,6.9,13.6,SW,95,94
-Mon Dec 14,1:00 PM,73.3,77.2,42,0.087,Slight Showers,10.4,26.2,SSW,100,91
-Mon Dec 14,2:00 PM,74.1,79.3,61,0.228,Moderate Showers,9.2,17.9,SE,100,93
-Mon Dec 14,3:00 PM,66.8,70.3,75,0.213,Moderate Rain,6.1,7.2,NNE,100,98
-Mon Dec 14,4:00 PM,65.9,64,94,0.114,Moderate Rain,16.6,30,WNW,100,94
-Mon Dec 14,5:00 PM,64.3,62.4,94,0.228,Moderate Rain,14.9,27.7,NW,100,94
-Mon Dec 14,6:00 PM,62.6,59.7,94,0.24,Moderate Rain,14.9,31.5,NW,100,91
-Mon Dec 14,7:00 PM,62.1,59.4,94,0.197,Moderate Rain,14.3,28.4,NW,100,92
-Mon Dec 14,8:00 PM,62,64.1,89,0.197,Moderate Rain,3.5,14.3,WNW,100,94
-Mon Dec 14,9:00 PM,61.9,63,89,0.213,Moderate Rain,6.1,12.1,SW,100,96
-Mon Dec 14,10:00 PM,62.1,62.9,89,0.071,Slight Rain,6.6,15.9,SW,100,94
-Mon Dec 14,11:00 PM,62.3,62.3,89,0.016,Light Drizzle,8.1,17.7,SSW,100,92
+Sun Dec 13,3:00 AM,63,63.3,1,0,Clear,5.3,11.9,SE,0,83
+Sun Dec 13,4:00 AM,60.9,61.3,1,0,Mainly Clear,2.4,6.3,SSW,22,80
+Sun Dec 13,5:00 AM,60.2,60.7,1,0,Mainly Clear,1.6,7.8,SSW,33,80
+Sun Dec 13,6:00 AM,60.2,60.8,1,0,Overcast,0.9,7.2,NNE,99,78
+Sun Dec 13,7:00 AM,59.9,59.5,3,0,Overcast,5.3,5.1,NNW,98,86
+Sun Dec 13,8:00 AM,61.1,61.2,4,0,Mainly Clear,6.6,7.6,NNE,45,92
+Sun Dec 13,9:00 AM,65.6,68.6,3,0,Overcast,4.8,8.7,NE,99,95
+Sun Dec 13,10:00 AM,68,70.3,4,0,Overcast,8.5,12.1,ENE,100,93
+Sun Dec 13,11:00 AM,70.4,74.2,14,0,Overcast,4,8.9,E,100,83
+Sun Dec 13,12:00 PM,69,70.9,14,0,Overcast,7.4,13.6,E,99,84
+Sun Dec 13,1:00 PM,71.4,74,32,0,Overcast,8.8,22.8,ESE,100,85
+Sun Dec 13,2:00 PM,69.2,70.7,31,0,Overcast,8.8,25.3,ESE,99,84
+Sun Dec 13,3:00 PM,69.5,70.5,25,0,Overcast,9.8,22.4,ESE,100,83
+Sun Dec 13,4:00 PM,69.3,69.7,27,0,Overcast,11.5,23.9,ESE,99,84
+Sun Dec 13,5:00 PM,68.2,68.7,18,0,Overcast,10.1,20.1,ESE,100,85
+Sun Dec 13,6:00 PM,68.2,68.5,11,0,Overcast,11.1,19.2,ESE,100,86
+Sun Dec 13,7:00 PM,68.4,68.4,7,0.028,Moderate Drizzle,11.9,21.5,SE,100,85
+Sun Dec 13,8:00 PM,67.4,70.3,12,0,Overcast,5.4,13.4,SE,100,90
+Sun Dec 13,9:00 PM,69,67.5,27,0,Overcast,15.8,26.6,SE,100,85
+Sun Dec 13,10:00 PM,69.3,68,56,0.028,Moderate Drizzle,17.4,30.2,SE,100,89
+Sun Dec 13,11:00 PM,68.6,66.4,57,0,Overcast,18.3,32.2,SE,100,88
+Mon Dec 14,12:00 AM,68.6,68.6,75,0,Overcast,14.7,28.4,SE,100,93
+Mon Dec 14,1:00 AM,69.6,71.6,91,0.976,Heavy Rain,10.8,27.1,SSE,100,92
+Mon Dec 14,2:00 AM,69.2,71.2,92,0.043,Dense Drizzle,11.5,17.4,SSE,100,95
+Mon Dec 14,3:00 AM,69.9,71.7,77,0.055,Slight Rain,11.5,23.3,SSE,100,92
+Mon Dec 14,4:00 AM,70.6,72.5,43,0,Overcast,11.3,25.3,S,100,90
+Mon Dec 14,5:00 AM,71.1,72.4,43,0,Overcast,12.8,27.1,S,100,88
+Mon Dec 14,6:00 AM,71.8,69.3,49,0.028,Moderate Drizzle,21.2,38.3,SSW,100,85
+Mon Dec 14,7:00 AM,71.6,71.4,54,0.087,Slight Showers,17.1,32,SSW,100,89
+Mon Dec 14,8:00 AM,71.4,72.1,42,0.043,Dense Drizzle,14.4,33.8,SSW,100,88
+Mon Dec 14,9:00 AM,68.4,68.6,54,0.142,Moderate Rain,13.5,29.1,SSW,100,91
+Mon Dec 14,10:00 AM,69.5,70.8,45,0,Overcast,11.7,22.4,S,100,90
+Mon Dec 14,11:00 AM,71,72.7,43,0.016,Light Drizzle,10.7,20.6,SSW,100,86
+Mon Dec 14,12:00 PM,74.1,76.1,37,0.016,Light Drizzle,13.3,27.7,S,100,85
+Mon Dec 14,1:00 PM,73.3,75.4,51,0.043,Dense Drizzle,12,28,SW,100,85
+Mon Dec 14,2:00 PM,71,76,56,0.256,Moderate Rain,6.3,16.1,WSW,100,94
+Mon Dec 14,3:00 PM,67.6,68.5,62,0.028,Moderate Drizzle,9.8,16.8,NW,100,88
+Mon Dec 14,4:00 PM,67.5,71.8,78,0.311,Heavy Rain,2.7,6.5,NW,100,91
+Mon Dec 14,5:00 PM,66.5,69.7,73,0.142,Moderate Rain,4.8,10.1,N,100,93
+Mon Dec 14,6:00 PM,65.6,69.9,85,0.126,Moderate Rain,2.6,7.8,N,100,96
+Mon Dec 14,7:00 PM,65.2,68.5,82,0.098,Moderate Rain,4.5,5.1,ESE,100,97
+Mon Dec 14,8:00 PM,64.9,68.5,84,0.087,Slight Rain,3.3,9.6,WSW,100,96
+Mon Dec 14,9:00 PM,64.6,67.6,86,0,Overcast,4.4,6,SSW,100,97
+Mon Dec 14,10:00 PM,64.1,67.5,86,0.028,Moderate Drizzle,3.5,4,SSE,100,98
+Mon Dec 14,11:00 PM,64,67.2,82,0,Overcast,4,4.5,S,100,98
