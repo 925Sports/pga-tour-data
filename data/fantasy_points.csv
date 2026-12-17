@@ -1,319 +1,475 @@
 player_name,Player Name,Slate-Tournament,Headshot,Player ID,Draftable ID,Tournament,Game Start Time,Salary,Fantasy Points,Ownership,Made Cut,MC,Win,Top 5,Top 10,Top 20,Teetime,Course,updated_at
-Michael Brennan,Michael Brennan,Showdown: Round,,762470,45300156,Round 3,12/13/2026,10900,34.7,23.86,0,0,226875.0 (0.00),4085.7 (0.02),-43.7 (0.30),,12:22:36 PM,AB,2026-12-17T02:25:35.716085Z
-Casey Jarvis,Casey Jarvis,Classic: DP,,700282,45273442,DP World Tour,12/9/2026,10700,25.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716098Z
-Casey Jarvis,Casey Jarvis,Classic: DP,,700282,45273442,DP World Tour,12/9/2026,10700,25.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716100Z
-Dean Burmester,Dean Burmester,Classic: DP,https://dkn.gs/sports/images/golf/players/50/770.png,851,45273443,DP World Tour,12/9/2026,10500,25.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716102Z
-Dean Burmester,Dean Burmester,Classic: DP,https://dkn.gs/sports/images/golf/players/50/770.png,851,45273443,DP World Tour,12/9/2026,10500,25.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716103Z
-Tom Kim,Tom Kim,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/468158.png,700009,45300158,Round 3,12/13/2026,10400,35,30.7,0,0,323571.4 (0.00),20142.9 (0.00),271.7 (0.27),,11:55:36 AM,AB,2026-12-17T02:25:35.716105Z
-Jayden Trey Schaper,Jayden Trey Schaper,Classic: DP,,700083,45273444,DP World Tour,12/9/2026,10200,24.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716107Z
-Jayden Trey Schaper,Jayden Trey Schaper,Classic: DP,,700083,45273444,DP World Tour,12/9/2026,10200,24.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716111Z
-Antoine Rozner,Antoine Rozner,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60536.png,692778,45273445,DP World Tour,12/9/2026,10100,24.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716114Z
-Antoine Rozner,Antoine Rozner,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60536.png,692778,45273445,DP World Tour,12/9/2026,10100,24.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716116Z
-Branden Grace,Branden Grace,Classic: DP,https://dkn.gs/sports/images/golf/players/50/661.png,956,45273446,DP World Tour,12/9/2026,9900,24.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716117Z
-Branden Grace,Branden Grace,Classic: DP,https://dkn.gs/sports/images/golf/players/50/661.png,956,45273446,DP World Tour,12/9/2026,9900,24.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716119Z
-Jacob Bridgeman,Jacob Bridgeman,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/640848.png,764548,45300160,Round 3,12/13/2026,9700,35.12,28.83,0,0,43636.4 (0.00),985.0 (0.09),-468.4 (0.82),,12:33:36 PM,AB,2026-12-17T02:25:35.716120Z
-Hennie Du Plessis,Hennie Du Plessis,Classic: DP,,354076,45273447,DP World Tour,12/9/2026,9500,23.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716122Z
-Hennie Du Plessis,Hennie Du Plessis,Classic: DP,,354076,45273447,DP World Tour,12/9/2026,9500,23.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716123Z
-John Parry,John Parry,Classic: DP,https://dkn.gs/sports/images/golf/players/50/450617.png,708,45273448,DP World Tour,12/9/2026,9400,23.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716125Z
-John Parry,John Parry,Classic: DP,https://dkn.gs/sports/images/golf/players/50/450617.png,708,45273448,DP World Tour,12/9/2026,9400,23.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716126Z
-Josele Ballester,Josele Ballester,Classic: DP,,773808,45273449,DP World Tour,12/9/2026,9300,23.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716128Z
-Josele Ballester,Josele Ballester,Classic: DP,,773808,45273449,DP World Tour,12/9/2026,9300,23.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716130Z
-Nathan Kimsey,Nathan Kimsey,Classic: DP,,345110,45273450,DP World Tour,12/9/2026,9200,22.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716132Z
-Nathan Kimsey,Nathan Kimsey,Classic: DP,,345110,45273450,DP World Tour,12/9/2026,9200,22.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716133Z
-Chris Gotterup,Chris Gotterup,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/525575.png,703905,45300164,Round 3,12/13/2026,9100,35.6,30.28,0,0,294166.7 (0.00),21500.0 (0.00),3620.0 (0.03),,11:33:36 AM,AB,2026-12-17T02:25:35.716135Z
-Martin Couvra,Martin Couvra,Classic: DP,,768104,45273451,DP World Tour,12/9/2026,9100,22.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716136Z
-Martin Couvra,Martin Couvra,Classic: DP,,768104,45273451,DP World Tour,12/9/2026,9100,22.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716137Z
-Angel Hidalgo,Angel Hidalgo,Classic: DP,,670990,45273452,DP World Tour,12/9/2026,9000,22.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716139Z
-Angel Hidalgo,Angel Hidalgo,Classic: DP,,670990,45273452,DP World Tour,12/9/2026,9000,22.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716140Z
-Laurie Canter,Laurie Canter,Classic: DP,,834,45273453,DP World Tour,12/9/2026,8900,22.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716142Z
-Laurie Canter,Laurie Canter,Classic: DP,,834,45273453,DP World Tour,12/9/2026,8900,22.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716143Z
-Gregorio De Leo,Gregorio De Leo,Classic: DP,,753705,45273454,DP World Tour,12/9/2026,8800,22.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716145Z
-Gregorio De Leo,Gregorio De Leo,Classic: DP,,753705,45273454,DP World Tour,12/9/2026,8800,22.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716147Z
-Julien Guerrier,Julien Guerrier,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60414.png,1121,45273455,DP World Tour,12/9/2026,8700,21.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716148Z
-Julien Guerrier,Julien Guerrier,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60414.png,1121,45273455,DP World Tour,12/9/2026,8700,21.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716149Z
-Freddy Schott,Freddy Schott,Classic: DP,,721368,45273456,DP World Tour,12/9/2026,8600,21.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716151Z
-Freddy Schott,Freddy Schott,Classic: DP,,721368,45273456,DP World Tour,12/9/2026,8600,21.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716152Z
-Akshay Bhatia,Akshay Bhatia,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/952.png,694628,45300168,Round 3,12/13/2026,8500,34.4,26.2,0,0,294166.7 (0.00),21750.0 (0.00),5220.0 (0.02),,11:44:36 AM,AB,2026-12-17T02:25:35.716153Z
-Alejandro Del Rey,Alejandro Del Rey,Classic: DP,,670992,45273457,DP World Tour,12/9/2026,8500,21.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716155Z
-Alejandro Del Rey,Alejandro Del Rey,Classic: DP,,670992,45273457,DP World Tour,12/9/2026,8500,21.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716156Z
-Calum Hill,Calum Hill,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60387.png,671062,45273458,DP World Tour,12/9/2026,8400,21.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716158Z
-Calum Hill,Calum Hill,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60387.png,671062,45273458,DP World Tour,12/9/2026,8400,21.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716159Z
-Tom Vaillant,Tom Vaillant,Classic: DP,,768110,45273459,DP World Tour,12/9/2026,8300,21.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716161Z
-Tom Vaillant,Tom Vaillant,Classic: DP,,768110,45273459,DP World Tour,12/9/2026,8300,21.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716162Z
-Romain Langasque,Romain Langasque,Classic: DP,https://dkn.gs/sports/images/golf/players/50/688.png,1090,45273460,DP World Tour,12/9/2026,8200,20.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716163Z
-Romain Langasque,Romain Langasque,Classic: DP,https://dkn.gs/sports/images/golf/players/50/688.png,1090,45273460,DP World Tour,12/9/2026,8200,20.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716165Z
-Joakim Lagergren,Joakim Lagergren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1153.png,673,45273461,DP World Tour,12/9/2026,8100,20.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716166Z
-Joakim Lagergren,Joakim Lagergren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1153.png,673,45273461,DP World Tour,12/9/2026,8100,20.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716168Z
-Manuel Elvira,Manuel Elvira,Classic: DP,,769413,45273462,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716169Z
-Guido Migliozzi,Guido Migliozzi,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60583.png,987,45273463,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716171Z
-Manuel Elvira,Manuel Elvira,Classic: DP,,769413,45273462,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716172Z
-Guido Migliozzi,Guido Migliozzi,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60583.png,987,45273463,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716173Z
-Julien Sale,Julien Sale,Classic: DP,,768109,45273464,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716174Z
-Todd Clements,Todd Clements,Classic: DP,,670556,45273465,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716176Z
-Julien Sale,Julien Sale,Classic: DP,,768109,45273464,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716177Z
-Todd Clements,Todd Clements,Classic: DP,,670556,45273465,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716179Z
-Scott Jamieson,Scott Jamieson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1144.png,1138,45273466,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716180Z
-Sebastian Söderberg,Sebastian Söderberg,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60233.png,839,60233,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716185Z
-Bubba Watson,Bubba Watson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/637.png,411,45273468,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716186Z
-Scott Jamieson,Scott Jamieson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1144.png,1138,45273466,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716188Z
-Sebastian Söderberg,Sebastian Söderberg,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60233.png,839,60233,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716189Z
-Bubba Watson,Bubba Watson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/637.png,411,45273468,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716190Z
-Grant Forrest,Grant Forrest,Classic: DP,,1393,45273469,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716192Z
-Eddie Pepperell,Eddie Pepperell,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1152.png,1101,45273470,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716193Z
-Oihan Guillamoundeguy,Oihan Guillamoundeguy,Classic: DP,,768105,45273471,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716195Z
-Grant Forrest,Grant Forrest,Classic: DP,,1393,45273469,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716196Z
-Eddie Pepperell,Eddie Pepperell,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1152.png,1101,45273470,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716197Z
-Oihan Guillamoundeguy,Oihan Guillamoundeguy,Classic: DP,,768105,45273471,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716199Z
-Wenyi Ding,Wenyi Ding,Classic: DP,,769378,45273472,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716200Z
-Adrian Otaegui,Adrian Otaegui,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1180.png,1125,45273473,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716201Z
-Adrien Saddier,Adrien Saddier,Classic: DP,,2649,45273474,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716203Z
-Brandon Stone,Brandon Stone,Classic: DP,https://dkn.gs/sports/images/golf/players/50/877.png,181,45273475,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716204Z
-Wenyi Ding,Wenyi Ding,Classic: DP,,769378,45273472,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716206Z
-Adrian Otaegui,Adrian Otaegui,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1180.png,1125,45273473,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716207Z
-Adrien Saddier,Adrien Saddier,Classic: DP,,2649,45273474,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716208Z
-Brandon Stone,Brandon Stone,Classic: DP,https://dkn.gs/sports/images/golf/players/50/877.png,181,45273475,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716210Z
-Ashun Wu,Ashun Wu,Classic: DP,,626,45273476,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716211Z
-Andreas Halvorsen,Andreas Halvorsen,Classic: DP,,566210,45273477,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716213Z
-Marcus Kinhult,Marcus Kinhult,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1011.png,927,45273478,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716214Z
-Hamish Brown,Hamish Brown,Classic: DP,,773778,45273479,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716215Z
-Ashun Wu,Ashun Wu,Classic: DP,,626,45273476,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716217Z
-Andreas Halvorsen,Andreas Halvorsen,Classic: DP,,566210,45273477,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716218Z
-Marcus Kinhult,Marcus Kinhult,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1011.png,927,45273478,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716220Z
-Hamish Brown,Hamish Brown,Classic: DP,,773778,45273479,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716221Z
-Daniel Van Tonder,Daniel Van Tonder,Classic: DP,,380,45273480,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716223Z
-Marcus Helligkilde,Marcus Helligkilde,Classic: DP,,702176,45273481,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716224Z
-Jannik De Bruyn,Jannik De Bruyn,Classic: DP,,721315,45273482,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716226Z
-Yanhan Zhou,Yanhan Zhou,Classic: DP,,795440,45273483,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716227Z
-Anirban Lahiri,Anirban Lahiri,Classic: DP,https://dkn.gs/sports/images/golf/players/50/585.png,846,45273484,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716229Z
-Daniel Van Tonder,Daniel Van Tonder,Classic: DP,,380,45273480,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716230Z
-Marcus Helligkilde,Marcus Helligkilde,Classic: DP,,702176,45273481,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716232Z
-Jannik De Bruyn,Jannik De Bruyn,Classic: DP,,721315,45273482,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716234Z
-Yanhan Zhou,Yanhan Zhou,Classic: DP,,795440,45273483,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716235Z
-Anirban Lahiri,Anirban Lahiri,Classic: DP,https://dkn.gs/sports/images/golf/players/50/585.png,846,45273484,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716237Z
-Jorge Campillo,Jorge Campillo,Classic: DP,https://dkn.gs/sports/images/golf/players/50/910.png,1023,45273485,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716238Z
-Cameron John,Cameron John,Classic: DP,,690257,45273486,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716240Z
-Niklas Lemke,Niklas Lemke,Classic: DP,,496763,45273487,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716241Z
-Benjamin Schmidt,Benjamin Schmidt,Classic: DP,,723288,45273488,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716242Z
-Maximilian Steinlechner,Maximilian Steinlechner,Classic: DP,,73304,45273489,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716244Z
-Jorge Campillo,Jorge Campillo,Classic: DP,https://dkn.gs/sports/images/golf/players/50/910.png,1023,45273485,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716245Z
-Cameron John,Cameron John,Classic: DP,,690257,45273486,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716247Z
-Niklas Lemke,Niklas Lemke,Classic: DP,,496763,45273487,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716248Z
-Benjamin Schmidt,Benjamin Schmidt,Classic: DP,,723288,45273488,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716249Z
-Maximilian Steinlechner,Maximilian Steinlechner,Classic: DP,,73304,45273489,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716251Z
-Ivan Cantero Gutierrez,Ivan Cantero Gutierrez,Classic: DP,,162,45273490,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716253Z
-Rocco Repetto Taylor,Rocco Repetto Taylor,Classic: DP,,861890,45273491,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716254Z
-Charlie Forster,Charlie Forster,Classic: DP,,916634,45273492,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716255Z
-Travis Smyth,Travis Smyth,Classic: DP,,670421,45273493,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716257Z
-Pablo Ereno Perez,Pablo Ereno Perez,Classic: DP,,849714,45273494,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716258Z
-Sebastian Friedrichsen,Sebastian Friedrichsen,Classic: DP,,767887,45273495,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716260Z
-Ivan Cantero Gutierrez,Ivan Cantero Gutierrez,Classic: DP,,162,45273490,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716261Z
-Rocco Repetto Taylor,Rocco Repetto Taylor,Classic: DP,,861890,45273491,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716263Z
-Charlie Forster,Charlie Forster,Classic: DP,,916634,45273492,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716264Z
-Travis Smyth,Travis Smyth,Classic: DP,,670421,45273493,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716265Z
-Pablo Ereno Perez,Pablo Ereno Perez,Classic: DP,,849714,45273494,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716267Z
-Sebastian Friedrichsen,Sebastian Friedrichsen,Classic: DP,,767887,45273495,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716268Z
-Kieran Vincent,Kieran Vincent,Classic: DP,,772964,45273496,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716270Z
-Austin Bautista,Austin Bautista,Classic: DP,,704072,45273497,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716271Z
-Michael La Sasso,Michael La Sasso,Classic: DP,,849089,45273498,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716273Z
-Wilco Nienaber,Wilco Nienaber,Classic: DP,,692905,45273499,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716274Z
-Adam Wallin,Adam Wallin,Classic: DP,,796514,45273500,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716275Z
-Eliot Baker,Eliot Baker,Classic: DP,,884939,45273501,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716277Z
-Kieran Vincent,Kieran Vincent,Classic: DP,,772964,45273496,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716278Z
-Austin Bautista,Austin Bautista,Classic: DP,,704072,45273497,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716280Z
-Michael La Sasso,Michael La Sasso,Classic: DP,,849089,45273498,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716281Z
-Wilco Nienaber,Wilco Nienaber,Classic: DP,,692905,45273499,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716283Z
-Adam Wallin,Adam Wallin,Classic: DP,,796514,45273500,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716284Z
-Eliot Baker,Eliot Baker,Classic: DP,,884939,45273501,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716285Z
-Jordan Gumberg,Jordan Gumberg,Classic: DP,,690517,45273502,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716288Z
-David Ravetto,David Ravetto,Classic: DP,,699574,45273503,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716290Z
-Louis Albertse,Louis Albertse,Classic: DP,,670547,45273504,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716291Z
-Samuel Simpson,Samuel Simpson,Classic: DP,,700281,45273505,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716293Z
-Tom Lewis,Tom Lewis,Classic: DP,https://dkn.gs/sports/images/golf/players/50/548.png,830,45273506,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716294Z
-Christiaan Burke,Christiaan Burke,Classic: DP,,768364,45273507,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716296Z
-Malan Potgieter,Malan Potgieter,Classic: DP,,916394,45273508,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716297Z
-Jordan Gumberg,Jordan Gumberg,Classic: DP,,690517,45273502,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716299Z
-David Ravetto,David Ravetto,Classic: DP,,699574,45273503,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716300Z
-Louis Albertse,Louis Albertse,Classic: DP,,670547,45273504,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716301Z
-Samuel Simpson,Samuel Simpson,Classic: DP,,700281,45273505,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716302Z
-Tom Lewis,Tom Lewis,Classic: DP,https://dkn.gs/sports/images/golf/players/50/548.png,830,45273506,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716304Z
-Christiaan Burke,Christiaan Burke,Classic: DP,,768364,45273507,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716305Z
-Malan Potgieter,Malan Potgieter,Classic: DP,,916394,45273508,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716306Z
-Matteo Cristoni,Matteo Cristoni,Classic: DP,,878622,45273509,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716308Z
-Deon Germishuys,Deon Germishuys,Classic: DP,,692904,45273510,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716309Z
-Daniel Rodrigues,Daniel Rodrigues,Classic: DP,,699770,45273511,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716310Z
-Pieter Moolman,Pieter Moolman,Classic: DP,,692908,45273512,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716312Z
-Adam Blomme,Adam Blomme,Classic: DP,,690520,45273513,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716313Z
-Renato Paratore,Renato Paratore,Classic: DP,https://dkn.gs/sports/images/golf/players/50/964.png,1187,45273514,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716314Z
-Michael Hollick,Michael Hollick,Classic: DP,,506,45273515,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716316Z
-Matteo Cristoni,Matteo Cristoni,Classic: DP,,878622,45273509,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716317Z
-Deon Germishuys,Deon Germishuys,Classic: DP,,692904,45273510,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716318Z
-Daniel Rodrigues,Daniel Rodrigues,Classic: DP,,699770,45273511,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716320Z
-Pieter Moolman,Pieter Moolman,Classic: DP,,692908,45273512,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716321Z
-Adam Blomme,Adam Blomme,Classic: DP,,690520,45273513,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716323Z
-Renato Paratore,Renato Paratore,Classic: DP,https://dkn.gs/sports/images/golf/players/50/964.png,1187,45273514,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716324Z
-Michael Hollick,Michael Hollick,Classic: DP,,506,45273515,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716325Z
-Jonathan Broomhead,Jonathan Broomhead,Classic: DP,,769375,45273516,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716327Z
-Maxence Giboudot,Maxence Giboudot,Classic: DP,,909416,45273517,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716328Z
-Jason Scrivener,Jason Scrivener,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1189.png,1209,45273518,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716330Z
-David Nyfjall,David Nyfjall,Classic: DP,,698397,45273519,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716331Z
-Jaco Prinsloo,Jaco Prinsloo,Classic: DP,,1015,45273520,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716333Z
-Quim Vidal,Quim Vidal,Classic: DP,,768542,45273521,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716334Z
-Edoardo Molinari,Edoardo Molinari,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60348.png,212,45273522,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716336Z
-Jaco Ahlers,Jaco Ahlers,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60280.png,803,45273523,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716337Z
-Jonathan Broomhead,Jonathan Broomhead,Classic: DP,,769375,45273516,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716339Z
-Maxence Giboudot,Maxence Giboudot,Classic: DP,,909416,45273517,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716340Z
-Jason Scrivener,Jason Scrivener,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1189.png,1209,45273518,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716341Z
-David Nyfjall,David Nyfjall,Classic: DP,,698397,45273519,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716343Z
-Jaco Prinsloo,Jaco Prinsloo,Classic: DP,,1015,45273520,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716344Z
-Quim Vidal,Quim Vidal,Classic: DP,,768542,45273521,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716345Z
-Edoardo Molinari,Edoardo Molinari,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60348.png,212,45273522,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716348Z
-Jaco Ahlers,Jaco Ahlers,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60280.png,803,45273523,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716350Z
-Zander Lombard,Zander Lombard,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1181.png,449,45273524,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716351Z
-Pedro Figueiredo,Pedro Figueiredo,Classic: DP,,312298,45273525,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716353Z
-Bryce Easton,Bryce Easton,Classic: DP,,25270,45273526,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716354Z
-Graham Van Der Merwe,Graham Van Der Merwe,Classic: DP,,819215,45273527,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716356Z
-Marc Warren,Marc Warren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60461.png,497,45273528,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716357Z
-Jack Senior,Jack Senior,Classic: DP,https://dkn.gs/sports/images/golf/players/50/740.png,474,45273529,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716358Z
-David Horsey,David Horsey,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60260.png,547,45273530,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716360Z
-Martin Vorster,Martin Vorster,Classic: DP,,700284,45273531,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716361Z
-Zander Lombard,Zander Lombard,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1181.png,449,45273524,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716362Z
-Pedro Figueiredo,Pedro Figueiredo,Classic: DP,,312298,45273525,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716364Z
-Bryce Easton,Bryce Easton,Classic: DP,,25270,45273526,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716365Z
-Graham Van Der Merwe,Graham Van Der Merwe,Classic: DP,,819215,45273527,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716367Z
-Marc Warren,Marc Warren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60461.png,497,45273528,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716368Z
-Jack Senior,Jack Senior,Classic: DP,https://dkn.gs/sports/images/golf/players/50/740.png,474,45273529,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716369Z
-David Horsey,David Horsey,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60260.png,547,45273530,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716371Z
-Martin Vorster,Martin Vorster,Classic: DP,,700284,45273531,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716372Z
-Herman Loubser,Herman Loubser,Classic: DP,,945,45273532,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716373Z
-Alexander Levy,Alexander Levy,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1060.png,1111,45273533,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716375Z
-Albin Bergstrom,Albin Bergstrom,Classic: DP,,698400,45273534,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716376Z
-Kieron Van Wyk,Kieron Van Wyk,Classic: DP,,700366,45273535,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716378Z
-George Coetzee,George Coetzee,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1213.png,361,45273536,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716379Z
-Pablo Larrazábal,Pablo Larrazábal,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60659.png,465,60659,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716381Z
-Jens Dantorp,Jens Dantorp,Classic: DP,,1152,45273538,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716382Z
-Tyran Snyders,Tyran Snyders,Classic: DP,,819154,45273539,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716383Z
-Kristian Hjorth Bressum,Kristian Hjorth Bressum,Classic: DP,,854345,45273540,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716385Z
-Herman Loubser,Herman Loubser,Classic: DP,,945,45273532,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716386Z
-Alexander Levy,Alexander Levy,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1060.png,1111,45273533,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716388Z
-Albin Bergstrom,Albin Bergstrom,Classic: DP,,698400,45273534,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716389Z
-Kieron Van Wyk,Kieron Van Wyk,Classic: DP,,700366,45273535,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716391Z
-George Coetzee,George Coetzee,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1213.png,361,45273536,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716392Z
-Pablo Larrazábal,Pablo Larrazábal,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60659.png,465,60659,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716393Z
-Jens Dantorp,Jens Dantorp,Classic: DP,,1152,45273538,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716395Z
-Tyran Snyders,Tyran Snyders,Classic: DP,,819154,45273539,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716396Z
-Kristian Hjorth Bressum,Kristian Hjorth Bressum,Classic: DP,,854345,45273540,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716398Z
-Cole Stevens,Cole Stevens,Classic: DP,,796360,45273541,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716399Z
-Daniel Cronje,Daniel Cronje,Classic: DP,,862323,45273542,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716400Z
-Nikhil Rama,Nikhil Rama,Classic: DP,,704459,45273543,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716402Z
-Shaydon Johnson,Shaydon Johnson,Classic: DP,,916391,45273544,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716403Z
-Kyle De Beer,Kyle De Beer,Classic: DP,,700276,45273545,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716405Z
-Jason Roets,Jason Roets,Classic: DP,,776774,45273546,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716406Z
-Ryan Lumsden,Ryan Lumsden,Classic: DP,,671060,45273547,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716407Z
-Jansen Preston,Jansen Preston,Classic: DP,,880552,45273548,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716409Z
-MJ Viljoen,MJ Viljoen,Classic: DP,,670446,45273549,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716411Z
-Cole Stevens,Cole Stevens,Classic: DP,,796360,45273541,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716413Z
-Daniel Cronje,Daniel Cronje,Classic: DP,,862323,45273542,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716414Z
-Nikhil Rama,Nikhil Rama,Classic: DP,,704459,45273543,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716415Z
-Shaydon Johnson,Shaydon Johnson,Classic: DP,,916391,45273544,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716417Z
-Kyle De Beer,Kyle De Beer,Classic: DP,,700276,45273545,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716418Z
-Jason Roets,Jason Roets,Classic: DP,,776774,45273546,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716420Z
-Ryan Lumsden,Ryan Lumsden,Classic: DP,,671060,45273547,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716421Z
-Jansen Preston,Jansen Preston,Classic: DP,,880552,45273548,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716422Z
-MJ Viljoen,MJ Viljoen,Classic: DP,,670446,45273549,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716424Z
-Ryan Gerard,Ryan Gerard,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/645035.png,765444,45300182,Round 3,12/13/2026,6400,34.91,25.84,0,0,96500.0 (0.00),1818.8 (0.05),-298.7 (0.75),,12:22:36 PM,AB,2026-12-17T02:25:35.716425Z
-Kyle Barker,Kyle Barker,Classic: DP,,670438,45273550,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716426Z
-Gerhard Pepler,Gerhard Pepler,Classic: DP,,769322,45273551,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716428Z
-Oliver Bekker,Oliver Bekker,Classic: DP,,896,45273552,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716429Z
-Benjamin Follett-Smith,Benjamin Follett-Smith,Classic: DP,,670452,45273553,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716431Z
-Paul Beauvy,Paul Beauvy,Classic: DP,,888807,45273554,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716432Z
-Robin Williams,Robin Williams,Classic: DP,,642346,45273555,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716433Z
-Benjamin Kedochim,Benjamin Kedochim,Classic: DP,,815851,45273556,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716435Z
-Joseph Sullivan,Joseph Sullivan,Classic: DP,,794525,45273557,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716436Z
-Jack Davidson,Jack Davidson,Classic: DP,,620820,45273558,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716438Z
-Kyle Barker,Kyle Barker,Classic: DP,,670438,45273550,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716439Z
-Gerhard Pepler,Gerhard Pepler,Classic: DP,,769322,45273551,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716440Z
-Oliver Bekker,Oliver Bekker,Classic: DP,,896,45273552,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716442Z
-Benjamin Follett-Smith,Benjamin Follett-Smith,Classic: DP,,670452,45273553,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716443Z
-Paul Beauvy,Paul Beauvy,Classic: DP,,888807,45273554,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716444Z
-Robin Williams,Robin Williams,Classic: DP,,642346,45273555,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716446Z
-Benjamin Kedochim,Benjamin Kedochim,Classic: DP,,815851,45273556,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716447Z
-Joseph Sullivan,Joseph Sullivan,Classic: DP,,794525,45273557,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716449Z
-Jack Davidson,Jack Davidson,Classic: DP,,620820,45273558,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716450Z
-Jordan Burnand,Jordan Burnand,Classic: DP,,776790,45273559,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716451Z
-Agustin Errazuriz,Agustin Errazuriz,Classic: DP,,771598,45273560,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716453Z
-Estiaan Conradie,Estiaan Conradie,Classic: DP,,692779,45273561,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716454Z
-Saptak Talwar,Saptak Talwar,Classic: DP,,836925,45273562,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716455Z
-Altin Van Der Merwe,Altin Van Der Merwe,Classic: DP,,776791,45273563,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716457Z
-Keenan Davidse,Keenan Davidse,Classic: DP,,639,45273564,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716458Z
-Pierre Pellegrin,Pierre Pellegrin,Classic: DP,,692775,45273565,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716460Z
-Dylan Naidoo,Dylan Naidoo,Classic: DP,,1185,45273566,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716461Z
-Pierre Viallaneix,Pierre Viallaneix,Classic: DP,,862329,45273567,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716462Z
-Jordan Burnand,Jordan Burnand,Classic: DP,,776790,45273559,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716464Z
-Agustin Errazuriz,Agustin Errazuriz,Classic: DP,,771598,45273560,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716465Z
-Estiaan Conradie,Estiaan Conradie,Classic: DP,,692779,45273561,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716466Z
-Saptak Talwar,Saptak Talwar,Classic: DP,,836925,45273562,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716468Z
-Altin Van Der Merwe,Altin Van Der Merwe,Classic: DP,,776791,45273563,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716470Z
-Keenan Davidse,Keenan Davidse,Classic: DP,,639,45273564,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716472Z
-Pierre Pellegrin,Pierre Pellegrin,Classic: DP,,692775,45273565,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716475Z
-Dylan Naidoo,Dylan Naidoo,Classic: DP,,1185,45273566,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716476Z
-Pierre Viallaneix,Pierre Viallaneix,Classic: DP,,862329,45273567,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716478Z
-Ryan Van Velzen,Ryan Van Velzen,Classic: DP,,769408,45273568,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716480Z
-Justin Walters,Justin Walters,Classic: DP,,1298,45273569,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716482Z
-Allen John,Allen John,Classic: DP,,241197,45273570,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716484Z
-Haydn Porteous,Haydn Porteous,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60447.png,1361,45273571,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716486Z
-Ockie Strydom,Ockie Strydom,Classic: DP,,262,45273572,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716488Z
-Stuart Krog,Stuart Krog,Classic: DP,,776920,45273573,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716489Z
-James Mack,James Mack,Classic: DP,,771322,45273574,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716491Z
-Martin Rohwer,Martin Rohwer,Classic: DP,,670454,45273575,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716493Z
-Malcolm Mitchell,Malcolm Mitchell,Classic: DP,,670534,45273576,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716495Z
-Philipp Katich,Philipp Katich,Classic: DP,,765220,45273577,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716497Z
-Ryan Van Velzen,Ryan Van Velzen,Classic: DP,,769408,45273568,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716499Z
-Justin Walters,Justin Walters,Classic: DP,,1298,45273569,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716501Z
-Allen John,Allen John,Classic: DP,,241197,45273570,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716503Z
-Haydn Porteous,Haydn Porteous,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60447.png,1361,45273571,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716505Z
-Ockie Strydom,Ockie Strydom,Classic: DP,,262,45273572,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716506Z
-Stuart Krog,Stuart Krog,Classic: DP,,776920,45273573,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716508Z
-James Mack,James Mack,Classic: DP,,771322,45273574,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716510Z
-Martin Rohwer,Martin Rohwer,Classic: DP,,670454,45273575,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716513Z
-Malcolm Mitchell,Malcolm Mitchell,Classic: DP,,670534,45273576,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716515Z
-Philipp Katich,Philipp Katich,Classic: DP,,765220,45273577,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716516Z
-Ben Van Wyk,Ben Van Wyk,Classic: DP,,862467,45273578,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716518Z
-Warwick Purchase,Warwick Purchase,Classic: DP,,862321,45273579,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716519Z
-Lyle Rowe,Lyle Rowe,Classic: DP,,127,45273580,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716521Z
-Hennie Otto,Hennie Otto,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60135.png,471,45273581,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716522Z
-Simon du Plooy,Simon du Plooy,Classic: DP,,916395,45273582,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716524Z
-Jean-Paul Strydom,Jean-Paul Strydom,Classic: DP,,369,45273583,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716525Z
-Luis Carrera,Luis Carrera,Classic: DP,,772983,45273584,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716526Z
-Peter Finch,Peter Finch,Classic: DP,,916390,45273585,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716528Z
-Keagan Thomas,Keagan Thomas,Classic: DP,,769366,45273586,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716529Z
-Stals Swart,Stals Swart,Classic: DP,,837999,45273587,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716530Z
-Ben Van Wyk,Ben Van Wyk,Classic: DP,,862467,45273578,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716532Z
-Warwick Purchase,Warwick Purchase,Classic: DP,,862321,45273579,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716533Z
-Lyle Rowe,Lyle Rowe,Classic: DP,,127,45273580,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716535Z
-Hennie Otto,Hennie Otto,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60135.png,471,45273581,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716536Z
-Simon du Plooy,Simon du Plooy,Classic: DP,,916395,45273582,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716538Z
-Jean-Paul Strydom,Jean-Paul Strydom,Classic: DP,,369,45273583,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716539Z
-Luis Carrera,Luis Carrera,Classic: DP,,772983,45273584,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716541Z
-Peter Finch,Peter Finch,Classic: DP,,916390,45273585,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716542Z
-Keagan Thomas,Keagan Thomas,Classic: DP,,769366,45273586,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716543Z
-Stals Swart,Stals Swart,Classic: DP,,837999,45273587,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716545Z
-Jacques Blaauw,Jacques Blaauw,Classic: DP,,931,45273588,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716546Z
-Luca Filippi,Luca Filippi,Classic: DP,,761409,45273589,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716547Z
-Trevor Fisher,Trevor Fisher,Classic: DP,,745,45273590,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716549Z
-Stephen Ferreira,Stephen Ferreira,Classic: DP,,1097,45273591,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716550Z
-Luke Jerling,Luke Jerling,Classic: DP,,670463,45273592,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716551Z
-Jacquin Hess,Jacquin Hess,Classic: DP,,1074,45273593,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716553Z
-Toto Thimba Jr.,Toto Thimba Jr.,Classic: DP,,1157,45273594,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716554Z
-Michael Feuerstein,Michael Feuerstein,Classic: DP,,723912,45273595,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716555Z
-Vuyisani Makama,Vuyisani Makama,Classic: DP,,916392,45273596,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716557Z
-Khanya Mkhize,Khanya Mkhize,Classic: DP,,916393,45273597,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716558Z
-Jacques Blaauw,Jacques Blaauw,Classic: DP,,931,45273588,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716560Z
-Luca Filippi,Luca Filippi,Classic: DP,,761409,45273589,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716561Z
-Trevor Fisher,Trevor Fisher,Classic: DP,,745,45273590,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716563Z
-Stephen Ferreira,Stephen Ferreira,Classic: DP,,1097,45273591,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716564Z
-Luke Jerling,Luke Jerling,Classic: DP,,670463,45273592,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716565Z
-Jacquin Hess,Jacquin Hess,Classic: DP,,1074,45273593,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716567Z
-Toto Thimba Jr.,Toto Thimba Jr.,Classic: DP,,1157,45273594,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716568Z
-Michael Feuerstein,Michael Feuerstein,Classic: DP,,723912,45273595,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716570Z
-Vuyisani Makama,Vuyisani Makama,Classic: DP,,916392,45273596,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716571Z
-Khanya Mkhize,Khanya Mkhize,Classic: DP,,916393,45273597,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:25:35.716572Z
+Michael Brennan,Michael Brennan,Showdown: Round,,762470,45300156,Round 3,12/13/2026,10900,34.7,23.86,0,0,226875.0 (0.00),4085.7 (0.02),-43.7 (0.30),,12:22:36 PM,AB,2026-12-17T02:40:25.762833Z
+Casey Jarvis,Casey Jarvis,Classic: DP,,700282,45273442,DP World Tour,12/9/2026,10700,25.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762847Z
+Casey Jarvis,Casey Jarvis,Classic: DP,,700282,45273442,DP World Tour,12/9/2026,10700,25.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762850Z
+Casey Jarvis,Casey Jarvis,Classic: DP,,700282,45273442,DP World Tour,12/9/2026,10700,25.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762853Z
+Dean Burmester,Dean Burmester,Classic: DP,https://dkn.gs/sports/images/golf/players/50/770.png,851,45273443,DP World Tour,12/9/2026,10500,25.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762856Z
+Dean Burmester,Dean Burmester,Classic: DP,https://dkn.gs/sports/images/golf/players/50/770.png,851,45273443,DP World Tour,12/9/2026,10500,25.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762859Z
+Dean Burmester,Dean Burmester,Classic: DP,https://dkn.gs/sports/images/golf/players/50/770.png,851,45273443,DP World Tour,12/9/2026,10500,25.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762862Z
+Tom Kim,Tom Kim,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/468158.png,700009,45300158,Round 3,12/13/2026,10400,35,30.7,0,0,323571.4 (0.00),20142.9 (0.00),271.7 (0.27),,11:55:36 AM,AB,2026-12-17T02:40:25.762868Z
+Jayden Trey Schaper,Jayden Trey Schaper,Classic: DP,,700083,45273444,DP World Tour,12/9/2026,10200,24.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762873Z
+Jayden Trey Schaper,Jayden Trey Schaper,Classic: DP,,700083,45273444,DP World Tour,12/9/2026,10200,24.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762876Z
+Jayden Trey Schaper,Jayden Trey Schaper,Classic: DP,,700083,45273444,DP World Tour,12/9/2026,10200,24.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762880Z
+Antoine Rozner,Antoine Rozner,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60536.png,692778,45273445,DP World Tour,12/9/2026,10100,24.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762882Z
+Antoine Rozner,Antoine Rozner,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60536.png,692778,45273445,DP World Tour,12/9/2026,10100,24.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762885Z
+Antoine Rozner,Antoine Rozner,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60536.png,692778,45273445,DP World Tour,12/9/2026,10100,24.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762888Z
+Branden Grace,Branden Grace,Classic: DP,https://dkn.gs/sports/images/golf/players/50/661.png,956,45273446,DP World Tour,12/9/2026,9900,24.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762890Z
+Branden Grace,Branden Grace,Classic: DP,https://dkn.gs/sports/images/golf/players/50/661.png,956,45273446,DP World Tour,12/9/2026,9900,24.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762893Z
+Branden Grace,Branden Grace,Classic: DP,https://dkn.gs/sports/images/golf/players/50/661.png,956,45273446,DP World Tour,12/9/2026,9900,24.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762896Z
+Jacob Bridgeman,Jacob Bridgeman,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/640848.png,764548,45300160,Round 3,12/13/2026,9700,35.12,28.83,0,0,43636.4 (0.00),985.0 (0.09),-468.4 (0.82),,12:33:36 PM,AB,2026-12-17T02:40:25.762899Z
+Hennie Du Plessis,Hennie Du Plessis,Classic: DP,,354076,45273447,DP World Tour,12/9/2026,9500,23.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762902Z
+Hennie Du Plessis,Hennie Du Plessis,Classic: DP,,354076,45273447,DP World Tour,12/9/2026,9500,23.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762905Z
+Hennie Du Plessis,Hennie Du Plessis,Classic: DP,,354076,45273447,DP World Tour,12/9/2026,9500,23.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762908Z
+John Parry,John Parry,Classic: DP,https://dkn.gs/sports/images/golf/players/50/450617.png,708,45273448,DP World Tour,12/9/2026,9400,23.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762911Z
+John Parry,John Parry,Classic: DP,https://dkn.gs/sports/images/golf/players/50/450617.png,708,45273448,DP World Tour,12/9/2026,9400,23.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762913Z
+John Parry,John Parry,Classic: DP,https://dkn.gs/sports/images/golf/players/50/450617.png,708,45273448,DP World Tour,12/9/2026,9400,23.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762916Z
+Josele Ballester,Josele Ballester,Classic: DP,,773808,45273449,DP World Tour,12/9/2026,9300,23.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762919Z
+Josele Ballester,Josele Ballester,Classic: DP,,773808,45273449,DP World Tour,12/9/2026,9300,23.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762922Z
+Josele Ballester,Josele Ballester,Classic: DP,,773808,45273449,DP World Tour,12/9/2026,9300,23.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762925Z
+Nathan Kimsey,Nathan Kimsey,Classic: DP,,345110,45273450,DP World Tour,12/9/2026,9200,22.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762927Z
+Nathan Kimsey,Nathan Kimsey,Classic: DP,,345110,45273450,DP World Tour,12/9/2026,9200,22.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762930Z
+Nathan Kimsey,Nathan Kimsey,Classic: DP,,345110,45273450,DP World Tour,12/9/2026,9200,22.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762933Z
+Chris Gotterup,Chris Gotterup,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/525575.png,703905,45300164,Round 3,12/13/2026,9100,35.6,30.28,0,0,294166.7 (0.00),21500.0 (0.00),3620.0 (0.03),,11:33:36 AM,AB,2026-12-17T02:40:25.762936Z
+Martin Couvra,Martin Couvra,Classic: DP,,768104,45273451,DP World Tour,12/9/2026,9100,22.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762938Z
+Martin Couvra,Martin Couvra,Classic: DP,,768104,45273451,DP World Tour,12/9/2026,9100,22.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762941Z
+Martin Couvra,Martin Couvra,Classic: DP,,768104,45273451,DP World Tour,12/9/2026,9100,22.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762944Z
+Angel Hidalgo,Angel Hidalgo,Classic: DP,,670990,45273452,DP World Tour,12/9/2026,9000,22.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762947Z
+Angel Hidalgo,Angel Hidalgo,Classic: DP,,670990,45273452,DP World Tour,12/9/2026,9000,22.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762950Z
+Angel Hidalgo,Angel Hidalgo,Classic: DP,,670990,45273452,DP World Tour,12/9/2026,9000,22.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762952Z
+Laurie Canter,Laurie Canter,Classic: DP,,834,45273453,DP World Tour,12/9/2026,8900,22.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762955Z
+Laurie Canter,Laurie Canter,Classic: DP,,834,45273453,DP World Tour,12/9/2026,8900,22.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762958Z
+Laurie Canter,Laurie Canter,Classic: DP,,834,45273453,DP World Tour,12/9/2026,8900,22.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762960Z
+Gregorio De Leo,Gregorio De Leo,Classic: DP,,753705,45273454,DP World Tour,12/9/2026,8800,22.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762963Z
+Gregorio De Leo,Gregorio De Leo,Classic: DP,,753705,45273454,DP World Tour,12/9/2026,8800,22.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762966Z
+Gregorio De Leo,Gregorio De Leo,Classic: DP,,753705,45273454,DP World Tour,12/9/2026,8800,22.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762969Z
+Julien Guerrier,Julien Guerrier,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60414.png,1121,45273455,DP World Tour,12/9/2026,8700,21.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762987Z
+Julien Guerrier,Julien Guerrier,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60414.png,1121,45273455,DP World Tour,12/9/2026,8700,21.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762990Z
+Julien Guerrier,Julien Guerrier,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60414.png,1121,45273455,DP World Tour,12/9/2026,8700,21.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762992Z
+Freddy Schott,Freddy Schott,Classic: DP,,721368,45273456,DP World Tour,12/9/2026,8600,21.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762995Z
+Freddy Schott,Freddy Schott,Classic: DP,,721368,45273456,DP World Tour,12/9/2026,8600,21.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.762998Z
+Freddy Schott,Freddy Schott,Classic: DP,,721368,45273456,DP World Tour,12/9/2026,8600,21.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763000Z
+Akshay Bhatia,Akshay Bhatia,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/952.png,694628,45300168,Round 3,12/13/2026,8500,34.4,26.2,0,0,294166.7 (0.00),21750.0 (0.00),5220.0 (0.02),,11:44:36 AM,AB,2026-12-17T02:40:25.763003Z
+Alejandro Del Rey,Alejandro Del Rey,Classic: DP,,670992,45273457,DP World Tour,12/9/2026,8500,21.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763006Z
+Alejandro Del Rey,Alejandro Del Rey,Classic: DP,,670992,45273457,DP World Tour,12/9/2026,8500,21.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763009Z
+Alejandro Del Rey,Alejandro Del Rey,Classic: DP,,670992,45273457,DP World Tour,12/9/2026,8500,21.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763012Z
+Calum Hill,Calum Hill,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60387.png,671062,45273458,DP World Tour,12/9/2026,8400,21.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763015Z
+Calum Hill,Calum Hill,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60387.png,671062,45273458,DP World Tour,12/9/2026,8400,21.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763018Z
+Calum Hill,Calum Hill,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60387.png,671062,45273458,DP World Tour,12/9/2026,8400,21.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763020Z
+Tom Vaillant,Tom Vaillant,Classic: DP,,768110,45273459,DP World Tour,12/9/2026,8300,21.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763024Z
+Tom Vaillant,Tom Vaillant,Classic: DP,,768110,45273459,DP World Tour,12/9/2026,8300,21.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763027Z
+Tom Vaillant,Tom Vaillant,Classic: DP,,768110,45273459,DP World Tour,12/9/2026,8300,21.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763029Z
+Romain Langasque,Romain Langasque,Classic: DP,https://dkn.gs/sports/images/golf/players/50/688.png,1090,45273460,DP World Tour,12/9/2026,8200,20.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763033Z
+Romain Langasque,Romain Langasque,Classic: DP,https://dkn.gs/sports/images/golf/players/50/688.png,1090,45273460,DP World Tour,12/9/2026,8200,20.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763035Z
+Romain Langasque,Romain Langasque,Classic: DP,https://dkn.gs/sports/images/golf/players/50/688.png,1090,45273460,DP World Tour,12/9/2026,8200,20.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763038Z
+Joakim Lagergren,Joakim Lagergren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1153.png,673,45273461,DP World Tour,12/9/2026,8100,20.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763041Z
+Joakim Lagergren,Joakim Lagergren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1153.png,673,45273461,DP World Tour,12/9/2026,8100,20.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763044Z
+Joakim Lagergren,Joakim Lagergren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1153.png,673,45273461,DP World Tour,12/9/2026,8100,20.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763047Z
+Manuel Elvira,Manuel Elvira,Classic: DP,,769413,45273462,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763050Z
+Guido Migliozzi,Guido Migliozzi,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60583.png,987,45273463,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763053Z
+Manuel Elvira,Manuel Elvira,Classic: DP,,769413,45273462,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763055Z
+Guido Migliozzi,Guido Migliozzi,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60583.png,987,45273463,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763058Z
+Manuel Elvira,Manuel Elvira,Classic: DP,,769413,45273462,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763061Z
+Guido Migliozzi,Guido Migliozzi,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60583.png,987,45273463,DP World Tour,12/9/2026,8000,20.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763064Z
+Julien Sale,Julien Sale,Classic: DP,,768109,45273464,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763066Z
+Todd Clements,Todd Clements,Classic: DP,,670556,45273465,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763069Z
+Julien Sale,Julien Sale,Classic: DP,,768109,45273464,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763072Z
+Todd Clements,Todd Clements,Classic: DP,,670556,45273465,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763074Z
+Julien Sale,Julien Sale,Classic: DP,,768109,45273464,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763077Z
+Todd Clements,Todd Clements,Classic: DP,,670556,45273465,DP World Tour,12/9/2026,7900,20.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763080Z
+Scott Jamieson,Scott Jamieson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1144.png,1138,45273466,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763083Z
+Sebastian Söderberg,Sebastian Söderberg,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60233.png,839,60233,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763088Z
+Bubba Watson,Bubba Watson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/637.png,411,45273468,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763091Z
+Scott Jamieson,Scott Jamieson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1144.png,1138,45273466,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763094Z
+Sebastian Söderberg,Sebastian Söderberg,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60233.png,839,60233,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763097Z
+Bubba Watson,Bubba Watson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/637.png,411,45273468,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763100Z
+Scott Jamieson,Scott Jamieson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1144.png,1138,45273466,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763102Z
+Sebastian Söderberg,Sebastian Söderberg,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60233.png,839,60233,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763105Z
+Bubba Watson,Bubba Watson,Classic: DP,https://dkn.gs/sports/images/golf/players/50/637.png,411,45273468,DP World Tour,12/9/2026,7800,20.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763108Z
+Grant Forrest,Grant Forrest,Classic: DP,,1393,45273469,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763110Z
+Eddie Pepperell,Eddie Pepperell,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1152.png,1101,45273470,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763113Z
+Oihan Guillamoundeguy,Oihan Guillamoundeguy,Classic: DP,,768105,45273471,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763116Z
+Grant Forrest,Grant Forrest,Classic: DP,,1393,45273469,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763118Z
+Eddie Pepperell,Eddie Pepperell,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1152.png,1101,45273470,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763121Z
+Oihan Guillamoundeguy,Oihan Guillamoundeguy,Classic: DP,,768105,45273471,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763124Z
+Grant Forrest,Grant Forrest,Classic: DP,,1393,45273469,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763126Z
+Eddie Pepperell,Eddie Pepperell,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1152.png,1101,45273470,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763129Z
+Oihan Guillamoundeguy,Oihan Guillamoundeguy,Classic: DP,,768105,45273471,DP World Tour,12/9/2026,7700,19.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763132Z
+Wenyi Ding,Wenyi Ding,Classic: DP,,769378,45273472,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763135Z
+Adrian Otaegui,Adrian Otaegui,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1180.png,1125,45273473,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763137Z
+Adrien Saddier,Adrien Saddier,Classic: DP,,2649,45273474,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763140Z
+Brandon Stone,Brandon Stone,Classic: DP,https://dkn.gs/sports/images/golf/players/50/877.png,181,45273475,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763143Z
+Wenyi Ding,Wenyi Ding,Classic: DP,,769378,45273472,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763145Z
+Adrian Otaegui,Adrian Otaegui,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1180.png,1125,45273473,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763151Z
+Adrien Saddier,Adrien Saddier,Classic: DP,,2649,45273474,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763154Z
+Brandon Stone,Brandon Stone,Classic: DP,https://dkn.gs/sports/images/golf/players/50/877.png,181,45273475,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763156Z
+Wenyi Ding,Wenyi Ding,Classic: DP,,769378,45273472,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763159Z
+Adrian Otaegui,Adrian Otaegui,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1180.png,1125,45273473,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763162Z
+Adrien Saddier,Adrien Saddier,Classic: DP,,2649,45273474,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763165Z
+Brandon Stone,Brandon Stone,Classic: DP,https://dkn.gs/sports/images/golf/players/50/877.png,181,45273475,DP World Tour,12/9/2026,7600,19.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763167Z
+Ashun Wu,Ashun Wu,Classic: DP,,626,45273476,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763170Z
+Andreas Halvorsen,Andreas Halvorsen,Classic: DP,,566210,45273477,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763173Z
+Marcus Kinhult,Marcus Kinhult,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1011.png,927,45273478,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763176Z
+Hamish Brown,Hamish Brown,Classic: DP,,773778,45273479,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763179Z
+Ashun Wu,Ashun Wu,Classic: DP,,626,45273476,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763181Z
+Andreas Halvorsen,Andreas Halvorsen,Classic: DP,,566210,45273477,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763184Z
+Marcus Kinhult,Marcus Kinhult,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1011.png,927,45273478,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763186Z
+Hamish Brown,Hamish Brown,Classic: DP,,773778,45273479,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763189Z
+Ashun Wu,Ashun Wu,Classic: DP,,626,45273476,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763192Z
+Andreas Halvorsen,Andreas Halvorsen,Classic: DP,,566210,45273477,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763195Z
+Marcus Kinhult,Marcus Kinhult,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1011.png,927,45273478,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763198Z
+Hamish Brown,Hamish Brown,Classic: DP,,773778,45273479,DP World Tour,12/9/2026,7500,19.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763200Z
+Daniel Van Tonder,Daniel Van Tonder,Classic: DP,,380,45273480,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763203Z
+Marcus Helligkilde,Marcus Helligkilde,Classic: DP,,702176,45273481,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763206Z
+Jannik De Bruyn,Jannik De Bruyn,Classic: DP,,721315,45273482,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763209Z
+Yanhan Zhou,Yanhan Zhou,Classic: DP,,795440,45273483,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763212Z
+Anirban Lahiri,Anirban Lahiri,Classic: DP,https://dkn.gs/sports/images/golf/players/50/585.png,846,45273484,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763214Z
+Daniel Van Tonder,Daniel Van Tonder,Classic: DP,,380,45273480,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763217Z
+Marcus Helligkilde,Marcus Helligkilde,Classic: DP,,702176,45273481,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763220Z
+Jannik De Bruyn,Jannik De Bruyn,Classic: DP,,721315,45273482,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763223Z
+Yanhan Zhou,Yanhan Zhou,Classic: DP,,795440,45273483,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763226Z
+Anirban Lahiri,Anirban Lahiri,Classic: DP,https://dkn.gs/sports/images/golf/players/50/585.png,846,45273484,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763229Z
+Daniel Van Tonder,Daniel Van Tonder,Classic: DP,,380,45273480,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763232Z
+Marcus Helligkilde,Marcus Helligkilde,Classic: DP,,702176,45273481,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763235Z
+Jannik De Bruyn,Jannik De Bruyn,Classic: DP,,721315,45273482,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763238Z
+Yanhan Zhou,Yanhan Zhou,Classic: DP,,795440,45273483,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763240Z
+Anirban Lahiri,Anirban Lahiri,Classic: DP,https://dkn.gs/sports/images/golf/players/50/585.png,846,45273484,DP World Tour,12/9/2026,7400,19.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763243Z
+Jorge Campillo,Jorge Campillo,Classic: DP,https://dkn.gs/sports/images/golf/players/50/910.png,1023,45273485,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763246Z
+Cameron John,Cameron John,Classic: DP,,690257,45273486,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763248Z
+Niklas Lemke,Niklas Lemke,Classic: DP,,496763,45273487,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763251Z
+Benjamin Schmidt,Benjamin Schmidt,Classic: DP,,723288,45273488,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763254Z
+Maximilian Steinlechner,Maximilian Steinlechner,Classic: DP,,73304,45273489,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763257Z
+Jorge Campillo,Jorge Campillo,Classic: DP,https://dkn.gs/sports/images/golf/players/50/910.png,1023,45273485,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763259Z
+Cameron John,Cameron John,Classic: DP,,690257,45273486,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763264Z
+Niklas Lemke,Niklas Lemke,Classic: DP,,496763,45273487,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763266Z
+Benjamin Schmidt,Benjamin Schmidt,Classic: DP,,723288,45273488,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763269Z
+Maximilian Steinlechner,Maximilian Steinlechner,Classic: DP,,73304,45273489,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763272Z
+Jorge Campillo,Jorge Campillo,Classic: DP,https://dkn.gs/sports/images/golf/players/50/910.png,1023,45273485,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763274Z
+Cameron John,Cameron John,Classic: DP,,690257,45273486,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763277Z
+Niklas Lemke,Niklas Lemke,Classic: DP,,496763,45273487,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763280Z
+Benjamin Schmidt,Benjamin Schmidt,Classic: DP,,723288,45273488,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763282Z
+Maximilian Steinlechner,Maximilian Steinlechner,Classic: DP,,73304,45273489,DP World Tour,12/9/2026,7300,19.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763285Z
+Ivan Cantero Gutierrez,Ivan Cantero Gutierrez,Classic: DP,,162,45273490,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763289Z
+Rocco Repetto Taylor,Rocco Repetto Taylor,Classic: DP,,861890,45273491,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763292Z
+Charlie Forster,Charlie Forster,Classic: DP,,916634,45273492,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763295Z
+Travis Smyth,Travis Smyth,Classic: DP,,670421,45273493,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763297Z
+Pablo Ereno Perez,Pablo Ereno Perez,Classic: DP,,849714,45273494,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763300Z
+Sebastian Friedrichsen,Sebastian Friedrichsen,Classic: DP,,767887,45273495,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763305Z
+Ivan Cantero Gutierrez,Ivan Cantero Gutierrez,Classic: DP,,162,45273490,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763308Z
+Rocco Repetto Taylor,Rocco Repetto Taylor,Classic: DP,,861890,45273491,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763311Z
+Charlie Forster,Charlie Forster,Classic: DP,,916634,45273492,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763313Z
+Travis Smyth,Travis Smyth,Classic: DP,,670421,45273493,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763316Z
+Pablo Ereno Perez,Pablo Ereno Perez,Classic: DP,,849714,45273494,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763319Z
+Sebastian Friedrichsen,Sebastian Friedrichsen,Classic: DP,,767887,45273495,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763322Z
+Ivan Cantero Gutierrez,Ivan Cantero Gutierrez,Classic: DP,,162,45273490,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763324Z
+Rocco Repetto Taylor,Rocco Repetto Taylor,Classic: DP,,861890,45273491,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763327Z
+Charlie Forster,Charlie Forster,Classic: DP,,916634,45273492,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763330Z
+Travis Smyth,Travis Smyth,Classic: DP,,670421,45273493,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763334Z
+Pablo Ereno Perez,Pablo Ereno Perez,Classic: DP,,849714,45273494,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763337Z
+Sebastian Friedrichsen,Sebastian Friedrichsen,Classic: DP,,767887,45273495,DP World Tour,12/9/2026,7200,18.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763340Z
+Kieran Vincent,Kieran Vincent,Classic: DP,,772964,45273496,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763343Z
+Austin Bautista,Austin Bautista,Classic: DP,,704072,45273497,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763345Z
+Michael La Sasso,Michael La Sasso,Classic: DP,,849089,45273498,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763348Z
+Wilco Nienaber,Wilco Nienaber,Classic: DP,,692905,45273499,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763351Z
+Adam Wallin,Adam Wallin,Classic: DP,,796514,45273500,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763354Z
+Eliot Baker,Eliot Baker,Classic: DP,,884939,45273501,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763356Z
+Kieran Vincent,Kieran Vincent,Classic: DP,,772964,45273496,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763359Z
+Austin Bautista,Austin Bautista,Classic: DP,,704072,45273497,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763366Z
+Michael La Sasso,Michael La Sasso,Classic: DP,,849089,45273498,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763368Z
+Wilco Nienaber,Wilco Nienaber,Classic: DP,,692905,45273499,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763371Z
+Adam Wallin,Adam Wallin,Classic: DP,,796514,45273500,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763374Z
+Eliot Baker,Eliot Baker,Classic: DP,,884939,45273501,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763377Z
+Kieran Vincent,Kieran Vincent,Classic: DP,,772964,45273496,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763379Z
+Austin Bautista,Austin Bautista,Classic: DP,,704072,45273497,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763382Z
+Michael La Sasso,Michael La Sasso,Classic: DP,,849089,45273498,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763385Z
+Wilco Nienaber,Wilco Nienaber,Classic: DP,,692905,45273499,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763398Z
+Adam Wallin,Adam Wallin,Classic: DP,,796514,45273500,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763401Z
+Eliot Baker,Eliot Baker,Classic: DP,,884939,45273501,DP World Tour,12/9/2026,7100,18.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763404Z
+Jordan Gumberg,Jordan Gumberg,Classic: DP,,690517,45273502,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763407Z
+David Ravetto,David Ravetto,Classic: DP,,699574,45273503,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763409Z
+Louis Albertse,Louis Albertse,Classic: DP,,670547,45273504,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763412Z
+Samuel Simpson,Samuel Simpson,Classic: DP,,700281,45273505,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763415Z
+Tom Lewis,Tom Lewis,Classic: DP,https://dkn.gs/sports/images/golf/players/50/548.png,830,45273506,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763417Z
+Christiaan Burke,Christiaan Burke,Classic: DP,,768364,45273507,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763420Z
+Malan Potgieter,Malan Potgieter,Classic: DP,,916394,45273508,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763423Z
+Jordan Gumberg,Jordan Gumberg,Classic: DP,,690517,45273502,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763426Z
+David Ravetto,David Ravetto,Classic: DP,,699574,45273503,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763428Z
+Louis Albertse,Louis Albertse,Classic: DP,,670547,45273504,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763432Z
+Samuel Simpson,Samuel Simpson,Classic: DP,,700281,45273505,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763435Z
+Tom Lewis,Tom Lewis,Classic: DP,https://dkn.gs/sports/images/golf/players/50/548.png,830,45273506,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763438Z
+Christiaan Burke,Christiaan Burke,Classic: DP,,768364,45273507,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763440Z
+Malan Potgieter,Malan Potgieter,Classic: DP,,916394,45273508,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763443Z
+Jordan Gumberg,Jordan Gumberg,Classic: DP,,690517,45273502,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763446Z
+David Ravetto,David Ravetto,Classic: DP,,699574,45273503,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763448Z
+Louis Albertse,Louis Albertse,Classic: DP,,670547,45273504,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763451Z
+Samuel Simpson,Samuel Simpson,Classic: DP,,700281,45273505,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763454Z
+Tom Lewis,Tom Lewis,Classic: DP,https://dkn.gs/sports/images/golf/players/50/548.png,830,45273506,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763457Z
+Christiaan Burke,Christiaan Burke,Classic: DP,,768364,45273507,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763461Z
+Malan Potgieter,Malan Potgieter,Classic: DP,,916394,45273508,DP World Tour,12/9/2026,7000,18.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763464Z
+Matteo Cristoni,Matteo Cristoni,Classic: DP,,878622,45273509,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763466Z
+Deon Germishuys,Deon Germishuys,Classic: DP,,692904,45273510,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763469Z
+Daniel Rodrigues,Daniel Rodrigues,Classic: DP,,699770,45273511,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763472Z
+Pieter Moolman,Pieter Moolman,Classic: DP,,692908,45273512,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763474Z
+Adam Blomme,Adam Blomme,Classic: DP,,690520,45273513,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763477Z
+Renato Paratore,Renato Paratore,Classic: DP,https://dkn.gs/sports/images/golf/players/50/964.png,1187,45273514,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763480Z
+Michael Hollick,Michael Hollick,Classic: DP,,506,45273515,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763482Z
+Matteo Cristoni,Matteo Cristoni,Classic: DP,,878622,45273509,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763485Z
+Deon Germishuys,Deon Germishuys,Classic: DP,,692904,45273510,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763489Z
+Daniel Rodrigues,Daniel Rodrigues,Classic: DP,,699770,45273511,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763492Z
+Pieter Moolman,Pieter Moolman,Classic: DP,,692908,45273512,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763494Z
+Adam Blomme,Adam Blomme,Classic: DP,,690520,45273513,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763497Z
+Renato Paratore,Renato Paratore,Classic: DP,https://dkn.gs/sports/images/golf/players/50/964.png,1187,45273514,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763500Z
+Michael Hollick,Michael Hollick,Classic: DP,,506,45273515,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763509Z
+Matteo Cristoni,Matteo Cristoni,Classic: DP,,878622,45273509,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763511Z
+Deon Germishuys,Deon Germishuys,Classic: DP,,692904,45273510,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763514Z
+Daniel Rodrigues,Daniel Rodrigues,Classic: DP,,699770,45273511,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763517Z
+Pieter Moolman,Pieter Moolman,Classic: DP,,692908,45273512,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763520Z
+Adam Blomme,Adam Blomme,Classic: DP,,690520,45273513,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763524Z
+Renato Paratore,Renato Paratore,Classic: DP,https://dkn.gs/sports/images/golf/players/50/964.png,1187,45273514,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763526Z
+Michael Hollick,Michael Hollick,Classic: DP,,506,45273515,DP World Tour,12/9/2026,6900,18.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763529Z
+Jonathan Broomhead,Jonathan Broomhead,Classic: DP,,769375,45273516,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763532Z
+Maxence Giboudot,Maxence Giboudot,Classic: DP,,909416,45273517,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763535Z
+Jason Scrivener,Jason Scrivener,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1189.png,1209,45273518,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763538Z
+David Nyfjall,David Nyfjall,Classic: DP,,698397,45273519,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763541Z
+Jaco Prinsloo,Jaco Prinsloo,Classic: DP,,1015,45273520,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763543Z
+Quim Vidal,Quim Vidal,Classic: DP,,768542,45273521,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763546Z
+Edoardo Molinari,Edoardo Molinari,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60348.png,212,45273522,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763549Z
+Jaco Ahlers,Jaco Ahlers,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60280.png,803,45273523,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763553Z
+Jonathan Broomhead,Jonathan Broomhead,Classic: DP,,769375,45273516,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763556Z
+Maxence Giboudot,Maxence Giboudot,Classic: DP,,909416,45273517,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763558Z
+Jason Scrivener,Jason Scrivener,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1189.png,1209,45273518,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763561Z
+David Nyfjall,David Nyfjall,Classic: DP,,698397,45273519,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763564Z
+Jaco Prinsloo,Jaco Prinsloo,Classic: DP,,1015,45273520,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763566Z
+Quim Vidal,Quim Vidal,Classic: DP,,768542,45273521,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763569Z
+Edoardo Molinari,Edoardo Molinari,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60348.png,212,45273522,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763572Z
+Jaco Ahlers,Jaco Ahlers,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60280.png,803,45273523,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763574Z
+Jonathan Broomhead,Jonathan Broomhead,Classic: DP,,769375,45273516,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763577Z
+Maxence Giboudot,Maxence Giboudot,Classic: DP,,909416,45273517,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763582Z
+Jason Scrivener,Jason Scrivener,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1189.png,1209,45273518,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763584Z
+David Nyfjall,David Nyfjall,Classic: DP,,698397,45273519,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763587Z
+Jaco Prinsloo,Jaco Prinsloo,Classic: DP,,1015,45273520,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763590Z
+Quim Vidal,Quim Vidal,Classic: DP,,768542,45273521,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763592Z
+Edoardo Molinari,Edoardo Molinari,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60348.png,212,45273522,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763595Z
+Jaco Ahlers,Jaco Ahlers,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60280.png,803,45273523,DP World Tour,12/9/2026,6800,18.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763598Z
+Zander Lombard,Zander Lombard,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1181.png,449,45273524,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763600Z
+Pedro Figueiredo,Pedro Figueiredo,Classic: DP,,312298,45273525,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763605Z
+Bryce Easton,Bryce Easton,Classic: DP,,25270,45273526,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763608Z
+Graham Van Der Merwe,Graham Van Der Merwe,Classic: DP,,819215,45273527,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763613Z
+Marc Warren,Marc Warren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60461.png,497,45273528,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763615Z
+Jack Senior,Jack Senior,Classic: DP,https://dkn.gs/sports/images/golf/players/50/740.png,474,45273529,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763618Z
+David Horsey,David Horsey,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60260.png,547,45273530,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763622Z
+Martin Vorster,Martin Vorster,Classic: DP,,700284,45273531,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763625Z
+Zander Lombard,Zander Lombard,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1181.png,449,45273524,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763627Z
+Pedro Figueiredo,Pedro Figueiredo,Classic: DP,,312298,45273525,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763630Z
+Bryce Easton,Bryce Easton,Classic: DP,,25270,45273526,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763633Z
+Graham Van Der Merwe,Graham Van Der Merwe,Classic: DP,,819215,45273527,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763636Z
+Marc Warren,Marc Warren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60461.png,497,45273528,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763639Z
+Jack Senior,Jack Senior,Classic: DP,https://dkn.gs/sports/images/golf/players/50/740.png,474,45273529,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763644Z
+David Horsey,David Horsey,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60260.png,547,45273530,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763646Z
+Martin Vorster,Martin Vorster,Classic: DP,,700284,45273531,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763649Z
+Zander Lombard,Zander Lombard,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1181.png,449,45273524,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763652Z
+Pedro Figueiredo,Pedro Figueiredo,Classic: DP,,312298,45273525,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763654Z
+Bryce Easton,Bryce Easton,Classic: DP,,25270,45273526,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763657Z
+Graham Van Der Merwe,Graham Van Der Merwe,Classic: DP,,819215,45273527,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763660Z
+Marc Warren,Marc Warren,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60461.png,497,45273528,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763663Z
+Jack Senior,Jack Senior,Classic: DP,https://dkn.gs/sports/images/golf/players/50/740.png,474,45273529,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763665Z
+David Horsey,David Horsey,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60260.png,547,45273530,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763668Z
+Martin Vorster,Martin Vorster,Classic: DP,,700284,45273531,DP World Tour,12/9/2026,6700,17.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763672Z
+Herman Loubser,Herman Loubser,Classic: DP,,945,45273532,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763675Z
+Alexander Levy,Alexander Levy,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1060.png,1111,45273533,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763678Z
+Albin Bergstrom,Albin Bergstrom,Classic: DP,,698400,45273534,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763681Z
+Kieron Van Wyk,Kieron Van Wyk,Classic: DP,,700366,45273535,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763684Z
+George Coetzee,George Coetzee,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1213.png,361,45273536,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763686Z
+Pablo Larrazábal,Pablo Larrazábal,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60659.png,465,60659,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763689Z
+Jens Dantorp,Jens Dantorp,Classic: DP,,1152,45273538,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763692Z
+Tyran Snyders,Tyran Snyders,Classic: DP,,819154,45273539,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763695Z
+Kristian Hjorth Bressum,Kristian Hjorth Bressum,Classic: DP,,854345,45273540,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763698Z
+Herman Loubser,Herman Loubser,Classic: DP,,945,45273532,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763702Z
+Alexander Levy,Alexander Levy,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1060.png,1111,45273533,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763705Z
+Albin Bergstrom,Albin Bergstrom,Classic: DP,,698400,45273534,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763707Z
+Kieron Van Wyk,Kieron Van Wyk,Classic: DP,,700366,45273535,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763712Z
+George Coetzee,George Coetzee,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1213.png,361,45273536,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763714Z
+Pablo Larrazábal,Pablo Larrazábal,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60659.png,465,60659,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763717Z
+Jens Dantorp,Jens Dantorp,Classic: DP,,1152,45273538,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763720Z
+Tyran Snyders,Tyran Snyders,Classic: DP,,819154,45273539,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763722Z
+Kristian Hjorth Bressum,Kristian Hjorth Bressum,Classic: DP,,854345,45273540,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763725Z
+Herman Loubser,Herman Loubser,Classic: DP,,945,45273532,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763728Z
+Alexander Levy,Alexander Levy,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1060.png,1111,45273533,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763733Z
+Albin Bergstrom,Albin Bergstrom,Classic: DP,,698400,45273534,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763736Z
+Kieron Van Wyk,Kieron Van Wyk,Classic: DP,,700366,45273535,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763738Z
+George Coetzee,George Coetzee,Classic: DP,https://dkn.gs/sports/images/golf/players/50/1213.png,361,45273536,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763741Z
+Pablo Larrazábal,Pablo Larrazábal,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60659.png,465,60659,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763744Z
+Jens Dantorp,Jens Dantorp,Classic: DP,,1152,45273538,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763746Z
+Tyran Snyders,Tyran Snyders,Classic: DP,,819154,45273539,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763749Z
+Kristian Hjorth Bressum,Kristian Hjorth Bressum,Classic: DP,,854345,45273540,DP World Tour,12/9/2026,6600,17.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763754Z
+Cole Stevens,Cole Stevens,Classic: DP,,796360,45273541,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763756Z
+Daniel Cronje,Daniel Cronje,Classic: DP,,862323,45273542,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763759Z
+Nikhil Rama,Nikhil Rama,Classic: DP,,704459,45273543,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763763Z
+Shaydon Johnson,Shaydon Johnson,Classic: DP,,916391,45273544,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763766Z
+Kyle De Beer,Kyle De Beer,Classic: DP,,700276,45273545,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763769Z
+Jason Roets,Jason Roets,Classic: DP,,776774,45273546,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763771Z
+Ryan Lumsden,Ryan Lumsden,Classic: DP,,671060,45273547,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763774Z
+Jansen Preston,Jansen Preston,Classic: DP,,880552,45273548,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763777Z
+MJ Viljoen,MJ Viljoen,Classic: DP,,670446,45273549,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763779Z
+Cole Stevens,Cole Stevens,Classic: DP,,796360,45273541,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763782Z
+Daniel Cronje,Daniel Cronje,Classic: DP,,862323,45273542,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763785Z
+Nikhil Rama,Nikhil Rama,Classic: DP,,704459,45273543,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763787Z
+Shaydon Johnson,Shaydon Johnson,Classic: DP,,916391,45273544,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763792Z
+Kyle De Beer,Kyle De Beer,Classic: DP,,700276,45273545,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763795Z
+Jason Roets,Jason Roets,Classic: DP,,776774,45273546,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763797Z
+Ryan Lumsden,Ryan Lumsden,Classic: DP,,671060,45273547,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763800Z
+Jansen Preston,Jansen Preston,Classic: DP,,880552,45273548,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763802Z
+MJ Viljoen,MJ Viljoen,Classic: DP,,670446,45273549,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763805Z
+Cole Stevens,Cole Stevens,Classic: DP,,796360,45273541,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763808Z
+Daniel Cronje,Daniel Cronje,Classic: DP,,862323,45273542,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763812Z
+Nikhil Rama,Nikhil Rama,Classic: DP,,704459,45273543,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763814Z
+Shaydon Johnson,Shaydon Johnson,Classic: DP,,916391,45273544,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763817Z
+Kyle De Beer,Kyle De Beer,Classic: DP,,700276,45273545,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763821Z
+Jason Roets,Jason Roets,Classic: DP,,776774,45273546,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763824Z
+Ryan Lumsden,Ryan Lumsden,Classic: DP,,671060,45273547,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763826Z
+Jansen Preston,Jansen Preston,Classic: DP,,880552,45273548,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763829Z
+MJ Viljoen,MJ Viljoen,Classic: DP,,670446,45273549,DP World Tour,12/9/2026,6500,17.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763832Z
+Ryan Gerard,Ryan Gerard,Showdown: Round,https://dkn.gs/sports/images/golf/players/50/645035.png,765444,45300182,Round 3,12/13/2026,6400,34.91,25.84,0,0,96500.0 (0.00),1818.8 (0.05),-298.7 (0.75),,12:22:36 PM,AB,2026-12-17T02:40:25.763834Z
+Kyle Barker,Kyle Barker,Classic: DP,,670438,45273550,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763837Z
+Gerhard Pepler,Gerhard Pepler,Classic: DP,,769322,45273551,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763839Z
+Oliver Bekker,Oliver Bekker,Classic: DP,,896,45273552,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763842Z
+Benjamin Follett-Smith,Benjamin Follett-Smith,Classic: DP,,670452,45273553,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763845Z
+Paul Beauvy,Paul Beauvy,Classic: DP,,888807,45273554,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763849Z
+Robin Williams,Robin Williams,Classic: DP,,642346,45273555,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763852Z
+Benjamin Kedochim,Benjamin Kedochim,Classic: DP,,815851,45273556,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763855Z
+Joseph Sullivan,Joseph Sullivan,Classic: DP,,794525,45273557,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763857Z
+Jack Davidson,Jack Davidson,Classic: DP,,620820,45273558,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763860Z
+Kyle Barker,Kyle Barker,Classic: DP,,670438,45273550,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763863Z
+Gerhard Pepler,Gerhard Pepler,Classic: DP,,769322,45273551,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763865Z
+Oliver Bekker,Oliver Bekker,Classic: DP,,896,45273552,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763868Z
+Benjamin Follett-Smith,Benjamin Follett-Smith,Classic: DP,,670452,45273553,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763871Z
+Paul Beauvy,Paul Beauvy,Classic: DP,,888807,45273554,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763873Z
+Robin Williams,Robin Williams,Classic: DP,,642346,45273555,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763877Z
+Benjamin Kedochim,Benjamin Kedochim,Classic: DP,,815851,45273556,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763880Z
+Joseph Sullivan,Joseph Sullivan,Classic: DP,,794525,45273557,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763883Z
+Jack Davidson,Jack Davidson,Classic: DP,,620820,45273558,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763885Z
+Kyle Barker,Kyle Barker,Classic: DP,,670438,45273550,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763890Z
+Gerhard Pepler,Gerhard Pepler,Classic: DP,,769322,45273551,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763892Z
+Oliver Bekker,Oliver Bekker,Classic: DP,,896,45273552,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763895Z
+Benjamin Follett-Smith,Benjamin Follett-Smith,Classic: DP,,670452,45273553,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763897Z
+Paul Beauvy,Paul Beauvy,Classic: DP,,888807,45273554,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763900Z
+Robin Williams,Robin Williams,Classic: DP,,642346,45273555,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763904Z
+Benjamin Kedochim,Benjamin Kedochim,Classic: DP,,815851,45273556,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763908Z
+Joseph Sullivan,Joseph Sullivan,Classic: DP,,794525,45273557,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763911Z
+Jack Davidson,Jack Davidson,Classic: DP,,620820,45273558,DP World Tour,12/9/2026,6400,17.3,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763915Z
+Jordan Burnand,Jordan Burnand,Classic: DP,,776790,45273559,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763918Z
+Agustin Errazuriz,Agustin Errazuriz,Classic: DP,,771598,45273560,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763920Z
+Estiaan Conradie,Estiaan Conradie,Classic: DP,,692779,45273561,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763923Z
+Saptak Talwar,Saptak Talwar,Classic: DP,,836925,45273562,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763926Z
+Altin Van Der Merwe,Altin Van Der Merwe,Classic: DP,,776791,45273563,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763929Z
+Keenan Davidse,Keenan Davidse,Classic: DP,,639,45273564,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763931Z
+Pierre Pellegrin,Pierre Pellegrin,Classic: DP,,692775,45273565,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763934Z
+Dylan Naidoo,Dylan Naidoo,Classic: DP,,1185,45273566,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763938Z
+Pierre Viallaneix,Pierre Viallaneix,Classic: DP,,862329,45273567,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763941Z
+Jordan Burnand,Jordan Burnand,Classic: DP,,776790,45273559,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763943Z
+Agustin Errazuriz,Agustin Errazuriz,Classic: DP,,771598,45273560,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763946Z
+Estiaan Conradie,Estiaan Conradie,Classic: DP,,692779,45273561,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763949Z
+Saptak Talwar,Saptak Talwar,Classic: DP,,836925,45273562,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763951Z
+Altin Van Der Merwe,Altin Van Der Merwe,Classic: DP,,776791,45273563,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763954Z
+Keenan Davidse,Keenan Davidse,Classic: DP,,639,45273564,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763957Z
+Pierre Pellegrin,Pierre Pellegrin,Classic: DP,,692775,45273565,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763960Z
+Dylan Naidoo,Dylan Naidoo,Classic: DP,,1185,45273566,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763962Z
+Pierre Viallaneix,Pierre Viallaneix,Classic: DP,,862329,45273567,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763966Z
+Jordan Burnand,Jordan Burnand,Classic: DP,,776790,45273559,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763969Z
+Agustin Errazuriz,Agustin Errazuriz,Classic: DP,,771598,45273560,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763981Z
+Estiaan Conradie,Estiaan Conradie,Classic: DP,,692779,45273561,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763984Z
+Saptak Talwar,Saptak Talwar,Classic: DP,,836925,45273562,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763986Z
+Altin Van Der Merwe,Altin Van Der Merwe,Classic: DP,,776791,45273563,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763989Z
+Keenan Davidse,Keenan Davidse,Classic: DP,,639,45273564,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763992Z
+Pierre Pellegrin,Pierre Pellegrin,Classic: DP,,692775,45273565,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763995Z
+Dylan Naidoo,Dylan Naidoo,Classic: DP,,1185,45273566,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.763997Z
+Pierre Viallaneix,Pierre Viallaneix,Classic: DP,,862329,45273567,DP World Tour,12/9/2026,6300,17.1,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764002Z
+Ryan Van Velzen,Ryan Van Velzen,Classic: DP,,769408,45273568,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764007Z
+Justin Walters,Justin Walters,Classic: DP,,1298,45273569,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764009Z
+Allen John,Allen John,Classic: DP,,241197,45273570,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764012Z
+Haydn Porteous,Haydn Porteous,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60447.png,1361,45273571,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764015Z
+Ockie Strydom,Ockie Strydom,Classic: DP,,262,45273572,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764017Z
+Stuart Krog,Stuart Krog,Classic: DP,,776920,45273573,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764020Z
+James Mack,James Mack,Classic: DP,,771322,45273574,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764022Z
+Martin Rohwer,Martin Rohwer,Classic: DP,,670454,45273575,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764025Z
+Malcolm Mitchell,Malcolm Mitchell,Classic: DP,,670534,45273576,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764028Z
+Philipp Katich,Philipp Katich,Classic: DP,,765220,45273577,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764030Z
+Ryan Van Velzen,Ryan Van Velzen,Classic: DP,,769408,45273568,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764035Z
+Justin Walters,Justin Walters,Classic: DP,,1298,45273569,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764037Z
+Allen John,Allen John,Classic: DP,,241197,45273570,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764042Z
+Haydn Porteous,Haydn Porteous,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60447.png,1361,45273571,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764044Z
+Ockie Strydom,Ockie Strydom,Classic: DP,,262,45273572,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764047Z
+Stuart Krog,Stuart Krog,Classic: DP,,776920,45273573,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764050Z
+James Mack,James Mack,Classic: DP,,771322,45273574,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764052Z
+Martin Rohwer,Martin Rohwer,Classic: DP,,670454,45273575,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764055Z
+Malcolm Mitchell,Malcolm Mitchell,Classic: DP,,670534,45273576,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764058Z
+Philipp Katich,Philipp Katich,Classic: DP,,765220,45273577,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764061Z
+Ryan Van Velzen,Ryan Van Velzen,Classic: DP,,769408,45273568,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764066Z
+Justin Walters,Justin Walters,Classic: DP,,1298,45273569,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764069Z
+Allen John,Allen John,Classic: DP,,241197,45273570,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764071Z
+Haydn Porteous,Haydn Porteous,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60447.png,1361,45273571,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764074Z
+Ockie Strydom,Ockie Strydom,Classic: DP,,262,45273572,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764076Z
+Stuart Krog,Stuart Krog,Classic: DP,,776920,45273573,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764079Z
+James Mack,James Mack,Classic: DP,,771322,45273574,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764081Z
+Martin Rohwer,Martin Rohwer,Classic: DP,,670454,45273575,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764084Z
+Malcolm Mitchell,Malcolm Mitchell,Classic: DP,,670534,45273576,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764087Z
+Philipp Katich,Philipp Katich,Classic: DP,,765220,45273577,DP World Tour,12/9/2026,6200,16.9,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764089Z
+Ben Van Wyk,Ben Van Wyk,Classic: DP,,862467,45273578,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764094Z
+Warwick Purchase,Warwick Purchase,Classic: DP,,862321,45273579,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764096Z
+Lyle Rowe,Lyle Rowe,Classic: DP,,127,45273580,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764099Z
+Hennie Otto,Hennie Otto,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60135.png,471,45273581,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764102Z
+Simon du Plooy,Simon du Plooy,Classic: DP,,916395,45273582,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764104Z
+Jean-Paul Strydom,Jean-Paul Strydom,Classic: DP,,369,45273583,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764107Z
+Luis Carrera,Luis Carrera,Classic: DP,,772983,45273584,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764110Z
+Peter Finch,Peter Finch,Classic: DP,,916390,45273585,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764112Z
+Keagan Thomas,Keagan Thomas,Classic: DP,,769366,45273586,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764115Z
+Stals Swart,Stals Swart,Classic: DP,,837999,45273587,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764118Z
+Ben Van Wyk,Ben Van Wyk,Classic: DP,,862467,45273578,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764122Z
+Warwick Purchase,Warwick Purchase,Classic: DP,,862321,45273579,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764125Z
+Lyle Rowe,Lyle Rowe,Classic: DP,,127,45273580,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764128Z
+Hennie Otto,Hennie Otto,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60135.png,471,45273581,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764135Z
+Simon du Plooy,Simon du Plooy,Classic: DP,,916395,45273582,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764137Z
+Jean-Paul Strydom,Jean-Paul Strydom,Classic: DP,,369,45273583,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764140Z
+Luis Carrera,Luis Carrera,Classic: DP,,772983,45273584,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764143Z
+Peter Finch,Peter Finch,Classic: DP,,916390,45273585,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764147Z
+Keagan Thomas,Keagan Thomas,Classic: DP,,769366,45273586,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764149Z
+Stals Swart,Stals Swart,Classic: DP,,837999,45273587,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764152Z
+Ben Van Wyk,Ben Van Wyk,Classic: DP,,862467,45273578,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764157Z
+Warwick Purchase,Warwick Purchase,Classic: DP,,862321,45273579,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764159Z
+Lyle Rowe,Lyle Rowe,Classic: DP,,127,45273580,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764162Z
+Hennie Otto,Hennie Otto,Classic: DP,https://dkn.gs/sports/images/golf/players/50/60135.png,471,45273581,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764164Z
+Simon du Plooy,Simon du Plooy,Classic: DP,,916395,45273582,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764167Z
+Jean-Paul Strydom,Jean-Paul Strydom,Classic: DP,,369,45273583,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764170Z
+Luis Carrera,Luis Carrera,Classic: DP,,772983,45273584,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764173Z
+Peter Finch,Peter Finch,Classic: DP,,916390,45273585,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764175Z
+Keagan Thomas,Keagan Thomas,Classic: DP,,769366,45273586,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764178Z
+Stals Swart,Stals Swart,Classic: DP,,837999,45273587,DP World Tour,12/9/2026,6100,16.7,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764181Z
+Jacques Blaauw,Jacques Blaauw,Classic: DP,,931,45273588,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764185Z
+Luca Filippi,Luca Filippi,Classic: DP,,761409,45273589,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764188Z
+Trevor Fisher,Trevor Fisher,Classic: DP,,745,45273590,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764190Z
+Stephen Ferreira,Stephen Ferreira,Classic: DP,,1097,45273591,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764193Z
+Luke Jerling,Luke Jerling,Classic: DP,,670463,45273592,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764196Z
+Jacquin Hess,Jacquin Hess,Classic: DP,,1074,45273593,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764198Z
+Toto Thimba Jr.,Toto Thimba Jr.,Classic: DP,,1157,45273594,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764201Z
+Michael Feuerstein,Michael Feuerstein,Classic: DP,,723912,45273595,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764204Z
+Vuyisani Makama,Vuyisani Makama,Classic: DP,,916392,45273596,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764207Z
+Khanya Mkhize,Khanya Mkhize,Classic: DP,,916393,45273597,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764209Z
+Jacques Blaauw,Jacques Blaauw,Classic: DP,,931,45273588,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764213Z
+Luca Filippi,Luca Filippi,Classic: DP,,761409,45273589,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764216Z
+Trevor Fisher,Trevor Fisher,Classic: DP,,745,45273590,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764219Z
+Stephen Ferreira,Stephen Ferreira,Classic: DP,,1097,45273591,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764223Z
+Luke Jerling,Luke Jerling,Classic: DP,,670463,45273592,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764226Z
+Jacquin Hess,Jacquin Hess,Classic: DP,,1074,45273593,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764228Z
+Toto Thimba Jr.,Toto Thimba Jr.,Classic: DP,,1157,45273594,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764231Z
+Michael Feuerstein,Michael Feuerstein,Classic: DP,,723912,45273595,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764234Z
+Vuyisani Makama,Vuyisani Makama,Classic: DP,,916392,45273596,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764237Z
+Khanya Mkhize,Khanya Mkhize,Classic: DP,,916393,45273597,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764239Z
+Jacques Blaauw,Jacques Blaauw,Classic: DP,,931,45273588,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764243Z
+Luca Filippi,Luca Filippi,Classic: DP,,761409,45273589,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764246Z
+Trevor Fisher,Trevor Fisher,Classic: DP,,745,45273590,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764250Z
+Stephen Ferreira,Stephen Ferreira,Classic: DP,,1097,45273591,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764253Z
+Luke Jerling,Luke Jerling,Classic: DP,,670463,45273592,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764255Z
+Jacquin Hess,Jacquin Hess,Classic: DP,,1074,45273593,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764258Z
+Toto Thimba Jr.,Toto Thimba Jr.,Classic: DP,,1157,45273594,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764262Z
+Michael Feuerstein,Michael Feuerstein,Classic: DP,,723912,45273595,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764265Z
+Vuyisani Makama,Vuyisani Makama,Classic: DP,,916392,45273596,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764268Z
+Khanya Mkhize,Khanya Mkhize,Classic: DP,,916393,45273597,DP World Tour,12/9/2026,6000,16.5,0,0.5,0.5,,,,,,,2026-12-17T02:40:25.764270Z
