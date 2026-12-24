@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:54:21Z",
+  "generated_at": "2026-12-24T17:56:10Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -649,7 +649,7 @@
     "pre_tournament_preview.csv": {
       "status": "ok",
       "rows": 112,
-      "bytes": 49862,
+      "bytes": 50060,
       "git_commit": "ee18207",
       "git_updated_at": "2026-12-24T17:52:47Z",
       "latest_date": "2027-11-07",
@@ -668,6 +668,30 @@
         "ALBERTSONS BOISE OPEN PRESENTED BY CHEVRON",
         "ALFRED DUNHILL CHAMPIONSHIP"
       ],
+      "notes": []
+    },
+    "pre_tournament_preview_euro.csv": {
+      "status": "ok",
+      "rows": 1,
+      "bytes": 1115,
+      "git_commit": null,
+      "git_updated_at": null,
+      "latest_date": "2027-01-24",
+      "latest_date_column": "TOURNAMENT FINISHING DATE",
+      "event": "HERO DUBAI DESERT CLASSIC",
+      "event_column": "TOURNAMENT",
+      "notes": []
+    },
+    "pre_tournament_preview_kft.csv": {
+      "status": "ok",
+      "rows": 1,
+      "bytes": 1156,
+      "git_commit": null,
+      "git_updated_at": null,
+      "latest_date": "2026-10-11",
+      "latest_date_column": "TOURNAMENT FINISHING DATE",
+      "event": "KORN FERRY TOUR CHAMPIONSHIP",
+      "event_column": "TOURNAMENT",
       "notes": []
     },
     "prizepicks.csv": {
@@ -809,14 +833,16 @@
       "notes": []
     },
     "weather.csv": {
-      "status": "ok",
-      "rows": 170,
-      "bytes": 10992,
+      "status": "error",
+      "rows": 50,
+      "bytes": 3390,
       "git_commit": "ee18207",
       "git_updated_at": "2026-12-24T17:52:47Z",
-      "source_updated_at": "2026-12-24T17:54:21Z",
+      "source_updated_at": "2026-12-23T20:55:18Z",
       "source_column": "Updated (sheet preamble)",
-      "notes": []
+      "notes": [
+        "file contains error text ('error fetching')"
+      ]
     }
   }
 }
