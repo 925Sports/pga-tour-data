@@ -32,19 +32,39 @@ jobs:
 
       - name: Download and update upcoming field
         run: |
-          bash scripts/download_csv.sh \
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv" \
-            data/upcoming_field.csv event_name
+          bash scripts/download_csv.sh             "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv"             data/upcoming_field.csv event_name
+
+      - name: Sync Data Golf schedule, field & rankings (fallback-safe)
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+        run: |
+          python scripts/sync_datagolf.py --endpoints schedule,field,rankings --no-enrich-betting-odds
+
+      - name: Freshness manifest
+        run: python scripts/update_freshness.py
 
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/upcoming_field.csv
+          FILES=(
+            data/upcoming_field.csv
+            data/dg_schedule.csv
+            data/dg_field.csv
+            data/dg_rankings.csv
+            data/freshness.json
+          )
+          TO_PUSH=()
+          for f in "${FILES[@]}"; do
+            if [ -f "$f" ]; then
+              git add "$f"
+              TO_PUSH+=("$f")
+            fi
+          done
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0
           fi
-          git commit -m "Auto-update upcoming field data from Google Sheets"
-          bash scripts/safe_push.sh data/upcoming_field.csv
+          git commit -m "Auto-update upcoming field and Data Golf schedule"
+          bash scripts/safe_push.sh "${TO_PUSH[@]}"

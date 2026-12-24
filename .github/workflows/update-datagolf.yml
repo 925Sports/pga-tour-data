@@ -1,0 +1,98 @@
+name: Update Data Golf Data
+
+on:
+  schedule:
+    # Every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      tour:
+        description: "Tour code (pga, opp, euro, kft, alt)"
+        required: false
+        default: "pga"
+        type: string
+      endpoints:
+        description: "Optional comma-separated endpoints (blank = all)"
+        required: false
+        default: ""
+        type: string
+      sync_upcoming_field:
+        description: "Also write data/upcoming_field.csv from Data Golf field-updates"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+# All pga-tour-data workflows push to main; run them one at a time so they
+# can't race each other. A run already in progress finishes; newer runs wait.
+concurrency:
+  group: pga-tour-data-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Sync Data Golf API
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+          DG_TOUR: ${{ github.event.inputs.tour || 'pga' }}
+          DG_ENDPOINTS: ${{ github.event.inputs.endpoints || '' }}
+          DG_SYNC_FIELD: ${{ github.event.inputs.sync_upcoming_field || 'false' }}
+        run: |
+          ARGS=(--tour "$DG_TOUR")
+          if [ -n "$DG_ENDPOINTS" ]; then
+            ARGS+=(--endpoints "$DG_ENDPOINTS")
+          fi
+          if [ "$DG_SYNC_FIELD" = "true" ]; then
+            ARGS+=(--sync-upcoming-field)
+          fi
+          python scripts/sync_datagolf.py "${ARGS[@]}"
+
+      - name: Freshness manifest
+        run: python scripts/update_freshness.py
+
+      - name: Commit & push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FILES=(
+            data/dg_schedule.csv
+            data/dg_field.csv
+            data/dg_rankings.csv
+            data/dg_skill_ratings.csv
+            data/dg_pre_tournament.csv
+            data/dg_dfs_projections.csv
+            data/dg_outrights.csv
+            data/dg_matchups.csv
+            data/dg_live_stats.csv
+            data/dg_in_play.csv
+            data/betting_odds.csv
+            data/upcoming_field.csv
+            data/freshness.json
+          )
+          TO_PUSH=()
+          for f in "${FILES[@]}"; do
+            if [ -f "$f" ]; then
+              git add "$f"
+              TO_PUSH+=("$f")
+            fi
+          done
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Auto-update Data Golf data"
+          bash scripts/safe_push.sh "${TO_PUSH[@]}"

@@ -1,11 +1,10 @@
-name: Update All Data
+name: Update All Weekly Data
 
 on:
-  workflow_dispatch:
-  # One morning pass so you are not clicking each workflow.
-  # The smaller jobs still keep their own schedules.
   schedule:
-    - cron: "30 12 * * *"
+    # Tuesday 11:00 UTC (6 AM EST / 7 AM EDT)
+    - cron: "0 11 * * 2"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,9 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate:
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -32,9 +30,12 @@ jobs:
 
       - name: Upcoming field
         run: |
-          bash scripts/download_csv.sh \
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv" \
-            data/upcoming_field.csv event_name
+          bash scripts/download_csv.sh             "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv"             data/upcoming_field.csv event_name
+
+      - name: Data Golf API sync (schedule, field, predictions, odds)
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+        run: python scripts/sync_datagolf.py
 
       - name: Recent form and field logs
         run: |
@@ -45,11 +46,14 @@ jobs:
         run: python scripts/generate_pre_tournament_preview.py
 
       - name: DraftKings salaries, odds, props
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
         run: |
           python scripts/fetch_dk_salaries.py
           python scripts/generate_slate_data.py
+          python scripts/sync_datagolf.py --endpoints outrights
 
-      - name: Weather sheet
+      - name: Weather (Open-Meteo direct, Sheet fallback)
         run: python scripts/generate_weather.py
 
       - name: Props and specialist boards
