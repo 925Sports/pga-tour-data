@@ -73,6 +73,24 @@ def parse_finish(fin: str):
     return fin_u, None, False
 
 
+def read_csv_robust(path: Path, **kwargs) -> pd.DataFrame:
+    """Read a CSV trying utf-8-sig first, then cp1252 / latin-1.
+
+    Some yearly log exports (e.g. pga_tour_player_logs_2026_OTHER.csv) contain
+    non-UTF-8 bytes (accented names) and were silently skipped before.
+    """
+    last_err: Exception | None = None
+    for enc in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            df = pd.read_csv(path, encoding=enc, **kwargs)
+            if enc != "utf-8-sig":
+                print(f"  note: {Path(path).name} decoded as {enc}")
+            return df
+        except UnicodeDecodeError as e:
+            last_err = e
+    raise last_err  # type: ignore[misc]
+
+
 def load_logs(field_logs_path: Path | None = None) -> pd.DataFrame:
     frames = []
     primary = field_logs_path if field_logs_path and field_logs_path.exists() else DATA / "field_player_logs.csv"
@@ -90,7 +108,7 @@ def load_logs(field_logs_path: Path | None = None) -> pd.DataFrame:
         seen.add(path.name)
         print(f"Loading {path.name}…")
         try:
-            df = pd.read_csv(path, low_memory=False)
+            df = read_csv_robust(path, low_memory=False)
             df["source_file"] = path.name
             frames.append(df)
         except Exception as e:

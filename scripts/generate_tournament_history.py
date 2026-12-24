@@ -246,6 +246,28 @@ def _clean_event_name(ev: str) -> str:
     return ev
 
 
+# Generic DraftKings slate / round labels that are NOT tournament names.
+# dk_salaries.csv / fantasy_points.csv store the slate label ("Round 3",
+# "Showdown", ...) in the tournament column for round-based slates.
+GENERIC_SLATE_RE = re.compile(
+    r"^\s*(?:"
+    r"(?:early\s+|late\s+|afternoon\s+|night\s+)?showdown(?:\s+slate)?(?:\s*[:\-]\s*round(?:\s*\d+)?)?"
+    r"|(?:round|rd|r)\s*\.?\s*[1-4](?:\s+(?:showdown|slate))?"
+    r"|(?:main|classic|weekend|featured|turbo|tiers)(?:\s+slate)?"
+    r"|slate"
+    r")\s*$",
+    re.I,
+)
+
+
+def _is_generic_slate_label(ev: str) -> bool:
+    """True for labels like 'Round 3', 'Showdown', 'Showdown: Round', 'Late Showdown'."""
+    ev = (ev or "").strip()
+    if not ev:
+        return False
+    return bool(GENERIC_SLATE_RE.match(ev))
+
+
 def _is_skip_event(ev: str, course: str = "") -> bool:
     blob = f"{ev} {course}"
     return bool(SKIP_EVENT_RE.search(blob))
@@ -264,6 +286,7 @@ def collect_live_candidates() -> list[tuple[str, str, str, int]]:
         (DATA / "cheat_sheet.csv", 80),
         (DATA / "fantasy_points.csv", 70),
         (DATA / "upcoming_field.csv", 40),  # often includes KFT + Euro + PGA
+        (DATA / "betting_odds.csv", 30),
     ]
     out: list[tuple[str, str, str, int]] = []
 
@@ -305,6 +328,9 @@ def collect_live_candidates() -> list[tuple[str, str, str, int]]:
             for ev_raw, n in counts.items():
                 ev = _clean_event_name(str(ev_raw))
                 if not ev or ev.lower() in {"nan", "none", ""}:
+                    continue
+                if _is_generic_slate_label(ev) or _is_generic_slate_label(str(ev_raw)):
+                    print(f"  {path.name}: skip generic slate/round label {ev!r}")
                     continue
                 if _is_skip_event(ev):
                     print(f"  {path.name}: skip non-PGA package event {ev!r}")
@@ -373,15 +399,17 @@ def auto_detect_key() -> str:
             print(f"  matched live: {ev!r} / {course!r}")
             return key
 
-    # Nothing mapped — show helpful error
+    # Nothing mapped — the live event simply has no history package in _index.json.
+    # Return None so --auto can exit cleanly instead of failing every run.
     top = candidates[0]
     known = ", ".join(sorted(index.keys()))
-    raise SystemExit(
+    print(
         f"Could not map live PGA event {top[0]!r} / course {top[1]!r} to an _index.json key.\n"
         f"Known keys: {known}\n"
         f"Add the tournament to data/tournaments/_index.json then re-run,\n"
         f"or pass a key: python scripts/generate_tournament_history.py fedex_st_jude"
     )
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -410,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
         del argv[i : i + 2]
 
     if argv[0] == "--auto" or argv[0] == "":
-        key = auto_detect_key()
+        key = auto_detect_key()  # None → live event not in _index.json
     else:
         key = argv[0].strip().lower().replace(" ", "_").replace("-", "_")
         aliases = {
@@ -427,6 +455,12 @@ def main(argv: list[str] | None = None) -> int:
             "east_lake": "tour_championship",
         }
         key = aliases.get(key, key)
+
+    if argv[0] in {"--auto", ""} and key is None:
+        # Detected a real event, but it has no package in _index.json.
+        # Nothing to update — exit cleanly so the scheduled job stays green.
+        print("No tournament history package for the live event; nothing to update.")
+        return 0
 
     process_tournament(key, years_filter=years_filter)
     print("Done.")

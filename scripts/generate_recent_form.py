@@ -35,7 +35,8 @@ from field_utils import (  # noqa: E402
 )
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-YEARS = list(range(2017, 2027))
+# Dynamic so new seasons (2027+) are picked up automatically.
+YEARS = list(range(2017, datetime.now().year + 2))
 TOUR_TYPES = ["PGA", "OTHER"]
 
 CUT_FINISH_NUM = 72

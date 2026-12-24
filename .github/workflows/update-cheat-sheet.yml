@@ -27,6 +27,12 @@ on:
       - "scripts/generate_cheat_sheet.py"
       - "scripts/field_utils.py"
 
+# All pga-tour-data workflows push to main; run them one at a time so they
+# can't race each other. A run already in progress finishes; newer runs wait.
+concurrency:
+  group: pga-tour-data-main
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -47,23 +53,14 @@ jobs:
         run: python scripts/generate_cheat_sheet.py --scope "$EVENT_SCOPE"
       - name: Commit & push
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cheat_sheet.csv data/cheat_sheet_upcoming.csv \
-                  data/course_history_summary.csv data/course_history_summary_upcoming.csv || true
+                  data/course_history_summary.csv data/course_history_summary_upcoming.csv
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0
           fi
           git commit -m "Auto-update cheat_sheet + course_history (current + upcoming)"
-          set +e
-          for i in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then
-              echo "Push succeeded"
-              exit 0
-            fi
-            echo "Push attempt $i failed — retrying..."
-            sleep 3
-          done
-          exit 1
+          bash scripts/safe_push.sh data/cheat_sheet.csv data/cheat_sheet_upcoming.csv data/course_history_summary.csv data/course_history_summary_upcoming.csv

@@ -11,6 +11,12 @@ on:
 permissions:
   contents: write
 
+# All pga-tour-data workflows push to main; run them one at a time so they
+# can't race each other. A run already in progress finishes; newer runs wait.
+concurrency:
+  group: pga-tour-data-main
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -29,32 +35,24 @@ jobs:
           python scripts/fetch_dk_salaries.py
           python scripts/generate_slate_data.py
 
+      - name: Freshness manifest
+        run: python scripts/update_freshness.py
+
       - name: Commit & push
         id: commit
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only add files that exist
-          for f in data/drafttable.csv data/dk_salaries.csv data/betting_odds.csv data/props_combined.csv data/fantasy_points.csv data/underdog.csv data/prizepicks.csv; do
+          for f in data/drafttable.csv data/dk_salaries.csv data/betting_odds.csv data/props_combined.csv data/fantasy_points.csv data/underdog.csv data/prizepicks.csv data/freshness.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
           done
           if git diff --staged --quiet; then
             echo "No changes"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Auto-update slate data (DK salaries, odds, props)"
-          # Retry push in case of concurrent workflow commits
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin main || true
-            if git push origin HEAD:main; then
-              echo "Push succeeded"
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "Push attempt $i failed — retrying..."
-            sleep 3
-          done
-          exit 1
+          bash scripts/safe_push.sh data/drafttable.csv data/dk_salaries.csv data/betting_odds.csv data/props_combined.csv data/fantasy_points.csv data/underdog.csv data/prizepicks.csv data/freshness.json

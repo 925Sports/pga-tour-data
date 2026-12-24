@@ -7,7 +7,20 @@ import sys
 import glob
 
 API_KEY = "da2-gsrx5bibzbb4njvhl7t37wqyl4"
-YEAR = 2026
+def resolve_year() -> int:
+    """Season year: --year N or TOUR_STATS_YEAR env override, else current year."""
+    if "--year" in sys.argv:
+        i = sys.argv.index("--year")
+        if i + 1 < len(sys.argv):
+            return int(sys.argv[i + 1])
+        raise SystemExit("--year requires a value, e.g. --year 2027")
+    env = os.environ.get("TOUR_STATS_YEAR", "").strip()
+    if env:
+        return int(env)
+    return datetime.now().year
+
+
+YEAR = resolve_year()
 
 # Tour configuration
 TOURS = {
@@ -277,9 +290,14 @@ def process_tour(tour_key: str):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python scripts/generate_tour_stats.py [pga|kft|dp]")
+    args = sys.argv[1:]
+    if "--year" in args:
+        i = args.index("--year")
+        del args[i : i + 2]
+    if len(args) < 1:
+        print("Usage: python scripts/generate_tour_stats.py [pga|kft|dp] [--year YYYY]")
         sys.exit(1)
 
-    tour = sys.argv[1].lower()
+    tour = args[0].lower()
+    print(f"Season year: {YEAR}")
     process_tour(tour)
