@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>925 Fantasy Golf Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <style>
@@ -1188,65 +1191,374 @@
             .m-card-ranks { grid-template-columns: repeat(4, 1fr); gap: 4px; }
         }
 
+
+        /* ==== 925 Brand Loading Overlay (NFL/NBA pattern) ==== */
+        #app-loader {
+            position: fixed; inset: 0; z-index: 99990;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0.75rem;
+            background: radial-gradient(circle at 50% 40%, #174D4D 0%, #0C2627 70%);
+            opacity: 1; visibility: visible;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        #app-loader.hide {
+            opacity: 0; visibility: hidden; pointer-events: none;
+        }
+        .pga-boot-card {
+            box-sizing: border-box;
+            padding: 1.5rem 1.75rem 1.25rem;
+            background: linear-gradient(160deg, #0C2627 0%, #174D4D 100%);
+            color: #e8f7f7;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            box-shadow: 0 20px 50px rgba(12, 38, 39, 0.55);
+            width: min(400px, 100%);
+            text-align: center;
+            border: 1px solid #237374;
+            transform: translateY(0) scale(1);
+            transition: transform 0.45s ease;
+        }
+        #app-loader.hide .pga-boot-card {
+            transform: translateY(-6px) scale(0.985);
+        }
+        .pga-boot-green {
+            position: relative;
+            width: 260px; height: 92px;
+            margin: 0 auto 0.9rem;
+            background: linear-gradient(180deg, #174D4D 0%, #0C2627 100%);
+            border-radius: 10px;
+            border: 2px solid #47C6C8;
+            overflow: hidden;
+        }
+        .pga-boot-green svg { width: 100%; height: 100%; display: block; }
+        .pga-boot-ball {
+            animation: pga-boot-putt 1.8s ease-in-out infinite;
+        }
+        @keyframes pga-boot-putt {
+            0%, 15% { transform: translate(0, 0); opacity: 1; }
+            62% { transform: translate(134px, -1px); opacity: 1; }
+            78% { transform: translate(146px, 5px); opacity: 0.25; }
+            95%, 100% { transform: translate(0, 0); opacity: 0; }
+        }
+        .pga-boot-flag {
+            transform-origin: 204px 18px;
+            animation: pga-flag-wave 1.8s ease-in-out infinite;
+        }
+        @keyframes pga-flag-wave {
+            0%, 100% { transform: skewY(0deg); }
+            50% { transform: skewY(-7deg); }
+        }
+        .pga-boot-brand {
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+            margin-bottom: 0.35rem;
+        }
+        .pga-boot-badge {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #237374, #00D2AA);
+            color: #0C2627; font-weight: 800; font-size: 0.85rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 210, 170, 0.28);
+            letter-spacing: -0.03em;
+        }
+        .pga-boot-brand-text { text-align: left; }
+        .pga-boot-title { font-weight: 700; font-size: 1.05rem; color: #f8fafc; line-height: 1.15; }
+        .pga-boot-tag { font-size: 0.72rem; color: #9fd9d4; letter-spacing: 0.02em; }
+        .pga-boot-sub { font-size: 0.82rem; color: #b9d6d5; margin-top: 0.25rem; min-height: 1.25em; }
+        .pga-boot-bar {
+            height: 6px; background: rgba(255, 255, 255, 0.12);
+            border-radius: 3px; margin-top: 0.75rem; overflow: hidden;
+        }
+        .pga-boot-fill {
+            height: 100%; width: 8%;
+            background: linear-gradient(90deg, #47C6C8, #00D2AA);
+            border-radius: 3px;
+            transition: width 0.32s ease;
+        }
+        .pga-boot-pct {
+            font-size: 0.75rem; color: #9fd9d4; margin-top: 0.35rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .pga-boot-steps {
+            list-style: none; margin: 0.85rem 0 0; padding: 0;
+            display: grid; gap: 0.34rem; text-align: left; font-size: 0.84rem;
+        }
+        .pga-boot-steps li {
+            display: flex; align-items: center; gap: 0.55rem;
+            color: #7fa9a8; transition: color 0.2s ease;
+        }
+        .pga-boot-steps li::before {
+            content: ""; flex: 0 0 auto; width: 15px; height: 15px;
+            border-radius: 50%; border: 2px solid #2f6566; box-sizing: border-box;
+        }
+        .pga-boot-steps li.active { color: #e8f7f7; font-weight: 500; }
+        .pga-boot-steps li.active::before {
+            border-color: #00D2AA; border-right-color: transparent;
+            animation: pga-boot-spin 0.8s linear infinite;
+        }
+        .pga-boot-steps li.done { color: #cfeee9; }
+        .pga-boot-steps li.done::before {
+            content: "\2713"; border: none; background: #00D2AA; color: #0C2627;
+            font-size: 10px; font-weight: 800; line-height: 15px; text-align: center;
+        }
+        @keyframes pga-boot-spin { to { transform: rotate(360deg); } }
+        .pga-boot-slow {
+            display: none; margin-top: 0.85rem; padding-top: 0.75rem;
+            border-top: 1px solid rgba(71, 198, 200, 0.2);
+            font-size: 0.8rem; color: #fde68a;
+        }
+        #app-loader.is-slow .pga-boot-slow { display: block; }
+        .pga-boot-retry {
+            margin-top: 0.5rem;
+            padding: 0.38rem 0.9rem;
+            border-radius: 8px;
+            border: 1px solid #47C6C8;
+            background: rgba(71, 198, 200, 0.14);
+            color: #e8f7f7;
+            font-size: 0.78rem; font-weight: 600; cursor: pointer;
+        }
+        .pga-boot-retry:hover { background: rgba(0, 210, 170, 0.24); }
+
+        /* ==== 925 2-Step Landing Wizard (#pgaSetupWizard) ==== */
+        .pga-setup-overlay {
+            position: fixed; inset: 0; z-index: 99980;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem;
+            background: rgba(6, 16, 20, 0.74);
+            backdrop-filter: blur(6px);
+            opacity: 0; transition: opacity 0.26s ease;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+        .pga-setup-overlay.setup-in { opacity: 1; }
+        .pga-setup-overlay[hidden] { display: none !important; }
+        .pga-setup-card {
+            position: relative; box-sizing: border-box;
+            width: min(660px, 100%); max-height: calc(100vh - 2rem); overflow: auto;
+            background: linear-gradient(165deg, #0f1b24 0%, #0c2627 100%);
+            color: #f1f5f9;
+            border: 1px solid rgba(71, 198, 200, 0.32);
+            border-radius: 18px;
+            padding: 1.4rem 1.5rem 1.2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            transform: translateY(10px) scale(0.985);
+            transition: transform 0.26s ease;
+        }
+        .pga-setup-overlay.setup-in .pga-setup-card { transform: none; }
+        .pga-setup-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            border-radius: 18px 18px 0 0;
+            background: linear-gradient(90deg, #237374, #47C6C8, #00D2AA);
+        }
+        .pga-setup-x {
+            position: absolute; top: 0.85rem; right: 0.9rem;
+            width: 32px; height: 32px; border-radius: 8px;
+            font-size: 1.25rem; line-height: 1;
+            color: #94a3b8; background: transparent; border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .pga-setup-x:hover { color: #f8fafc; border-color: rgba(148, 163, 184, 0.3); }
+        .pga-setup-brand {
+            display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.9rem;
+            font-size: 0.82rem; font-weight: 700; color: #9fd9d4; letter-spacing: 0.02em;
+        }
+        .pga-setup-steps {
+            display: flex; align-items: center; gap: 0.45rem; margin-bottom: 1.05rem;
+        }
+        .pga-setup-step {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.3rem 0.65rem; border-radius: 999px;
+            font-size: 0.78rem; font-weight: 600;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8; cursor: pointer;
+        }
+        .pga-setup-step i {
+            font-style: normal; width: 18px; height: 18px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; background: rgba(255, 255, 255, 0.1); color: #cbd5e1;
+        }
+        .pga-setup-step.on {
+            color: #e8f7f7; border-color: #47C6C8; background: rgba(71, 198, 200, 0.16);
+        }
+        .pga-setup-step.on i { background: #00D2AA; color: #0C2627; font-weight: 800; }
+        .pga-setup-step.done {
+            color: #a7f3d0; border-color: rgba(0, 210, 170, 0.45);
+        }
+        .pga-setup-step.done i { background: #00D2AA; color: #0C2627; }
+        .pga-setup-sep { width: 22px; height: 1px; background: rgba(148, 163, 184, 0.3); }
+        .pga-setup-card h2 {
+            margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700;
+            letter-spacing: -0.02em; color: #f8fafc;
+        }
+        .pga-setup-lead {
+            margin: 0 0 1rem; font-size: 0.85rem; color: #9fd9d4;
+        }
+        .pga-setup-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+        }
+        .pga-setup-choice {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 0.32rem;
+            text-align: left; padding: 1rem 1.05rem;
+            border-radius: 14px;
+            border: 1px solid rgba(71, 198, 200, 0.25);
+            background: rgba(15, 35, 42, 0.78);
+            color: #f8fafc; cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        .pga-setup-choice:hover, .pga-setup-choice:focus-visible {
+            border-color: #00D2AA; transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+            background: rgba(23, 77, 77, 0.55);
+            outline: none;
+        }
+        .pga-setup-choice.current {
+            border-color: #00D2AA;
+            box-shadow: inset 0 0 0 1px rgba(0, 210, 170, 0.4);
+        }
+        .pga-setup-choice .pga-choice-badge {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+            padding: 0.18rem 0.5rem; border-radius: 999px;
+            background: rgba(0, 210, 170, 0.15); color: #5eead4;
+        }
+        .pga-setup-choice.warn .pga-choice-badge {
+            background: rgba(251, 191, 36, 0.16); color: #fde68a;
+        }
+        .pga-setup-choice b { font-size: 1.02rem; letter-spacing: -0.01em; color: #f8fafc; }
+        .pga-setup-choice small { color: #b9d6d5; font-size: 0.78rem; line-height: 1.4; font-weight: 400; }
+        .pga-setup-bb {
+            margin-top: 0.75rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            padding: 0.7rem 0.95rem; border-radius: 12px;
+            border: 1px dashed rgba(71, 198, 200, 0.35);
+            background: rgba(12, 38, 39, 0.55);
+            color: #cfeee9; text-decoration: none; font-size: 0.82rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .pga-setup-bb:hover { border-color: #00D2AA; background: rgba(23, 77, 77, 0.45); }
+        .pga-setup-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            margin-top: 1.05rem; padding-top: 0.85rem;
+            border-top: 1px solid rgba(71, 198, 200, 0.18);
+        }
+        .pga-setup-skip {
+            background: transparent; border: none; color: #94a3b8;
+            font-size: 0.8rem; font-weight: 500; cursor: pointer; padding: 0.25rem 0;
+        }
+        .pga-setup-skip:hover { color: #e2e8f0; text-decoration: underline; }
+        .pga-setup-back {
+            padding: 0.4rem 0.85rem; border-radius: 8px;
+            border: 1px solid rgba(71, 198, 200, 0.35);
+            background: rgba(255, 255, 255, 0.06); color: #e8f7f7;
+            font-size: 0.8rem; font-weight: 600; cursor: pointer;
+        }
+        .pga-setup-back:hover { background: rgba(71, 198, 200, 0.2); }
+        .pga-setup-summary { font-size: 0.76rem; color: #9fd9d4; }
+        @media (max-width: 560px) {
+            .pga-setup-grid { grid-template-columns: 1fr; }
+            .pga-setup-card { padding: 1.15rem 1rem 1rem; }
+        }
+
+        /* ==== Header Data Freshness Pill & Popover (#dataStatus) ==== */
+        .pga-data-status-wrap { position: relative; display: inline-flex; align-items: center; }
+        .pga-data-status {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.34rem 0.7rem; border-radius: 999px;
+            border: 1px solid #cbd5e1; background: #f8fafc;
+            color: #334155; font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .pga-data-status:hover { border-color: #47C6C8; background: #f0fdfa; }
+        .pga-data-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex-shrink: 0;
+        }
+        .pga-data-status.ok .pga-data-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+        .pga-data-status.warn .pga-data-dot { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+        .pga-data-status.err .pga-data-dot { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+        .pga-data-pop {
+            position: absolute; top: calc(100% + 8px); right: 0; z-index: 90;
+            width: min(360px, 92vw);
+            background: #0f172a; color: #e2e8f0;
+            border: 1px solid #237374; border-radius: 14px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.45);
+            padding: 0.85rem 0.95rem; text-align: left;
+        }
+        .pga-data-pop[hidden] { display: none !important; }
+        .pga-fresh-row {
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem;
+            padding: 0.45rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            font-size: 12px;
+        }
+        .pga-fresh-row:last-child { border-bottom: none; }
+        .pga-live-dot {
+            display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+            background: #10b981; margin-right: 6px; vertical-align: middle;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
-<div id="app-loader">
-    <div class="loader-inner">
-        <div class="loader-fairway">
-            <div class="loader-ring"></div>
-            <div class="loader-ring-2"></div>
-            <div class="loader-flag">⛳</div>
+<div id="app-loader" role="status" aria-live="polite" aria-label="Loading 925 Fantasy Golf Hub">
+    <div class="pga-boot-card">
+        <div class="pga-boot-green" aria-hidden="true">
+            <svg viewBox="0 0 260 92" fill="none">
+                <defs>
+                    <linearGradient id="pgaFairwayGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#237374" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#0C2627" stop-opacity="0.9"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0 64 Q130 50 260 64 L260 92 L0 92 Z" fill="url(#pgaFairwayGrad)"/>
+                <path d="M10 66 Q130 54 250 66" stroke="#47C6C8" stroke-opacity="0.45" stroke-width="1.6" fill="none"/>
+                <ellipse cx="204" cy="63" rx="7" ry="2.6" fill="#061617" stroke="#00D2AA" stroke-opacity="0.55" stroke-width="1"/>
+                <line x1="204" y1="63" x2="204" y2="16" stroke="#e8f7f7" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="pga-boot-flag" d="M204 16 L228 24 L204 32 Z" fill="#00D2AA"/>
+                <circle class="pga-boot-ball" cx="56" cy="62" r="4.2" fill="#f8fafc"/>
+                <text x="14" y="24" fill="#9fd9d4" fill-opacity="0.55" font-size="10" font-weight="700" font-family="Inter,sans-serif">925 SPORTS · PGA</text>
+            </svg>
         </div>
-        <div class="loader-title">925 Fantasy Golf Hub</div>
-        <div class="loader-sub" id="loader-status">Preparing course data…</div>
-        <div class="loader-scenes" aria-hidden="true">
-            <!-- Scene 1: putt -->
-            <div class="loader-scene active" id="loader-scene-putt">
-                <svg viewBox="0 0 180 78" fill="none">
-                    <path d="M8 58 Q90 52 170 58" stroke="#34d399" stroke-opacity="0.35" stroke-width="2" fill="none"/>
-                    <ellipse cx="140" cy="57" rx="5" ry="2.2" fill="#0f172a" opacity="0.9"/>
-                    <line x1="140" y1="57" x2="140" y2="18" stroke="#e2e8f0" stroke-width="1.5"/>
-                    <path class="putt-flag-wave" d="M140 18 L156 24 L140 30 Z" fill="#f43f5e"/>
-                    <g class="putt-golfer">
-                        <circle cx="28" cy="18" r="5" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-                        <line x1="28" y1="23" x2="28" y2="40" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <line x1="28" y1="40" x2="20" y2="54" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <line x1="28" y1="40" x2="36" y2="54" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <g class="putt-club">
-                            <line x1="28" y1="28" x2="40" y2="34" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                            <line x1="40" y1="34" x2="48" y2="52" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-                            <line x1="46" y1="52" x2="52" y2="52" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                        </g>
-                    </g>
-                    <circle class="putt-ball" cx="52" cy="52" r="2.4" fill="#f8fafc"/>
-                </svg>
-            </div>
-            <!-- Scene 2: tee shot -->
-            <div class="loader-scene" id="loader-scene-tee">
-                <svg viewBox="0 0 180 78" fill="none">
-                    <path d="M10 60 Q100 56 170 58" stroke="#34d399" stroke-opacity="0.3" stroke-width="2" fill="none"/>
-                    <!-- tee -->
-                    <line x1="58" y1="52" x2="58" y2="58" stroke="#94a3b8" stroke-width="1.5"/>
-                    <g class="tee-golfer">
-                        <circle cx="36" cy="16" r="5" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-                        <line x1="36" y1="21" x2="38" y2="40" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <line x1="38" y1="40" x2="28" y2="56" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <line x1="38" y1="40" x2="48" y2="56" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                        <g class="tee-club">
-                            <line x1="38" y1="26" x2="42" y2="22" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-                            <line x1="42" y1="22" x2="58" y2="48" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round"/>
-                            <path d="M56 48 L62 50 L58 53 Z" fill="#cbd5e1"/>
-                        </g>
-                    </g>
-                    <circle class="tee-ball" cx="58" cy="50" r="2.5" fill="#f8fafc"/>
-                    <!-- distant target flag -->
-                    <line x1="160" y1="58" x2="160" y2="28" stroke="#64748b" stroke-width="1.2"/>
-                    <path d="M160 28 L170 32 L160 36 Z" fill="#38bdf8" opacity="0.85"/>
-                </svg>
+        <div class="pga-boot-brand">
+            <span class="pga-boot-badge">925</span>
+            <div class="pga-boot-brand-text">
+                <div class="pga-boot-title">925 Fantasy Golf Hub</div>
+                <div class="pga-boot-tag">Model &middot; Betting &middot; DFS &middot; Live</div>
             </div>
         </div>
-        <div class="loader-tip">Reading the greens</div>
+        <div class="pga-boot-sub" id="loader-status">Connecting to PGA data feeds&hellip;</div>
+        <div class="pga-boot-bar"><div class="pga-boot-fill" id="boot-fill"></div></div>
+        <div class="pga-boot-pct" id="boot-pct">8%</div>
+        <ol class="pga-boot-steps" id="boot-steps">
+            <li data-step="field" class="active">Field &amp; Schedule</li>
+            <li data-step="model">Model &amp; Stats</li>
+            <li data-step="odds">Odds &amp; Props</li>
+            <li data-step="live">Live &amp; Freshness</li>
+            <li data-step="ready">Ready</li>
+        </ol>
+        <div class="pga-boot-slow" id="boot-slow">
+            Taking a little longer than usual&hellip; opening the Hub with whatever is ready.
+            <div><button type="button" class="pga-boot-retry" onclick="window.location.reload()">Retry</button></div>
+        </div>
+    </div>
+</div>
+<div class="pga-setup-overlay" id="pgaSetupWizard" hidden>
+    <div class="pga-setup-card" role="dialog" aria-modal="true" aria-labelledby="pgaSetupTitle" tabindex="-1">
+        <button type="button" class="pga-setup-x" id="pgaSetupClose" aria-label="Skip setup" title="Skip (Esc)">&times;</button>
+        <div class="pga-setup-brand">
+            <span class="pga-boot-badge" style="width:26px;height:26px;font-size:0.72rem;border-radius:7px;">925</span>
+            <span>925 Sports &middot; PGA Hub</span>
+        </div>
+        <div class="pga-setup-steps" id="pgaSetupSteps" aria-label="Setup steps">
+            <button type="button" class="pga-setup-step on" data-pga-step="1"><i>1</i>Event</button>
+            <span class="pga-setup-sep" aria-hidden="true"></span>
+            <button type="button" class="pga-setup-step" data-pga-step="2"><i>2</i>Focus</button>
+        </div>
+        <div id="pgaSetupBody"></div>
+        <div class="pga-setup-foot">
+            <button type="button" class="pga-setup-skip" id="pgaSetupSkip">Skip setup</button>
+            <span class="pga-setup-summary" id="pgaSetupSummary"></span>
+            <button type="button" class="pga-setup-back" id="pgaSetupBack" hidden>&larr; Back</button>
+        </div>
     </div>
 </div>
 <div class="max-w-screen-2xl mx-auto min-h-screen flex flex-col" id="app-shell" style="opacity:1; transition: opacity 0.45s ease;">
@@ -1259,19 +1571,35 @@
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
+                <div class="pga-data-status-wrap">
+                    <button type="button" id="dataStatus" class="pga-data-status" aria-haspopup="true" aria-expanded="false" title="View real source data timestamps">
+                        <span class="pga-data-dot" aria-hidden="true"></span>
+                        <span id="dataStatusText">Data: checking&hellip;</span>
+                    </button>
+                    <div id="dataStatusPop" class="pga-data-pop" hidden role="dialog" aria-label="Data freshness details">
+                        <div class="flex items-center justify-between gap-2 pb-2 mb-1 border-b border-slate-700/80">
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Data Freshness</span>
+                            <span id="dataStatusGen" class="text-[11px] text-slate-400"></span>
+                        </div>
+                        <div id="dataStatusRows" class="text-xs text-slate-300">Loading freshness.json&hellip;</div>
+                    </div>
+                </div>
                 <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden text-xs font-semibold shadow-sm">
                     <button type="button" id="btn-scope-current" onclick="setEventScope('current')" class="px-3 py-1.5 bg-blue-600 text-white">This week</button>
                     <button type="button" id="btn-scope-upcoming" onclick="setEventScope('upcoming')" class="px-3 py-1.5 bg-white text-slate-600 hover:bg-slate-50">Upcoming</button>
                 </div>
                 <span id="event-scope-label" class="text-xs text-slate-500 max-w-[12rem] truncate"></span>
+                <button type="button" onclick="pgaOpenWizard()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-teal-200 text-teal-800 bg-teal-50 hover:bg-teal-100" title="Open 2-step quick setup">Quick Setup</button>
                 <button type="button" onclick="hubTourStart(0)" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50">Guide</button>
             </div>
         </div>
-        <div class="px-6 flex gap-1 justify-center">
-            <button onclick="switchMainTab(0)" class="nav-tab active px-5 py-3 text-[15px] font-medium border-b-2 border-blue-600">Fantasy Golf</button>
-            <button onclick="switchMainTab(1)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Betting</button>
-            <button onclick="switchMainTab(2)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">DFS</button>
-            <button onclick="switchMainTab(3)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Terms</button>
+        <div class="px-6 flex gap-1 justify-center items-center flex-wrap">
+            <button data-main-tab="0" onclick="switchMainTab(0)" class="nav-tab active px-5 py-3 text-[15px] font-medium border-b-2 border-blue-600">Fantasy Golf</button>
+            <button data-main-tab="1" onclick="switchMainTab(1)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Betting</button>
+            <button data-main-tab="2" onclick="switchMainTab(2)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">DFS</button>
+            <button data-main-tab="4" onclick="switchMainTab(4)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800"><span class="pga-live-dot" aria-hidden="true"></span>Live</button>
+            <button data-main-tab="3" onclick="switchMainTab(3)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Terms</button>
+            <a href="https://tools.ninetofivesports.com/pga-best-ball/" target="_blank" rel="noopener noreferrer" class="ml-2 px-3 py-1 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition">Best Ball &#8599;</a>
         </div>
     </header>
 
@@ -2439,12 +2767,12 @@
     <div id="main-section-2" class="hidden flex-1 flex flex-col">
         <div class="bg-white border-b border-slate-200 px-6">
             <div class="mobile-sub-select-wrap">
-                <select id="mobile-dfs-sub" onchange="if(this.value==='lb'){location.href='/lineup-builder.html';return;} switchDfsSubTab(Number(this.value))" aria-label="DFS section">
+                <select id="mobile-dfs-sub" onchange="switchDfsSubTab(Number(this.value))" aria-label="DFS section">
                     <option value="0" selected>Cheat Sheet</option>
                     <option value="1">Ownership Leverage</option>
                     <option value="2">Custom Model</option>
                     <option value="3">Blog / Player Summary</option>
-                    <option value="lb">Lineup Builder ↗</option>
+                    <option value="4">Lineup Builder</option>
                 </select>
             </div>
             <div class="flex gap-1 py-2 overflow-x-auto dfs-sub-desktop-row">
@@ -2452,8 +2780,8 @@
                 <button onclick="switchDfsSubTab(1)" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Ownership Leverage</button>
                 <button onclick="switchDfsSubTab(2)" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Custom Model</button>
                 <button onclick="switchDfsSubTab(3)" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Blog / Player Summary</button>
-                <button type="button" onclick="switchMainTab(1); switchBettingSubTab(3);" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100" title="Opens Betting → Head-to-Head">Head-to-Head</button>
-                <a href="/lineup-builder.html" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 font-medium border border-emerald-200 bg-emerald-50 text-emerald-800" title="Opens DFS Lineup Builder with 925 Custom Model import">Lineup Builder ↗</a>
+                <button type="button" data-dfs-sub="99" onclick="switchMainTab(1); switchBettingSubTab(3);" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100" title="Opens Betting → Head-to-Head">Head-to-Head</button>
+                <button type="button" data-dfs-sub="4" onclick="switchDfsSubTab(4)" class="dfs-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 font-medium border border-emerald-200 bg-emerald-50 text-emerald-800" title="Build 6-golfer DraftKings lineups using 925 projections & model ranks">Lineup Builder</button>
             </div>
         </div>
         <div id="dfs-sub-0" class="hidden p-4">
@@ -2560,6 +2888,69 @@
                 </div>
             </div>
         </div>
+        <div id="dfs-sub-4" class="hidden p-4 sm:p-6 bg-slate-50 min-h-[70vh]">
+            <div class="max-w-7xl mx-auto space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">PGA DFS Lineup Builder (DraftKings &middot; $50,000 Cap)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Build 6-golfer lineups directly from loaded DK salaries, 925 projections, ownership, and model ranks.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="pgaLbAutoFill()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800">Auto-Fill Optimal</button>
+                        <button type="button" onclick="pgaLbClear()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50">Clear</button>
+                        <button type="button" onclick="pgaLbExportCsv()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Export DK CSV</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Rem Salary</div>
+                                <div id="pga-lb-rem" class="text-base font-bold text-slate-900 tabular-nums">$50,000</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Avg / Spot</div>
+                                <div id="pga-lb-avg" class="text-base font-bold text-teal-700 tabular-nums">$8,333</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Proj FPTS / Own</div>
+                                <div id="pga-lb-proj" class="text-sm font-bold text-slate-900 tabular-nums">0.0 &middot; 0%</div>
+                            </div>
+                        </div>
+                        <div id="pga-lb-slots" class="space-y-2"></div>
+                        <div id="pga-lb-msg" class="text-xs text-slate-500 min-h-[1.2em]"></div>
+                    </div>
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="search" id="pga-lb-search" placeholder="Search golfer…" oninput="renderPgaLineupBuilder()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 flex-1 min-w-[160px]">
+                            <select id="pga-lb-sort" onchange="renderPgaLineupBuilder()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                                <option value="salary">Sort: Salary</option>
+                                <option value="fpts">Sort: Proj FPTS</option>
+                                <option value="rank">Sort: 925 Model Rank</option>
+                                <option value="value">Sort: Value (FPTS/$K)</option>
+                                <option value="own">Sort: Proj Own</option>
+                            </select>
+                            <span id="pga-lb-pool-count" class="text-xs text-slate-500"></span>
+                        </div>
+                        <div class="overflow-auto max-h-[560px] border border-slate-200 rounded-xl">
+                            <table class="modern-table w-full text-left border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="px-3 py-2">Player</th>
+                                        <th class="px-2 py-2 text-right">Salary</th>
+                                        <th class="px-2 py-2 text-right">Proj</th>
+                                        <th class="px-2 py-2 text-right">Own%</th>
+                                        <th class="px-2 py-2 text-right">925 Rk</th>
+                                        <th class="px-2 py-2 text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pga-lb-pool" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -2576,6 +2967,266 @@
             <div id="terms-body" class="mt-4 prose prose-sm max-w-none text-slate-700">Loading…</div>
         </div>
     </div>
+    <div id="main-section-4" class="hidden flex-1 flex flex-col bg-slate-50">
+        <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-live-sub="0" onclick="switchLiveSubTab(0)" class="live-sub-nav active px-3.5 py-1.5 rounded-lg text-sm font-medium bg-teal-700 text-white">Live Leaderboard</button>
+                <button type="button" data-live-sub="1" onclick="switchLiveSubTab(1)" class="live-sub-nav px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Hole-by-Hole &amp; Course Stats</button>
+                <button type="button" data-live-sub="2" onclick="switchLiveSubTab(2)" class="live-sub-nav px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Cut Sweats</button>
+                <button type="button" data-live-sub="3" onclick="switchLiveSubTab(3)" class="live-sub-nav px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Live Matchups &amp; 3-Balls</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <span id="live-event-badge" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-semibold">Live feeds load on demand</span>
+                <button type="button" id="live-refresh-btn" onclick="loadLiveHubData(true)" class="px-3 py-1.5 rounded-lg font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Refresh Live</button>
+                <a href="https://tools.ninetofivesports.com/golf/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg font-medium text-slate-500 hover:text-slate-800">Full Golf Page &#8599;</a>
+            </div>
+        </div>
+
+        <div id="live-sub-0" class="p-4 sm:p-6 max-w-screen-2xl w-full mx-auto space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 id="live-lb-title" class="text-lg font-bold text-slate-900">Live Leaderboard</h2>
+                        <p id="live-lb-meta" class="text-xs text-slate-500 mt-0.5">Loading live-leaderboard.csv&hellip;</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="search" id="live-lb-search" placeholder="Search player or country…" oninput="renderLiveLeaderboard()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 w-48">
+                        <select id="live-lb-filter" onchange="renderLiveLeaderboard()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                            <option value="all">All Players</option>
+                            <option value="top10">Top 10</option>
+                            <option value="top20">Top 20</option>
+                            <option value="mc">Made Cut (&ge;50%)</option>
+                        </select>
+                        <select id="live-lb-sort" onchange="renderLiveLeaderboard()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                            <option value="score">Sort: Score</option>
+                            <option value="today">Sort: Today</option>
+                            <option value="win">Sort: Win %</option>
+                            <option value="top5">Sort: Top 5 %</option>
+                            <option value="top20">Sort: Top 20 %</option>
+                            <option value="cut">Sort: Make Cut %</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-auto max-h-[68vh] border border-slate-200 rounded-xl">
+                    <table class="modern-table w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">Pos</th>
+                                <th class="px-3 py-2">Player</th>
+                                <th class="px-2 py-2">Ctry</th>
+                                <th class="px-2 py-2 text-right">Score</th>
+                                <th class="px-2 py-2 text-right">Today</th>
+                                <th class="px-2 py-2 text-right">Thru</th>
+                                <th class="px-2 py-2 text-right">Rd</th>
+                                <th class="px-2 py-2 text-right">Make Cut</th>
+                                <th class="px-2 py-2 text-right">Win %</th>
+                                <th class="px-2 py-2 text-right">Top 5 %</th>
+                                <th class="px-2 py-2 text-right">Top 20 %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-lb-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="11" class="px-4 py-8 text-center text-slate-500">Loading live leaderboard&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="live-sub-1" class="hidden p-4 sm:p-6 max-w-screen-2xl w-full mx-auto space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Hole-by-Hole Difficulty</h2>
+                        <p id="live-holes-meta" class="text-xs text-slate-500 mt-0.5">From holes.csv &amp; hole-by-hole-detail.csv</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="live-holes-round" onchange="renderLiveHoles()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white"></select>
+                        <select id="live-holes-wave" onchange="renderLiveHoles()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                            <option value="Total">Wave: Total</option>
+                            <option value="Morning">Wave: Morning</option>
+                            <option value="Afternoon">Wave: Afternoon</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-auto border border-slate-200 rounded-xl">
+                    <table class="modern-table w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">Hole</th>
+                                <th class="px-2 py-2">Course</th>
+                                <th class="px-2 py-2 text-right">Par</th>
+                                <th class="px-2 py-2 text-right">Yds</th>
+                                <th class="px-2 py-2 text-right">Avg</th>
+                                <th class="px-2 py-2 text-right">Vs Par</th>
+                                <th class="px-2 py-2 text-right">Thru</th>
+                                <th class="px-2 py-2 text-right">Eagles+</th>
+                                <th class="px-2 py-2 text-right">Birdies</th>
+                                <th class="px-2 py-2 text-right">Pars</th>
+                                <th class="px-2 py-2 text-right">Bogeys</th>
+                                <th class="px-2 py-2 text-right">Dbl+</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-holes-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="12" class="px-4 py-6 text-center text-slate-500">Loading hole stats&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Tournament Stats &amp; Round Rankings</h3>
+                        <p id="live-tstats-meta" class="text-xs text-slate-500 mt-0.5">From tournament-stats.csv</p>
+                    </div>
+                    <input type="search" id="live-tstats-search" placeholder="Filter golfer…" oninput="renderLiveTournamentStats()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 w-48">
+                </div>
+                <div class="overflow-auto max-h-[52vh] border border-slate-200 rounded-xl">
+                    <table class="modern-table w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">Player</th>
+                                <th class="px-2 py-2 text-right">Salary</th>
+                                <th class="px-2 py-2 text-right">Score</th>
+                                <th class="px-2 py-2 text-right">Thru</th>
+                                <th class="px-2 py-2 text-right">Model Rk</th>
+                                <th class="px-2 py-2 text-right">Stat Rk</th>
+                                <th class="px-2 py-2 text-right">R1 Rk</th>
+                                <th class="px-2 py-2 text-right">R2 Rk</th>
+                                <th class="px-2 py-2 text-right">R3 Rk</th>
+                                <th class="px-2 py-2 text-right">R4 Rk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-tstats-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="10" class="px-4 py-6 text-center text-slate-500">Loading tournament stats&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="live-sub-2" class="hidden p-4 sm:p-6 max-w-screen-2xl w-full mx-auto space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">DFS Cut Sweats</h2>
+                        <p id="live-sweats-meta" class="text-xs text-slate-500 mt-0.5">Select a DraftKings contest to inspect live standings and golfer exposure.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="live-sweats-contest" onchange="loadLiveCutSweat(this.value)" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+                            <option value="cut-sweats-cash.csv">Cash / Double-Up</option>
+                            <option value="cut-sweats-singleentrygpp.csv">Single Entry GPP</option>
+                            <option value="cut-sweats-millymaker.csv">Milly Maker (5 MB)</option>
+                            <option value="cut-sweats-quarter.csv">Quarter Jukebox (10 MB)</option>
+                            <option value="cut-sweats-minimax.csv">Mini Max (11 MB)</option>
+                        </select>
+                        <input type="search" id="live-sweats-search" placeholder="Search entry or golfer…" oninput="renderLiveCutSweats()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 w-48">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 overflow-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                        <table class="modern-table w-full text-left border-collapse">
+                            <thead>
+                                <tr>
+                                    <th class="px-3 py-2">Rank</th>
+                                    <th class="px-3 py-2">Entry</th>
+                                    <th class="px-2 py-2 text-right">Pts</th>
+                                    <th class="px-2 py-2 text-right">Holes Left</th>
+                                    <th class="px-3 py-2">Lineup</th>
+                                </tr>
+                            </thead>
+                            <tbody id="live-sweats-entries" class="divide-y divide-slate-100">
+                                <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Loading cut sweats&hellip;</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="lg:col-span-5 overflow-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                        <table class="modern-table w-full text-left border-collapse">
+                            <thead>
+                                <tr>
+                                    <th class="px-3 py-2">Player</th>
+                                    <th class="px-2 py-2 text-right">% Drafted</th>
+                                    <th class="px-2 py-2 text-right">FPTS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="live-sweats-players" class="divide-y divide-slate-100">
+                                <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">Loading player exposure&hellip;</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="live-sub-3" class="hidden p-4 sm:p-6 max-w-screen-2xl w-full mx-auto space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Live Matchups &amp; 3-Balls</h2>
+                        <p id="live-matchups-meta" class="text-xs text-slate-500 mt-0.5">From matchup-bets.csv</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="search" id="live-matchups-search" placeholder="Search golfer or book…" oninput="renderLiveMatchups()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 w-48">
+                        <select id="live-matchups-book" onchange="renderLiveMatchups()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                            <option value="">All Sportsbooks</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-auto max-h-[45vh] border border-slate-200 rounded-xl">
+                    <table class="modern-table w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">Player 1</th>
+                                <th class="px-3 py-2">Player 2</th>
+                                <th class="px-2 py-2">Book</th>
+                                <th class="px-2 py-2 text-right">P1 Odds</th>
+                                <th class="px-2 py-2 text-right">P2 Odds</th>
+                                <th class="px-2 py-2">Pick / Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-matchups-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">Loading matchups&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Sportsbooks Odds Board</h3>
+                        <p id="live-books-meta" class="text-xs text-slate-500 mt-0.5">From cheat-sheet-sportsbooks.csv</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="search" id="live-books-search" placeholder="Search golfer…" oninput="renderLiveSportsbooks()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 w-44">
+                        <select id="live-books-type" onchange="renderLiveSportsbooks()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+                            <option value="">All Bet Types</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-auto max-h-[45vh] border border-slate-200 rounded-xl">
+                    <table class="modern-table w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">Player</th>
+                                <th class="px-2 py-2">Market</th>
+                                <th class="px-2 py-2 text-right">DK</th>
+                                <th class="px-2 py-2 text-right">FD</th>
+                                <th class="px-2 py-2 text-right">BetMGM</th>
+                                <th class="px-2 py-2 text-right">Bet365</th>
+                                <th class="px-2 py-2 text-right">Avg</th>
+                                <th class="px-2 py-2 text-right">Model Rk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-books-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">Loading sportsbook odds&hellip;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="hidden" aria-hidden="true">
         <!-- fallback IDs only if missing from live panels -->
         <table class="hidden"><tbody id="bet-table"></tbody></table>
@@ -2631,6 +3282,10 @@
         <button type="button" data-tab="2" onclick="switchMainTab(2)">
             <span class="bn-icon" aria-hidden="true">📋</span>
             <span>DFS</span>
+        </button>
+        <button type="button" data-tab="4" onclick="switchMainTab(4)">
+            <span class="bn-icon" aria-hidden="true">🟢</span>
+            <span>Live</span>
         </button>
         <button type="button" data-tab="3" onclick="switchMainTab(3)">
             <span class="bn-icon" aria-hidden="true">📖</span>
@@ -2828,7 +3483,7 @@ const REPO = "925Sports/pga-tour-data";
     }
 
     function switchMainTab(tab) {
-        for (let i = 0; i <= 3; i++) {
+        for (let i = 0; i <= 4; i++) {
             const el = document.getElementById(`main-section-${i}`);
             if (!el) continue;
             el.classList.add("hidden");
@@ -2847,10 +3502,12 @@ const REPO = "925Sports/pga-tour-data";
             console.warn("main-section missing for tab", tab);
         }
         document.querySelectorAll(".nav-tab").forEach((el, i) => {
-            el.classList.toggle("active", i === tab);
-            el.classList.toggle("border-b-2", i === tab);
-            el.classList.toggle("border-blue-600", i === tab);
-            el.classList.toggle("text-slate-500", i !== tab);
+            const t = el.hasAttribute("data-main-tab") ? Number(el.getAttribute("data-main-tab")) : i;
+            const on = t === tab;
+            el.classList.toggle("active", on);
+            el.classList.toggle("border-b-2", on);
+            el.classList.toggle("border-blue-600", on);
+            el.classList.toggle("text-slate-500", !on);
         });
         if (tab === 1) {
             try {
@@ -2905,6 +3562,11 @@ const REPO = "925Sports/pga-tour-data";
                 const tsec = document.getElementById("main-section-3");
                 if (tsec) tsec.scrollTop = 0;
                 renderTermsGlossary();
+            } catch (e) { console.warn(e); }
+        }
+        if (tab === 4) {
+            try {
+                if (typeof window.onOpenLiveTab === "function") window.onOpenLiveTab();
             } catch (e) { console.warn(e); }
         }
         try { syncMobileChrome(tab); } catch (e) {}
@@ -2982,12 +3644,13 @@ const REPO = "925Sports/pga-tour-data";
         const el = document.getElementById(`dfs-sub-${sub}`);
         if (el) el.classList.remove("hidden");
         document.querySelectorAll(".dfs-sub-nav").forEach((btn, i) => {
-            // skip the lineup-builder <a> which is also .dfs-sub-nav
             if (btn.tagName === "A") return;
-            btn.classList.toggle("active", i === sub);
-            btn.classList.toggle("bg-blue-600", i === sub);
-            btn.classList.toggle("text-white", i === sub);
-            btn.classList.toggle("text-slate-600", i !== sub);
+            const idx = btn.hasAttribute("data-dfs-sub") ? Number(btn.getAttribute("data-dfs-sub")) : i;
+            const on = idx === sub;
+            btn.classList.toggle("active", on);
+            btn.classList.toggle("bg-blue-600", on);
+            btn.classList.toggle("text-white", on);
+            btn.classList.toggle("text-slate-600", !on);
         });
         try {
             const sel = document.getElementById("mobile-dfs-sub");
@@ -3043,6 +3706,17 @@ const REPO = "925Sports/pga-tour-data";
                     ensurePlayerLogsLoaded().then(() => { try { renderDfsBlogSummary(); } catch (e) {} }).catch(() => {});
                 }
             } catch (e) {}
+        }
+        if (sub === 4) {
+            try {
+                if (typeof window.renderPgaLineupBuilder === "function") window.renderPgaLineupBuilder();
+                if (!(dkSalaries && dkSalaries.length) && typeof loadSlateFeeds === "function") {
+                    loadSlateFeeds().then(() => {
+                        try { applySlateToPlayers(); } catch (e) {}
+                        try { if (typeof window.renderPgaLineupBuilder === "function") window.renderPgaLineupBuilder(); } catch (e) {}
+                    }).catch(() => {});
+                }
+            } catch (e) { console.warn("lineup builder", e); }
         }
     }
 
@@ -3636,6 +4310,9 @@ function switchFantasySubTab(sub) {
     function setLoaderStatus(msg) {
         const el = document.getElementById("loader-status");
         if (el) el.textContent = msg;
+        try {
+            if (typeof window.pgaBootFromMessage === "function") window.pgaBootFromMessage(msg);
+        } catch (e) {}
     }
 
     
@@ -4647,18 +5324,24 @@ function switchFantasySubTab(sub) {
     }
 
 
-    function hideAppLoader() {
-        // Always attempt to reveal; idempotent after first success
+    function hideAppLoader(force) {
         if (window.__hubLoaderHidden) {
             try {
                 var l = document.getElementById("app-loader");
-                if (l && l.style.display !== "none") {
-                    l.style.display = "none";
-                }
+                if (l && l.style.display !== "none") l.style.display = "none";
             } catch (e) {}
             return;
         }
+        const started = window.__pgaBootStarted || Date.now();
+        const minMs = window.PGA_BOOT_MIN_MS || 900;
+        const wait = force ? 0 : Math.max(0, minMs - (Date.now() - started));
+        if (wait > 0 && !window.__pgaHideScheduled) {
+            window.__pgaHideScheduled = true;
+            setTimeout(() => hideAppLoader(true), wait);
+            return;
+        }
         window.__hubLoaderHidden = true;
+        try { if (typeof window.pgaBootMarkAllDone === "function") window.pgaBootMarkAllDone(); } catch (e) {}
         try {
             const shell = document.getElementById("app-shell");
             if (shell) { shell.style.opacity = "1"; shell.style.visibility = "visible"; }
@@ -4667,14 +5350,21 @@ function switchFantasySubTab(sub) {
             const loader = document.getElementById("app-loader");
             if (loader) {
                 loader.classList.add("hide");
-                loader.style.display = "none";
-                loader.style.opacity = "0";
-                loader.style.visibility = "hidden";
-                loader.style.pointerEvents = "none";
-                setTimeout(() => { try { loader.remove(); } catch (e) {} }, 400);
+                setTimeout(() => {
+                    try {
+                        loader.style.display = "none";
+                        loader.style.visibility = "hidden";
+                        loader.style.pointerEvents = "none";
+                    } catch (e) {}
+                }, 460);
             }
         } catch (e) {}
         try { if (window.__killHubLoader) window.__killHubLoader(); } catch (e) {}
+        try {
+            if (typeof window.pgaMaybeOpenWizard === "function") {
+                setTimeout(() => { try { window.pgaMaybeOpenWizard(); } catch (e) {} }, 220);
+            }
+        } catch (e) {}
     }
 
     // Lazy history: one shared promise, loaded only when a tab needs it
@@ -30460,50 +31150,38 @@ function propEdgeForSide(row, sideKey) {
     }
 
 
-    // Always reveal UI quickly; init loads data in background
+    // Boot with NFL/NBA-style BOOT_MIN_MS / BOOT_MAX_MS & slow-load Retry guard
     (function bootstrap() {
-        function reveal() {
-            try { if (typeof hideAppLoader === "function") hideAppLoader(); } catch (e) {}
-            try { if (window.__killHubLoader) window.__killHubLoader(); } catch (e) {}
-            try {
-                var shell = document.getElementById("app-shell");
-                if (shell) { shell.style.opacity = "1"; shell.style.visibility = "visible"; }
-                var loader = document.getElementById("app-loader");
-                if (loader) {
-                    loader.style.display = "none";
-                    loader.style.opacity = "0";
-                    loader.style.visibility = "hidden";
-                }
-            } catch (e) {}
+        window.__pgaBootStarted = Date.now();
+        window.PGA_BOOT_MIN_MS = 900;
+        window.PGA_BOOT_MAX_MS = 11000;
+        const BOOT_SLOW_MS = 5500;
+        function reveal(force) {
+            try { if (typeof hideAppLoader === "function") hideAppLoader(!!force); } catch (e) {}
         }
-        try {
-            var st = document.getElementById("loader-status");
-            if (st) st.textContent = "Loading slate data…";
-        } catch (_) {}
         setTimeout(function() {
-            try {
-                var st = document.getElementById("loader-status");
-                if (st) st.textContent = "Almost ready…";
-            } catch (_) {}
-        }, 2000);
-        // Always reveal UI — never leave user on a blank/stuck loader
-        setTimeout(reveal, 1500);
-        setTimeout(reveal, 4000);
-        setTimeout(reveal, 8000);
+            if (!window.__hubLoaderHidden) {
+                var l = document.getElementById("app-loader");
+                if (l) l.classList.add("is-slow");
+            }
+        }, BOOT_SLOW_MS);
+        setTimeout(function() {
+            if (!window.__hubLoaderHidden) reveal(true);
+        }, window.PGA_BOOT_MAX_MS);
         try { setTimeout(function(){ try { bindCheatSheetFilters(); } catch(e){} }, 500); } catch(e){}
         try {
             if (typeof init === "function") {
                 Promise.resolve(init()).catch(function(e) {
                     console.error("init promise rejected", e);
-                    reveal();
+                    reveal(true);
                 });
             } else {
                 console.error("init() missing");
-                reveal();
+                reveal(true);
             }
         } catch (e) {
             console.error("init threw", e);
-            reveal();
+            reveal(true);
         }
     })();
 
@@ -32229,5 +32907,1002 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
 })();
 </script>
 
+<script id="pga-hub-ux-script">
+(function () {
+  "use strict";
+
+  const escHtml = (v) => String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  // ================= 1. BOOT PROGRESS CHECKLIST =================
+  const BOOT_ORDER = ["field", "model", "odds", "live", "ready"];
+  const bootState = { pct: 8, steps: { field: "active", model: "pending", odds: "pending", live: "pending", ready: "pending" } };
+
+  function renderBootUi() {
+    const fill = document.getElementById("boot-fill");
+    const pctEl = document.getElementById("boot-pct");
+    if (fill) fill.style.width = Math.max(6, Math.min(100, bootState.pct)) + "%";
+    if (pctEl) pctEl.textContent = Math.round(Math.max(0, Math.min(100, bootState.pct))) + "%";
+    document.querySelectorAll("#boot-steps li[data-step]").forEach((li) => {
+      const k = li.getAttribute("data-step");
+      const st = bootState.steps[k] || "pending";
+      li.classList.toggle("active", st === "active");
+      li.classList.toggle("done", st === "done");
+    });
+  }
+
+  window.pgaBootStep = function (step, status, pct, msg) {
+    if (step && bootState.steps[step] !== undefined) {
+      bootState.steps[step] = status || "active";
+      const idx = BOOT_ORDER.indexOf(step);
+      if (status === "active" || status === "done") {
+        for (let i = 0; i < idx; i++) bootState.steps[BOOT_ORDER[i]] = "done";
+      }
+    }
+    if (typeof pct === "number" && pct > bootState.pct) bootState.pct = pct;
+    if (msg) {
+      const el = document.getElementById("loader-status");
+      if (el) el.textContent = msg;
+    }
+    renderBootUi();
+  };
+
+  window.pgaBootMarkAllDone = function () {
+    BOOT_ORDER.forEach((k) => { bootState.steps[k] = "done"; });
+    bootState.pct = 100;
+    const el = document.getElementById("loader-status");
+    if (el) el.textContent = "Ready";
+    renderBootUi();
+  };
+
+  window.pgaBootFromMessage = function (msg) {
+    const m = String(msg || "").toLowerCase();
+    if (m.includes("core") || m.includes("mobile field")) {
+      window.pgaBootStep("field", "active", 22);
+    } else if (m.includes("fetching field") || m.includes("cheat sheet") || m.includes("odds")) {
+      window.pgaBootStep("field", "done", 42);
+      window.pgaBootStep("model", "active", 52);
+      window.pgaBootStep("odds", "active", 62);
+    } else if (m.includes("building tables") || m.includes("betting")) {
+      window.pgaBootStep("model", "done", 76);
+      window.pgaBootStep("odds", "done", 84);
+      window.pgaBootStep("live", "active", 90);
+    } else if (m === "ready") {
+      window.pgaBootMarkAllDone();
+    }
+  };
+  renderBootUi();
+
+  // ================= 2. DATA FRESHNESS (#dataStatus) =================
+  const FRESH_FEEDS = [
+    { key: "recent_form.csv", label: "Field & Form" },
+    { key: "cheat_sheet.csv", label: "Cheat Sheet" },
+    { key: "dk_salaries.csv", label: "DK Salaries" },
+    { key: "betting_odds.csv", label: "Betting Odds" },
+    { key: "props_combined.csv", label: "Props Board" },
+    { key: "weather.csv", label: "Weather" },
+  ];
+  let freshnessData = null;
+  let liveFreshTimestamp = null;
+
+  function relAge(isoOrStr) {
+    if (!isoOrStr) return { text: "unknown", hours: null };
+    const t = Date.parse(isoOrStr);
+    if (!Number.isFinite(t)) return { text: String(isoOrStr), hours: null };
+    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 2) return { text: "just now", hours: 0 };
+    if (mins < 60) return { text: mins + "m ago", hours: mins / 60 };
+    const hrs = Math.round(mins / 60);
+    if (hrs < 48) return { text: hrs + "h ago", hours: mins / 60 };
+    const days = Math.round(hrs / 24);
+    return { text: days + "d ago", hours: mins / 60 };
+  }
+
+  function fmtLocalTime(isoOrStr) {
+    if (!isoOrStr) return "—";
+    const d = new Date(isoOrStr);
+    if (Number.isNaN(d.getTime())) return String(isoOrStr);
+    try {
+      return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    } catch (e) {
+      return d.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+    }
+  }
+
+  function renderDataFreshness() {
+    const btn = document.getElementById("dataStatus");
+    const txt = document.getElementById("dataStatusText");
+    const gen = document.getElementById("dataStatusGen");
+    const rowsEl = document.getElementById("dataStatusRows");
+    if (!btn || !txt || !rowsEl) return;
+
+    if (!freshnessData || !freshnessData.files) {
+      btn.className = "pga-data-status warn";
+      txt.textContent = "Data: unavailable";
+      rowsEl.innerHTML = '<div class="text-slate-400 py-2">Could not load data/freshness.json.</div>';
+      return;
+    }
+
+    const files = freshnessData.files || {};
+    let newestTs = 0;
+    let hasError = false;
+    let hasStale = false;
+    const htmlRows = [];
+
+    FRESH_FEEDS.forEach((f) => {
+      const rec = files[f.key];
+      if (!rec) {
+        htmlRows.push('<div class="pga-fresh-row"><span class="font-medium text-slate-300">' + escHtml(f.label) + '</span><span class="text-slate-500">Missing</span></div>');
+        return;
+      }
+      const ts = rec.source_updated_at || rec.git_updated_at || "";
+      const parsed = Date.parse(ts);
+      if (Number.isFinite(parsed) && parsed > newestTs) newestTs = parsed;
+      const age = relAge(ts);
+      const isErr = rec.status && rec.status !== "ok";
+      const isStale = !isErr && age.hours != null && age.hours > 48;
+      if (isErr) hasError = true;
+      if (isStale) hasStale = true;
+
+      const badge = isErr
+        ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">ERR</span>'
+        : isStale
+          ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">STALE</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">OK</span>';
+
+      const subParts = [];
+      if (rec.event) subParts.push(rec.event);
+      if (rec.latest_date) subParts.push("slate " + rec.latest_date);
+      if (typeof rec.rows === "number") subParts.push(rec.rows + " rows");
+      if (isErr && Array.isArray(rec.notes) && rec.notes[0]) subParts.push(rec.notes[0]);
+
+      htmlRows.push(
+        '<div class="pga-fresh-row">' +
+          '<div class="min-w-0">' +
+            '<div class="flex items-center gap-1.5"><span class="font-semibold text-slate-100">' + escHtml(f.label) + '</span>' + badge + '</div>' +
+            (subParts.length ? '<div class="text-[11px] text-slate-400 truncate mt-0.5">' + escHtml(subParts.join(" · ")) + '</div>' : '') +
+          '</div>' +
+          '<div class="text-right flex-shrink-0">' +
+            '<div class="font-semibold text-teal-300">' + escHtml(age.text) + '</div>' +
+            '<div class="text-[10px] text-slate-400">' + escHtml(fmtLocalTime(ts)) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+
+    htmlRows.push(
+      '<div class="pga-fresh-row">' +
+        '<div><div class="font-semibold text-slate-100">Live Leaderboard</div><div class="text-[11px] text-slate-400">925Sports/golf feed</div></div>' +
+        '<div class="text-right flex-shrink-0"><div class="font-semibold text-teal-300">' +
+          (liveFreshTimestamp ? escHtml(liveFreshTimestamp) : '<button type="button" onclick="switchMainTab(4);document.getElementById(\'dataStatusPop\').hidden=true;" class="underline text-teal-300">Open Live tab</button>') +
+        '</div></div>' +
+      '</div>'
+    );
+
+    rowsEl.innerHTML = htmlRows.join("");
+    if (gen) gen.textContent = freshnessData.generated_at ? ("Checked " + relAge(freshnessData.generated_at).text) : "";
+
+    const overallAge = newestTs ? relAge(new Date(newestTs).toISOString()).text : "ready";
+    btn.className = "pga-data-status " + (hasError || hasStale ? "warn" : "ok");
+    txt.textContent = "Data: " + overallAge + (hasError ? " (1 issue)" : "");
+  }
+
+  async function loadDataFreshness() {
+    const urls = [
+      "data/freshness.json?v=" + Date.now(),
+      "https://raw.githubusercontent.com/925Sports/pga-tour-data/main/data/freshness.json?v=" + Date.now()
+    ];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { cache: "no-store" });
+        if (r.ok) {
+          freshnessData = await r.json();
+          break;
+        }
+      } catch (e) {}
+    }
+    renderDataFreshness();
+    window.pgaBootStep("live", "done", 94);
+  }
+
+  (function bindDataStatusPopover() {
+    const btn = document.getElementById("dataStatus");
+    const pop = document.getElementById("dataStatusPop");
+    if (!btn || !pop) return;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = pop.hidden;
+      pop.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", (e) => {
+      if (!pop.hidden && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+        pop.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !pop.hidden) {
+        pop.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  })();
+
+  loadDataFreshness();
+
+  // ================= 3. 2-STEP LANDING WIZARD (#pgaSetupWizard) =================
+  const wizardState = { step: 1, scope: "current" };
+
+  function getEventInfo(scope) {
+    const packs = window._eventPacks || {};
+    const pack = packs[scope] || {};
+    const rows = pack.recentForm || pack.cheat || [];
+    const first = rows[0] || {};
+    if (scope === "current") {
+      const evName = first.event_name || (typeof allPlayers !== "undefined" && allPlayers[0] && allPlayers[0].event_name) || pack.label || "This Week's PGA Event";
+      const course = first.course_name || (typeof allPlayers !== "undefined" && allPlayers[0] && allPlayers[0].course_name) || "";
+      const count = rows.length || (typeof allPlayers !== "undefined" ? allPlayers.length : 0);
+      return { ready: true, title: evName, sub: [course, count ? (count + " golfers loaded") : "Active tournament"].filter(Boolean).join(" · ") };
+    } else {
+      const ready = Boolean(pack.ready && rows.length);
+      const evName = (ready && first.event_name) || pack.label || "Next PGA Event";
+      const sub = ready
+        ? ([first.course_name, rows.length + " golfers"].filter(Boolean).join(" · "))
+        : (pack.reason || "Off-week or next event field not published yet");
+      return { ready, title: evName, sub };
+    }
+  }
+
+  function renderWizard() {
+    const body = document.getElementById("pgaSetupBody");
+    const back = document.getElementById("pgaSetupBack");
+    const sum = document.getElementById("pgaSetupSummary");
+    if (!body) return;
+
+    document.querySelectorAll("#pgaSetupSteps .pga-setup-step").forEach((b) => {
+      const s = Number(b.getAttribute("data-pga-step"));
+      b.classList.toggle("on", s === wizardState.step);
+      b.classList.toggle("done", s < wizardState.step);
+      b.disabled = s > wizardState.step;
+    });
+    if (back) back.hidden = wizardState.step <= 1;
+
+    const cur = getEventInfo("current");
+    const up = getEventInfo("upcoming");
+
+    if (wizardState.step === 1) {
+      if (sum) sum.textContent = "Step 1 of 2";
+      body.innerHTML =
+        '<h2 id="pgaSetupTitle">Which tournament are you researching?</h2>' +
+        '<p class="pga-setup-lead">Pick your event scope first — you can switch anytime in the header.</p>' +
+        '<div class="pga-setup-grid">' +
+          '<button type="button" class="pga-setup-choice' + (wizardState.scope === "current" ? " current" : "") + '" data-wiz-scope="current">' +
+            '<span class="pga-choice-badge">This Week &middot; Active</span>' +
+            '<b>' + escHtml(cur.title) + '</b>' +
+            '<small>' + escHtml(cur.sub) + '</small>' +
+          '</button>' +
+          '<button type="button" class="pga-setup-choice' + (up.ready ? "" : " warn") + (wizardState.scope === "upcoming" ? " current" : "") + '" data-wiz-scope="upcoming">' +
+            '<span class="pga-choice-badge">' + (up.ready ? "Next Event &middot; Ready" : "Next Event &middot; Preview") + '</span>' +
+            '<b>' + escHtml(up.title) + '</b>' +
+            '<small>' + escHtml(up.sub) + '</small>' +
+          '</button>' +
+        '</div>';
+
+      body.querySelectorAll("[data-wiz-scope]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sc = btn.getAttribute("data-wiz-scope");
+          wizardState.scope = (sc === "upcoming" && !up.ready) ? "current" : sc;
+          wizardState.step = 2;
+          renderWizard();
+        });
+      });
+    } else {
+      const chosenLabel = wizardState.scope === "upcoming" ? up.title : cur.title;
+      if (sum) sum.textContent = "Event: " + chosenLabel;
+      body.innerHTML =
+        '<h2 id="pgaSetupTitle">What do you want to open first?</h2>' +
+        '<p class="pga-setup-lead">Jump straight into your workflow for <strong>' + escHtml(chosenLabel) + '</strong>.</p>' +
+        '<div class="pga-setup-grid">' +
+          '<button type="button" class="pga-setup-choice" data-wiz-focus="fantasy">' +
+            '<span class="pga-choice-badge">Fantasy Golf</span>' +
+            '<b>Fantasy Model &amp; Cheat Sheet</b>' +
+            '<small>925 custom model, recent form, course history, specialist &amp; cheat sheet.</small>' +
+          '</button>' +
+          '<button type="button" class="pga-setup-choice" data-wiz-focus="betting">' +
+            '<span class="pga-choice-badge">Betting &amp; Props</span>' +
+            '<b>Betting &amp; Props (+EV)</b>' +
+            '<small>Outrights, top finishes, PrizePicks/Underdog props &amp; head-to-head matchups.</small>' +
+          '</button>' +
+          '<button type="button" class="pga-setup-choice" data-wiz-focus="dfs">' +
+            '<span class="pga-choice-badge">DFS</span>' +
+            '<b>DFS Lineups &amp; Ownership</b>' +
+            '<small>DFS cheat sheet, ownership leverage, write-ups &amp; 6-golfer Lineup Builder.</small>' +
+          '</button>' +
+          '<button type="button" class="pga-setup-choice" data-wiz-focus="live">' +
+            '<span class="pga-choice-badge">Live Tracker</span>' +
+            '<b>Live Tournament Tracker</b>' +
+            '<small>Live leaderboard, hole-by-hole difficulty, cut sweats &amp; live matchups.</small>' +
+          '</button>' +
+        '</div>' +
+        '<a href="https://tools.ninetofivesports.com/pga-best-ball/" target="_blank" rel="noopener noreferrer" class="pga-setup-bb">' +
+          '<span><strong>PGA Best Ball</strong> &mdash; Drafting Underdog / DraftKings season-long Best Ball?</span>' +
+          '<span style="font-weight:700;color:#5eead4;white-space:nowrap;">Open Best Ball &#8599;</span>' +
+        '</a>';
+
+      body.querySelectorAll("[data-wiz-focus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const focus = btn.getAttribute("data-wiz-focus");
+          try {
+            if (typeof setEventScope === "function") setEventScope(wizardState.scope);
+          } catch (e) {}
+          try {
+            if (focus === "fantasy") { switchMainTab(0); if (typeof switchFantasySubTab === "function") switchFantasySubTab(5); }
+            else if (focus === "betting") { switchMainTab(1); if (typeof switchBettingSubTab === "function") switchBettingSubTab(0); }
+            else if (focus === "dfs") { switchMainTab(2); if (typeof switchDfsSubTab === "function") switchDfsSubTab(0); }
+            else if (focus === "live") { switchMainTab(4); }
+          } catch (e) {}
+          pgaCloseWizard(true);
+        });
+      });
+    }
+  }
+
+  function pgaCloseWizard(markDone) {
+    const ov = document.getElementById("pgaSetupWizard");
+    if (markDone) {
+      try { sessionStorage.setItem("pga_hub_wizard_done", "1"); } catch (e) {}
+    }
+    if (!ov || ov.hidden) return;
+    ov.classList.remove("setup-in");
+    setTimeout(() => { ov.hidden = true; }, 260);
+  }
+
+  window.pgaOpenWizard = function () {
+    const ov = document.getElementById("pgaSetupWizard");
+    if (!ov) return;
+    wizardState.step = 1;
+    wizardState.scope = window._eventScope || "current";
+    renderWizard();
+    ov.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add("setup-in")));
+  };
+
+  window.pgaMaybeOpenWizard = function () {
+    try {
+      if (sessionStorage.getItem("pga_hub_wizard_done") === "1") return;
+      if (window.location.hash && window.location.hash.length > 1) return;
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("tab") || qs.get("player") || qs.get("scope")) return;
+    } catch (e) {}
+    window.pgaOpenWizard();
+  };
+
+  (function bindWizard() {
+    const ov = document.getElementById("pgaSetupWizard");
+    if (!ov) return;
+    const skip = document.getElementById("pgaSetupSkip");
+    const close = document.getElementById("pgaSetupClose");
+    const back = document.getElementById("pgaSetupBack");
+    if (skip) skip.onclick = () => pgaCloseWizard(true);
+    if (close) close.onclick = () => pgaCloseWizard(true);
+    if (back) back.onclick = () => { wizardState.step = 1; renderWizard(); };
+    document.querySelectorAll("#pgaSetupSteps .pga-setup-step").forEach((b) => {
+      b.onclick = () => {
+        const s = Number(b.getAttribute("data-pga-step"));
+        if (!b.disabled && s >= 1 && s <= 2) { wizardState.step = s; renderWizard(); }
+      };
+    });
+    ov.addEventListener("mousedown", (e) => { if (e.target === ov) pgaCloseWizard(true); });
+    document.addEventListener("keydown", (e) => {
+      if (!ov.hidden && e.key === "Escape") { e.preventDefault(); pgaCloseWizard(true); }
+    });
+  })();
+
+  // ================= 4. UNIFIED LIVE HUB (#main-section-4) =================
+  const GOLF_BASES = [
+    "https://tools.ninetofivesports.com/golf/",
+    "https://raw.githubusercontent.com/925Sports/golf/main/"
+  ];
+  const liveCache = {
+    loaded: false,
+    loading: false,
+    leaderboard: [],
+    holes: [],
+    holeDetailMeta: "",
+    tstats: [],
+    matchups: [],
+    books: [],
+    sweats: {},
+    currentSweatFile: "cut-sweats-cash.csv",
+    subTab: 0
+  };
+
+  async function fetchGolfCsvText(filename) {
+    const bust = "?v=" + Math.floor(Date.now() / 60000);
+    for (const base of GOLF_BASES) {
+      try {
+        const r = await fetch(base + filename + bust, { cache: "no-store" });
+        if (r.ok) {
+          const txt = await r.text();
+          if (txt && !txt.trim().startsWith("<!DOCTYPE") && !txt.trim().startsWith("<html")) return txt;
+        }
+      } catch (e) {}
+    }
+    return "";
+  }
+
+  function parseCsvObjects(txt) {
+    if (!txt || typeof Papa === "undefined") return [];
+    const res = Papa.parse(txt, { header: true, skipEmptyLines: true });
+    return (res.data || []).filter((r) => r && Object.values(r).some((v) => String(v || "").trim() !== ""));
+  }
+
+  function numVal(v, fallback) {
+    if (v == null || v === "") return fallback;
+    const s = String(v).trim().toUpperCase();
+    if (s === "E" || s === "EVEN") return 0;
+    const n = parseFloat(s.replace(/[^0-9.\-+]/g, ""));
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function fmtPct(v) {
+    if (v == null || v === "") return "—";
+    const n = numVal(v, NaN);
+    if (!Number.isFinite(n)) return String(v);
+    const pct = n <= 1.0001 && !String(v).includes("%") ? n * 100 : n;
+    return pct.toFixed(1) + "%";
+  }
+
+  function fmtScoreBadge(v) {
+    const s = String(v == null ? "" : v).trim();
+    if (!s) return '<span class="text-slate-400">—</span>';
+    const n = numVal(s, NaN);
+    if (!Number.isFinite(n)) return escHtml(s);
+    if (n < 0) return '<span class="font-bold text-emerald-700">' + escHtml(s) + '</span>';
+    if (n > 0) return '<span class="font-semibold text-rose-600">' + (s.startsWith("+") ? escHtml(s) : "+" + escHtml(s)) + '</span>';
+    return '<span class="font-semibold text-slate-700">E</span>';
+  }
+
+  window.switchLiveSubTab = function (idx) {
+    liveCache.subTab = idx;
+    for (let i = 0; i <= 3; i++) {
+      const p = document.getElementById("live-sub-" + i);
+      if (p) p.classList.toggle("hidden", i !== idx);
+    }
+    document.querySelectorAll(".live-sub-nav").forEach((b) => {
+      const on = Number(b.getAttribute("data-live-sub")) === idx;
+      b.classList.toggle("active", on);
+      b.classList.toggle("bg-teal-700", on);
+      b.classList.toggle("text-white", on);
+      b.classList.toggle("text-slate-600", !on);
+    });
+    if (idx === 2 && !liveCache.sweats[liveCache.currentSweatFile]) {
+      window.loadLiveCutSweat(liveCache.currentSweatFile);
+    }
+  };
+
+  window.onOpenLiveTab = function () {
+    if (!liveCache.loaded && !liveCache.loading) {
+      window.loadLiveHubData(false);
+    }
+  };
+
+  window.loadLiveHubData = async function (force) {
+    if (liveCache.loading) return;
+    liveCache.loading = true;
+    const btn = document.getElementById("live-refresh-btn");
+    const badge = document.getElementById("live-event-badge");
+    if (btn) { btn.disabled = true; btn.textContent = "Refreshing…"; }
+    if (badge) badge.textContent = "Loading live golf CSVs…";
+
+    try {
+      const [lbTxt, holesTxt, detailTxt, tstatsTxt, matchTxt, booksTxt] = await Promise.all([
+        fetchGolfCsvText("live-leaderboard.csv"),
+        fetchGolfCsvText("holes.csv"),
+        fetchGolfCsvText("hole-by-hole-detail.csv"),
+        fetchGolfCsvText("tournament-stats.csv"),
+        fetchGolfCsvText("matchup-bets.csv"),
+        fetchGolfCsvText("cheat-sheet-sportsbooks.csv"),
+      ]);
+
+      liveCache.leaderboard = parseCsvObjects(lbTxt);
+      liveCache.holes = parseCsvObjects(holesTxt);
+      liveCache.tstats = parseCsvObjects(tstatsTxt);
+      liveCache.matchups = parseCsvObjects(matchTxt);
+      liveCache.books = parseCsvObjects(booksTxt);
+      if (detailTxt) {
+        const lines = detailTxt.split(/\r?\n/).slice(0, 3).join(" ");
+        const m = lines.match(/Event:[^"]+/i);
+        liveCache.holeDetailMeta = m ? m[0].trim() : "";
+      }
+      liveCache.loaded = true;
+
+      const firstLb = liveCache.leaderboard[0] || {};
+      const evName = firstLb["Event Name"] || "Live Tournament";
+      const lastUp = firstLb["Last Update"] || "";
+      const curRd = firstLb["Current Round"] ? ("Rd " + firstLb["Current Round"]) : "";
+      if (badge) badge.textContent = [evName, curRd, lastUp].filter(Boolean).join(" · ") || "Off-week / No live data";
+      if (lastUp) {
+        liveFreshTimestamp = lastUp;
+        renderDataFreshness();
+      }
+
+      const rSel = document.getElementById("live-holes-round");
+      if (rSel) {
+        const rounds = Array.from(new Set(liveCache.holes.map((r) => String(r["Round"] || "").trim()).filter(Boolean))).sort();
+        rSel.innerHTML = rounds.length
+          ? rounds.map((rd) => '<option value="' + escHtml(rd) + '">Round ' + escHtml(rd) + '</option>').join("")
+          : '<option value="">No rounds</option>';
+        if (rounds.length) rSel.value = rounds[rounds.length - 1];
+      }
+
+      const bSel = document.getElementById("live-matchups-book");
+      if (bSel) {
+        const books = Array.from(new Set(liveCache.matchups.map((r) => String(r["SPORTSBOOK"] || "").trim()).filter(Boolean))).sort();
+        bSel.innerHTML = '<option value="">All Sportsbooks</option>' + books.map((b) => '<option value="' + escHtml(b) + '">' + escHtml(b) + '</option>').join("");
+      }
+
+      const btSel = document.getElementById("live-books-type");
+      if (btSel) {
+        const types = Array.from(new Set(liveCache.books.map((r) => String(r["BET TYPE"] || "").trim()).filter(Boolean))).sort();
+        btSel.innerHTML = '<option value="">All Bet Types</option>' + types.map((t) => '<option value="' + escHtml(t) + '">' + escHtml(t) + '</option>').join("");
+      }
+
+      window.renderLiveLeaderboard();
+      window.renderLiveHoles();
+      window.renderLiveTournamentStats();
+      window.renderLiveMatchups();
+      window.renderLiveSportsbooks();
+      if (force || liveCache.subTab === 2) {
+        liveCache.sweats = {};
+        window.loadLiveCutSweat(liveCache.currentSweatFile);
+      }
+    } catch (e) {
+      console.warn("[live hub]", e);
+      if (badge) badge.textContent = "Live feed unavailable";
+    } finally {
+      liveCache.loading = false;
+      if (btn) { btn.disabled = false; btn.textContent = "Refresh Live"; }
+    }
+  };
+
+  window.renderLiveLeaderboard = function () {
+    const tbody = document.getElementById("live-lb-tbody");
+    const title = document.getElementById("live-lb-title");
+    const meta = document.getElementById("live-lb-meta");
+    if (!tbody) return;
+    const rows = liveCache.leaderboard || [];
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="11" class="px-4 py-8 text-center text-slate-500">No live leaderboard rows available right now (off-week or between tournaments).</td></tr>';
+      if (meta) meta.textContent = "No active leaderboard rows";
+      return;
+    }
+    const first = rows[0];
+    if (title) title.textContent = first["Event Name"] || "Live Leaderboard";
+    if (meta) meta.textContent = [
+      first["Current Round"] ? ("Round " + first["Current Round"]) : "",
+      rows.length + " golfers",
+      first["Last Update"] ? ("Updated " + first["Last Update"]) : ""
+    ].filter(Boolean).join(" · ");
+
+    const q = (document.getElementById("live-lb-search")?.value || "").trim().toLowerCase();
+    const flt = document.getElementById("live-lb-filter")?.value || "all";
+    const srt = document.getElementById("live-lb-sort")?.value || "score";
+
+    let list = rows.filter((r) => {
+      const name = String(r["Player Name"] || "").toLowerCase();
+      const ctry = String(r["Country"] || "").toLowerCase();
+      if (q && !name.includes(q) && !ctry.includes(q)) return false;
+      const posNum = numVal(r["Current Pos"], 999);
+      if (flt === "top10" && posNum > 10) return false;
+      if (flt === "top20" && posNum > 20) return false;
+      if (flt === "mc" && numVal(r["Make Cut"], 0) < 0.5) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (srt === "today") return numVal(a["Today"], 999) - numVal(b["Today"], 999);
+      if (srt === "win") return numVal(b["Win %"], -1) - numVal(a["Win %"], -1);
+      if (srt === "top5") return numVal(b["Top 5 %"], -1) - numVal(a["Top 5 %"], -1);
+      if (srt === "top20") return numVal(b["Top 20 %"], -1) - numVal(a["Top 20 %"], -1);
+      if (srt === "cut") return numVal(b["Make Cut"], -1) - numVal(a["Make Cut"], -1);
+      return numVal(a["Current Score"], 999) - numVal(b["Current Score"], 999);
+    });
+
+    tbody.innerHTML = list.slice(0, 200).map((r) =>
+      '<tr>' +
+        '<td class="px-3 py-2 font-semibold text-slate-700">' + escHtml(r["Current Pos"] || "—") + '</td>' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r["Player Name"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-slate-500 text-xs">' + escHtml(r["Country"] || "") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + fmtScoreBadge(r["Current Score"]) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + fmtScoreBadge(r["Today"]) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-slate-600">' + escHtml(r["Thru"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-slate-500">' + escHtml(r["Round"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(fmtPct(r["Make Cut"])) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums font-medium text-teal-700">' + escHtml(fmtPct(r["Win %"])) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(fmtPct(r["Top 5 %"])) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(fmtPct(r["Top 20 %"])) + '</td>' +
+      '</tr>'
+    ).join("") || '<tr><td colspan="11" class="px-4 py-6 text-center text-slate-500">No players match your filter.</td></tr>';
+  };
+
+  window.renderLiveHoles = function () {
+    const tbody = document.getElementById("live-holes-tbody");
+    const meta = document.getElementById("live-holes-meta");
+    if (!tbody) return;
+    const rd = document.getElementById("live-holes-round")?.value || "";
+    const wave = document.getElementById("live-holes-wave")?.value || "Total";
+    const rows = (liveCache.holes || []).filter((r) => {
+      if (rd && String(r["Round"] || "").trim() !== rd) return false;
+      if (wave && String(r["Wave"] || "").trim().toLowerCase() !== wave.toLowerCase()) return false;
+      return true;
+    }).sort((a, b) => numVal(a["Hole"], 99) - numVal(b["Hole"], 99));
+
+    if (meta) meta.textContent = liveCache.holeDetailMeta || (rows.length ? ("Showing " + rows.length + " holes · Round " + rd + " · " + wave) : "No hole data available");
+    tbody.innerHTML = rows.map((r) => {
+      const par = numVal(r["Par"], NaN);
+      const avg = numVal(r["Avg Score"], NaN);
+      const diff = Number.isFinite(par) && Number.isFinite(avg) ? (avg - par) : NaN;
+      const diffHtml = Number.isFinite(diff)
+        ? ('<span class="font-semibold ' + (diff > 0.05 ? "text-rose-600" : diff < -0.05 ? "text-emerald-700" : "text-slate-600") + '">' + (diff >= 0 ? "+" : "") + diff.toFixed(3) + '</span>')
+        : "—";
+      return '<tr>' +
+        '<td class="px-3 py-2 font-bold text-slate-800">#' + escHtml(r["Hole"]) + '</td>' +
+        '<td class="px-2 py-2 text-xs text-slate-500">' + escHtml(r["Course Code"] || "") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["Par"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-slate-600">' + escHtml(r["Yardage"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums font-medium">' + escHtml(r["Avg Score"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + diffHtml + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-slate-500">' + escHtml(r["Players Thru"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-teal-700">' + escHtml(r["Eagles or Better"] || "0") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-emerald-700">' + escHtml(r["Birdies"] || "0") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["Pars"] || "0") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-amber-700">' + escHtml(r["Bogeys"] || "0") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-rose-600">' + escHtml(r["Doubles or Worse"] || "0") + '</td>' +
+      '</tr>';
+    }).join("") || '<tr><td colspan="12" class="px-4 py-6 text-center text-slate-500">No hole-by-hole rows for this round/wave.</td></tr>';
+  };
+
+  window.renderLiveTournamentStats = function () {
+    const tbody = document.getElementById("live-tstats-tbody");
+    const meta = document.getElementById("live-tstats-meta");
+    if (!tbody) return;
+    const q = (document.getElementById("live-tstats-search")?.value || "").trim().toLowerCase();
+    const rows = (liveCache.tstats || []).filter((r) => {
+      const p = String(r["PLAYER"] || "").trim();
+      if (!p) return false;
+      return !q || p.toLowerCase().includes(q);
+    });
+    if (meta) meta.textContent = rows.length + " golfers from tournament-stats.csv";
+    tbody.innerHTML = rows.slice(0, 200).map((r) =>
+      '<tr>' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r["PLAYER"]) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + (r["SALARY"] ? ("$" + Number(r["SALARY"]).toLocaleString()) : "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + fmtScoreBadge(r["Score"]) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-slate-600">' + escHtml(r["THRU"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums font-semibold text-teal-700">' + escHtml(r["MODEL RANK"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["STAT RANK"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["RD1Rank"] || r["R1 RANK"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["RD 2 Ranking"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["RD 3 Ranking"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["RD 4 Ranking"] || "—") + '</td>' +
+      '</tr>'
+    ).join("") || '<tr><td colspan="10" class="px-4 py-6 text-center text-slate-500">No tournament stats available.</td></tr>';
+  };
+
+  window.loadLiveCutSweat = async function (filename) {
+    liveCache.currentSweatFile = filename;
+    const eBody = document.getElementById("live-sweats-entries");
+    const pBody = document.getElementById("live-sweats-players");
+    const meta = document.getElementById("live-sweats-meta");
+    if (liveCache.sweats[filename]) {
+      window.renderLiveCutSweats();
+      return;
+    }
+    if (eBody) eBody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Loading ' + escHtml(filename) + '…</td></tr>';
+    if (pBody) pBody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">Loading…</td></tr>';
+    const txt = await fetchGolfCsvText(filename);
+    if (!txt || typeof Papa === "undefined") {
+      liveCache.sweats[filename] = { entries: [], players: [], totalRows: 0 };
+      if (meta) meta.textContent = "Could not load " + filename;
+      window.renderLiveCutSweats();
+      return;
+    }
+    const parsed = Papa.parse(txt, { header: false, skipEmptyLines: true });
+    const raw = parsed.data || [];
+    const entries = [];
+    const players = [];
+    for (let i = 1; i < raw.length; i++) {
+      const row = raw[i];
+      if (!row) continue;
+      if (row[0] && row[2] && entries.length < 300) {
+        entries.push({ rank: row[0], name: row[2], rem: row[3], pts: row[4], lineup: row[5] });
+      }
+      if (row[7] && String(row[7]).trim()) {
+        players.push({ player: String(row[7]).trim(), own: row[9] || "", fpts: row[10] || "" });
+      }
+    }
+    liveCache.sweats[filename] = { entries, players, totalRows: Math.max(0, raw.length - 1) };
+    window.renderLiveCutSweats();
+  };
+
+  window.renderLiveCutSweats = function () {
+    const data = liveCache.sweats[liveCache.currentSweatFile] || { entries: [], players: [], totalRows: 0 };
+    const eBody = document.getElementById("live-sweats-entries");
+    const pBody = document.getElementById("live-sweats-players");
+    const meta = document.getElementById("live-sweats-meta");
+    const q = (document.getElementById("live-sweats-search")?.value || "").trim().toLowerCase();
+    if (meta) meta.textContent = liveCache.currentSweatFile + " · " + data.totalRows.toLocaleString() + " entries · " + data.players.length + " golfers";
+
+    const eRows = data.entries.filter((r) => !q || String(r.name).toLowerCase().includes(q) || String(r.lineup).toLowerCase().includes(q));
+    if (eBody) {
+      eBody.innerHTML = eRows.slice(0, 150).map((r) =>
+        '<tr>' +
+          '<td class="px-3 py-2 font-semibold text-slate-700">' + escHtml(r.rank) + '</td>' +
+          '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r.name) + '</td>' +
+          '<td class="px-2 py-2 text-right tabular-nums font-semibold text-teal-700">' + escHtml(r.pts) + '</td>' +
+          '<td class="px-2 py-2 text-right tabular-nums text-slate-500">' + escHtml(r.rem) + '</td>' +
+          '<td class="px-3 py-2 text-xs text-slate-600 max-w-md truncate" title="' + escHtml(r.lineup) + '">' + escHtml(r.lineup) + '</td>' +
+        '</tr>'
+      ).join("") || '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No entries match.</td></tr>';
+    }
+    const pRows = data.players.filter((r) => !q || r.player.toLowerCase().includes(q));
+    if (pBody) {
+      pBody.innerHTML = pRows.slice(0, 200).map((r) =>
+        '<tr>' +
+          '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r.player) + '</td>' +
+          '<td class="px-2 py-2 text-right tabular-nums font-semibold text-teal-700">' + escHtml(r.own) + '</td>' +
+          '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r.fpts) + '</td>' +
+        '</tr>'
+      ).join("") || '<tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">No players match.</td></tr>';
+    }
+  };
+
+  window.renderLiveMatchups = function () {
+    const tbody = document.getElementById("live-matchups-tbody");
+    const meta = document.getElementById("live-matchups-meta");
+    if (!tbody) return;
+    const q = (document.getElementById("live-matchups-search")?.value || "").trim().toLowerCase();
+    const bk = (document.getElementById("live-matchups-book")?.value || "").trim().toLowerCase();
+
+    const rows = (liveCache.matchups || []).filter((r) => {
+      const p1 = String(r["PLAYER 1"] || "").trim();
+      const p2 = String(r["PLAYER 2"] || "").trim();
+      if (!p1 && !p2) return false;
+      const book = String(r["SPORTSBOOK"] || "").trim();
+      if (bk && book.toLowerCase() !== bk) return false;
+      if (q && !(p1 + " " + p2 + " " + book).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (meta) meta.textContent = rows.length + " active matchup lines from matchup-bets.csv";
+    tbody.innerHTML = rows.slice(0, 200).map((r) =>
+      '<tr>' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r["PLAYER 1"] || "—") + '</td>' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r["PLAYER 2"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-xs font-semibold text-slate-600">' + escHtml(r["SPORTSBOOK"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["PLAYER 1 ODDS"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["PLAYER 2 ODDS"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-xs text-teal-700 font-semibold">' + escHtml(r["BET"] || "—") + '</td>' +
+      '</tr>'
+    ).join("") || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No active live matchups posted right now (off-week or between rounds).</td></tr>';
+  };
+
+  window.renderLiveSportsbooks = function () {
+    const tbody = document.getElementById("live-books-tbody");
+    const meta = document.getElementById("live-books-meta");
+    if (!tbody) return;
+    const q = (document.getElementById("live-books-search")?.value || "").trim().toLowerCase();
+    const bt = (document.getElementById("live-books-type")?.value || "").trim().toLowerCase();
+
+    const rows = (liveCache.books || []).filter((r) => {
+      const p = String(r["PLAYER"] || "").trim();
+      if (!p) return false;
+      const t = String(r["BET TYPE"] || "").trim();
+      if (bt && t.toLowerCase() !== bt) return false;
+      if (q && !p.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (meta) meta.textContent = rows.length + " rows from cheat-sheet-sportsbooks.csv";
+    tbody.innerHTML = rows.slice(0, 200).map((r) =>
+      '<tr>' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(r["PLAYER"]) + '</td>' +
+        '<td class="px-2 py-2 text-xs text-slate-600">' + escHtml(r["BET TYPE"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["DRAFTKINGS"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["FANDUEL"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["BETMGM"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r[" BET365"] || r["BET365"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums font-semibold text-teal-700">' + escHtml(r["AVERAGE"] || "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + escHtml(r["MODEL"] || r["RANK"] || "—") + '</td>' +
+      '</tr>'
+    ).join("") || '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No sportsbook rows match.</td></tr>';
+  };
+
+  // ================= 5. IN-PAGE PGA DFS LINEUP BUILDER (#dfs-sub-4) =================
+  const LB_CAP = 50000;
+  const LB_SPOTS = 6;
+  let lbLineup = [];
+
+  function getLbPool() {
+    const sources = [];
+    if (typeof cheatRows !== "undefined" && Array.isArray(cheatRows) && cheatRows.length) sources.push(cheatRows);
+    if (typeof allPlayers !== "undefined" && Array.isArray(allPlayers) && allPlayers.length) sources.push(allPlayers);
+    if (typeof dkSalaries !== "undefined" && Array.isArray(dkSalaries) && dkSalaries.length) sources.push(dkSalaries);
+    const seen = new Set();
+    const out = [];
+    for (const src of sources) {
+      for (const r of src) {
+        const name = String(r.name_adjusted || r.player_name || r.name || r.Player || r["Player Name"] || "").trim();
+        if (!name || seen.has(name.toLowerCase())) continue;
+        const sal = Number(String(r.salary || r.dk_salary || r.Salary || 0).replace(/[^0-9.]/g, ""));
+        if (!Number.isFinite(sal) || sal < 4000) continue;
+        seen.add(name.toLowerCase());
+        const fpts = Number(r.fpts || r.proj_fpts || r.fantasy_points || r["Fantasy Points"] || 0) || 0;
+        const own = Number(r.own || r.proj_own || r.ownership || r["Ownership"] || 0) || 0;
+        const rank = Number(r.rank925 || r.model_rank || r.value_rank || 999) || 999;
+        out.push({ name, sal, fpts, own, rank, val: sal > 0 ? (fpts / (sal / 1000)) : 0 });
+      }
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+
+  window.renderPgaLineupBuilder = function () {
+    const slotsEl = document.getElementById("pga-lb-slots");
+    const poolEl = document.getElementById("pga-lb-pool");
+    const remEl = document.getElementById("pga-lb-rem");
+    const avgEl = document.getElementById("pga-lb-avg");
+    const projEl = document.getElementById("pga-lb-proj");
+    const cntEl = document.getElementById("pga-lb-pool-count");
+    if (!slotsEl || !poolEl) return;
+
+    const pool = getLbPool();
+    const usedSal = lbLineup.reduce((s, p) => s + p.sal, 0);
+    const remSal = LB_CAP - usedSal;
+    const spotsLeft = LB_SPOTS - lbLineup.length;
+    const avgSpot = spotsLeft > 0 ? Math.floor(remSal / spotsLeft) : 0;
+    const totFpts = lbLineup.reduce((s, p) => s + p.fpts, 0);
+    const totOwn = lbLineup.reduce((s, p) => s + p.own, 0);
+
+    if (remEl) {
+      remEl.textContent = "$" + remSal.toLocaleString();
+      remEl.className = "text-base font-bold tabular-nums " + (remSal < 0 ? "text-rose-600" : "text-slate-900");
+    }
+    if (avgEl) avgEl.textContent = spotsLeft > 0 ? ("$" + avgSpot.toLocaleString()) : "Full";
+    if (projEl) projEl.textContent = totFpts.toFixed(1) + " · " + totOwn.toFixed(1) + "%";
+
+    const slotRows = [];
+    for (let i = 0; i < LB_SPOTS; i++) {
+      const p = lbLineup[i];
+      if (p) {
+        slotRows.push(
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/60">' +
+            '<div class="min-w-0">' +
+              '<div class="text-sm font-semibold text-slate-900 truncate"><span class="text-xs font-bold text-teal-700 mr-1.5">G' + (i + 1) + '</span>' + escHtml(p.name) + '</div>' +
+              '<div class="text-[11px] text-slate-500">Proj ' + p.fpts.toFixed(1) + ' · Own ' + p.own.toFixed(1) + '% · Rk ' + (p.rank < 999 ? p.rank : "—") + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 flex-shrink-0">' +
+              '<span class="text-sm font-bold text-slate-800 tabular-nums">$' + p.sal.toLocaleString() + '</span>' +
+              '<button type="button" onclick="pgaLbRemove(' + i + ')" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-xs font-bold">&times;</button>' +
+            '</div>' +
+          '</div>'
+        );
+      } else {
+        slotRows.push(
+          '<div class="flex items-center justify-between px-3 py-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400">' +
+            '<span>G' + (i + 1) + ' &mdash; Empty golfer slot</span><span>Select from pool &rarr;</span>' +
+          '</div>'
+        );
+      }
+    }
+    slotsEl.innerHTML = slotRows.join("");
+
+    const q = (document.getElementById("pga-lb-search")?.value || "").trim().toLowerCase();
+    const srt = document.getElementById("pga-lb-sort")?.value || "salary";
+    const inNames = new Set(lbLineup.map((p) => p.name.toLowerCase()));
+
+    let filtered = pool.filter((p) => !q || p.name.toLowerCase().includes(q));
+    filtered.sort((a, b) => {
+      if (srt === "fpts") return b.fpts - a.fpts;
+      if (srt === "rank") return a.rank - b.rank;
+      if (srt === "value") return b.val - a.val;
+      if (srt === "own") return b.own - a.own;
+      return b.sal - a.sal;
+    });
+    if (cntEl) cntEl.textContent = filtered.length + " golfers";
+
+    poolEl.innerHTML = filtered.slice(0, 180).map((p) => {
+      const added = inNames.has(p.name.toLowerCase());
+      const tooExp = !added && (spotsLeft <= 0 || p.sal > remSal);
+      return '<tr class="' + (added ? "bg-teal-50/60" : "") + '">' +
+        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(p.name) + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums font-semibold">$' + p.sal.toLocaleString() + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + (p.fpts ? p.fpts.toFixed(1) : "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums">' + (p.own ? p.own.toFixed(1) + "%" : "—") + '</td>' +
+        '<td class="px-2 py-2 text-right tabular-nums text-teal-700 font-semibold">' + (p.rank < 999 ? p.rank : "—") + '</td>' +
+        '<td class="px-2 py-2 text-center">' +
+          (added
+            ? '<button type="button" onclick="pgaLbRemoveByName(' + JSON.stringify(p.name) + ')" class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">Remove</button>'
+            : '<button type="button" ' + (tooExp ? "disabled " : "") + 'onclick="pgaLbAdd(' + JSON.stringify(p.name) + ')" class="px-2.5 py-0.5 rounded text-xs font-semibold ' + (tooExp ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-teal-700 text-white hover:bg-teal-800") + '">+ Add</button>') +
+        '</td>' +
+      '</tr>';
+    }).join("") || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No DK salary pool loaded yet.</td></tr>';
+  };
+
+  window.pgaLbAdd = function (name) {
+    if (lbLineup.length >= LB_SPOTS) return;
+    const pool = getLbPool();
+    const p = pool.find((x) => x.name === name);
+    if (!p) return;
+    if (lbLineup.some((x) => x.name === name)) return;
+    lbLineup.push(p);
+    window.renderPgaLineupBuilder();
+  };
+  window.pgaLbRemove = function (idx) {
+    lbLineup.splice(idx, 1);
+    window.renderPgaLineupBuilder();
+  };
+  window.pgaLbRemoveByName = function (name) {
+    lbLineup = lbLineup.filter((p) => p.name !== name);
+    window.renderPgaLineupBuilder();
+  };
+  window.pgaLbClear = function () {
+    lbLineup = [];
+    const m = document.getElementById("pga-lb-msg");
+    if (m) m.textContent = "";
+    window.renderPgaLineupBuilder();
+  };
+  window.pgaLbAutoFill = function () {
+    const pool = getLbPool();
+    const m = document.getElementById("pga-lb-msg");
+    if (pool.length < LB_SPOTS) {
+      if (m) m.textContent = "Need at least 6 golfers with DK salaries loaded.";
+      return;
+    }
+    const lockedNames = new Set(lbLineup.map((p) => p.name));
+    const remSpots = LB_SPOTS - lbLineup.length;
+    if (remSpots <= 0) {
+      if (m) m.textContent = "Lineup already has 6 golfers.";
+      return;
+    }
+    const avail = pool.filter((p) => !lockedNames.has(p.name));
+    const scoreOf = (p) => p.fpts > 0 ? p.fpts : Math.max(1, 200 - p.rank);
+    avail.sort((a, b) => (scoreOf(b) / b.sal) - (scoreOf(a) / a.sal));
+    const minSal = Math.min(...avail.map((p) => p.sal));
+    const picked = lbLineup.slice();
+    let capLeft = LB_CAP - picked.reduce((s, p) => s + p.sal, 0);
+    for (let s = 0; s < remSpots; s++) {
+      const reserve = (remSpots - 1 - s) * minSal;
+      const cand = avail.find((p) => !picked.includes(p) && p.sal <= (capLeft - reserve));
+      if (!cand) break;
+      picked.push(cand);
+      capLeft -= cand.sal;
+    }
+    lbLineup = picked;
+    if (m) m.textContent = lbLineup.length === LB_SPOTS ? "Auto-filled optimal 6-golfer lineup under $50,000." : "Could not complete 6 golfers under remaining cap.";
+    window.renderPgaLineupBuilder();
+  };
+  window.pgaLbExportCsv = function () {
+    const m = document.getElementById("pga-lb-msg");
+    if (lbLineup.length !== LB_SPOTS) {
+      if (m) m.textContent = "Add all 6 golfers before exporting CSV.";
+      return;
+    }
+    const csv = "G,G,G,G,G,G\n" + lbLineup.map((p) => '"' + p.name.replace(/"/g, '""') + '"').join(",") + "\n";
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "925-pga-dk-lineup.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (m) m.textContent = "Exported 925-pga-dk-lineup.csv";
+  };
+})();
+
+</script>
 </body>
 </html>
