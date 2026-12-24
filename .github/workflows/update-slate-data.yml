@@ -31,9 +31,12 @@ jobs:
         run: pip install requests
 
       - name: Generate slate CSVs
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
         run: |
           python scripts/fetch_dk_salaries.py
           python scripts/generate_slate_data.py
+          python scripts/sync_datagolf.py --endpoints outrights,dfs_projections
 
       - name: Freshness manifest
         run: python scripts/update_freshness.py
@@ -45,9 +48,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only add files that exist
-          for f in data/drafttable.csv data/dk_salaries.csv data/betting_odds.csv data/props_combined.csv data/fantasy_points.csv data/underdog.csv data/prizepicks.csv data/freshness.json; do
+          FILES=(
+            data/drafttable.csv
+            data/dk_salaries.csv
+            data/betting_odds.csv
+            data/props_combined.csv
+            data/fantasy_points.csv
+            data/underdog.csv
+            data/prizepicks.csv
+            data/dg_outrights.csv
+            data/dg_dfs_projections.csv
+            data/freshness.json
+          )
+          TO_PUSH=()
+          for f in "${FILES[@]}"; do
             if [ -f "$f" ]; then
               git add "$f"
+              TO_PUSH+=("$f")
             fi
           done
           if git diff --staged --quiet; then
@@ -55,4 +72,4 @@ jobs:
             exit 0
           fi
           git commit -m "Auto-update slate data (DK salaries, odds, props)"
-          bash scripts/safe_push.sh data/drafttable.csv data/dk_salaries.csv data/betting_odds.csv data/props_combined.csv data/fantasy_points.csv data/underdog.csv data/prizepicks.csv data/freshness.json
+          bash scripts/safe_push.sh "${TO_PUSH[@]}"
