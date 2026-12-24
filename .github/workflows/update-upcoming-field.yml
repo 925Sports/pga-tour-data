@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+# All pga-tour-data workflows push to main; run them one at a time so they
+# can't race each other. A run already in progress finishes; newer runs wait.
+concurrency:
+  group: pga-tour-data-main
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -26,28 +32,19 @@ jobs:
 
       - name: Download and update upcoming field
         run: |
-          python - << 'EOF'
-          import pandas as pd
-          import requests
-          from pathlib import Path
-
-          # Google Sheets CSV export URL (the one you were already using)
-          url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv"
-
-          print("Downloading latest field data...")
-          df = pd.read_csv(url)
-
-          output_path = Path("data/upcoming_field.csv")
-          output_path.parent.mkdir(parents=True, exist_ok=True)
-          df.to_csv(output_path, index=False)
-
-          print(f"Saved {len(df)} rows to {output_path}")
-          EOF
+          bash scripts/download_csv.sh \
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv" \
+            data/upcoming_field.csv event_name
 
       - name: Commit and push if changed
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/upcoming_field.csv
-          git diff --staged --quiet || git commit -m "Auto-update upcoming field data from Google Sheets"
-          git push
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Auto-update upcoming field data from Google Sheets"
+          bash scripts/safe_push.sh data/upcoming_field.csv

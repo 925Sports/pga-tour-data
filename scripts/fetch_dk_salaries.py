@@ -323,7 +323,15 @@ def players_from_available(players: list, tournament: str, start_iso: str) -> di
     return versions
 
 
+# Written (outside data/, never committed) when this run saves fresh live
+# classic salaries, so generate_slate_data.py knows not to overwrite them
+# with the Google Sheet draftable tab.
+LIVE_MARKER = Path(".dk_salaries_live_marker")
+
+
 def main() -> None:
+    # Clear any marker left over from an earlier local run.
+    LIVE_MARKER.unlink(missing_ok=True)
     print("Fetching DraftKings GOLF contests…")
     contest_url = "https://www.draftkings.com/lobby/getcontests?sport=GOLF"
     try:
@@ -497,6 +505,10 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(simple_rows)
     print(f"Wrote {len(simple_rows)} rows → {salaries_path}")
+    try:
+        LIVE_MARKER.write_text(datetime.now(timezone.utc).isoformat(), encoding="utf-8")
+    except OSError as e:
+        print(f"Could not write live DK marker: {e}")
     if simple_rows:
         print(f"Top Classic salary: {simple_rows[0]['player_name']} ${simple_rows[0]['salary']:,}")
         print(f"Tournament label: {simple_rows[0]['tournament']}")

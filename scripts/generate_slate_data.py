@@ -103,6 +103,14 @@ def write_rows(path: Path, rows: list[dict], fieldnames: list[str]):
     print(f"  wrote {len(rows)} → {path}")
 
 
+LIVE_MARKER = Path(".dk_salaries_live_marker")
+
+
+def live_dk_salaries_written() -> bool:
+    """True when fetch_dk_salaries.py saved fresh live DK classic rows in this run."""
+    return LIVE_MARKER.exists() and (DATA_DIR / "dk_salaries.csv").exists()
+
+
 def process_draftable(rows: list[dict]):
     def slate_rank(r):
         s = str(r.get("Slate Type") or "").lower()
@@ -362,7 +370,12 @@ def main():
             rows = []
 
         if key == "draftable":
-            if rows:
+            if rows and live_dk_salaries_written():
+                print(
+                    "  live DraftKings salaries were written earlier in this run — "
+                    "keeping data/dk_salaries.csv (Google Sheet draftable tab not applied)"
+                )
+            elif rows:
                 process_draftable(rows)
         elif key == "betting":
             if rows:

@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from field_utils import load_field_for_scope, parse_scopes, scoped_path  # noqa: E402
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-YEARS = list(range(2017, 2027))
+# Dynamic so new seasons (2027+) are picked up automatically.
+YEARS = list(range(2017, datetime.now().year + 2))
 TOUR_TYPES = ["PGA", "OTHER"]
 
 
