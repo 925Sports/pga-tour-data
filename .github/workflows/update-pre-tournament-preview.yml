@@ -10,6 +10,7 @@ on:
   schedule:
     - cron: "15 * * * *"
   push:
+    branches: [main]
     paths:
       - "scripts/generate_pre_tournament_preview.py"
       - "data/course_metadata.csv"

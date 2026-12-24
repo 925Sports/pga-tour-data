@@ -20,6 +20,7 @@ on:
   schedule:
     - cron: "20 * * * *"
   push:
+    branches: [main]
     paths:
       - "data/props_combined.csv"
       - "data/field_player_logs.csv"
