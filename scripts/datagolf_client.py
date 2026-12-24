@@ -34,6 +34,21 @@ def redact_api_key(text: str, api_key: Optional[str] = None) -> str:
         out = out.replace(api_key, "REDACTED")
     return out
 
+ERROR_BODY_MAX_CHARS = 300
+
+
+def _body_snippet(resp: Any, api_key: Optional[str] = None, limit: int = ERROR_BODY_MAX_CHARS) -> str:
+    """Return Data Golf's error response body, whitespace-collapsed, truncated and key-redacted."""
+    try:
+        text = resp.text or ""
+    except Exception:
+        text = ""
+    text = " ".join(str(text).split())
+    text = redact_api_key(text, api_key)
+    if len(text) > limit:
+        text = text[:limit] + "..."
+    return text
+
 
 class DataGolfError(Exception):
     """Base exception for Data Golf API client errors."""
@@ -130,7 +145,9 @@ class DataGolfClient:
 
             status = resp.status_code
             if status in (401, 403):
-                raise DataGolfAuthError(f"Data Golf auth failed on {ep} (HTTP {status})")
+                snippet = _body_snippet(resp, key)
+                detail = f": {snippet}" if snippet else ""
+                raise DataGolfAuthError(f"Data Golf auth failed on {ep} (HTTP {status}){detail}")
 
             if status in RETRYABLE_STATUS_CODES:
                 retry_after = resp.headers.get("Retry-After")
@@ -141,14 +158,16 @@ class DataGolfClient:
                         delay = self.backoff_base * (2 ** (attempt - 1))
                     time.sleep(max(0.1, min(delay, 60.0)))
                     continue
+                snippet = _body_snippet(resp, key)
+                detail = f": {snippet}" if snippet else ""
                 raise DataGolfRequestError(
-                    f"Data Golf HTTP {status} on {ep} after {self.max_retries} attempts",
+                    f"Data Golf HTTP {status} on {ep} after {self.max_retries} attempts{detail}",
                     status_code=status,
                     endpoint=ep,
                 )
 
             if status >= 400:
-                snippet = redact_api_key((resp.text or "").strip()[:200], key)
+                snippet = _body_snippet(resp, key)
                 raise DataGolfRequestError(
                     f"Data Golf HTTP {status} on {ep}: {snippet}",
                     status_code=status,
@@ -330,3 +349,85 @@ class DataGolfClient:
         if year is not None:
             params["year"] = str(year)
         return self.request("/historical-raw-data/rounds", params=params, file_format=file_format)
+
+    def get_historical_raw_event_list(
+        self,
+        tour: Optional[str] = None,
+        file_format: str = "json",
+    ) -> Any:
+        """GET /historical-raw-data/event-list (tour optional)."""
+        params: Dict[str, Any] = {}
+        if tour:
+            params["tour"] = tour
+        return self.request("/historical-raw-data/event-list", params=params, file_format=file_format)
+
+    # ------------------------------------------------------------------
+    # Historical Betting Odds endpoints
+    # ------------------------------------------------------------------
+
+    def get_historical_odds_event_list(
+        self,
+        tour: str = "pga",
+        file_format: str = "json",
+    ) -> Any:
+        """GET /historical-odds/event-list (tour: pga (default), euro, alt)."""
+        return self.request("/historical-odds/event-list", params={"tour": tour}, file_format=file_format)
+
+    def get_historical_outrights(
+        self,
+        tour: str = "pga",
+        event_id: Union[int, str, None] = None,
+        year: Optional[Union[int, str]] = None,
+        market: str = "win",
+        book: str = "draftkings",
+        odds_format: str = "decimal",
+        file_format: str = "json",
+    ) -> Any:
+        """GET /historical-odds/outrights.
+
+        tour: pga (default), euro, alt. event_id may be a specific ID or "all"
+        (every event for the given year); if omitted Data Golf returns the most recent event.
+        market and book are required by the API.
+        """
+        params: Dict[str, Any] = {
+            "tour": tour,
+            "market": market,
+            "book": book,
+            "odds_format": odds_format,
+        }
+        if event_id is not None:
+            params["event_id"] = str(event_id)
+        if year is not None:
+            params["year"] = str(year)
+        return self.request("/historical-odds/outrights", params=params, file_format=file_format)
+
+    # ------------------------------------------------------------------
+    # Historical DFS endpoints
+    # ------------------------------------------------------------------
+
+    def get_historical_dfs_event_list(self, file_format: str = "json") -> Any:
+        """GET /historical-dfs-data/event-list (no tour parameter; covers pga and euro)."""
+        return self.request("/historical-dfs-data/event-list", file_format=file_format)
+
+    def get_historical_dfs_points(
+        self,
+        tour: str,
+        event_id: Union[int, str],
+        year: Union[int, str],
+        site: str = "draftkings",
+        file_format: str = "json",
+    ) -> Any:
+        """GET /historical-dfs-data/points.
+
+        tour: pga or euro. event_id must be a specific event ID from
+        /historical-dfs-data/event-list ("all" is not supported and returns HTTP 400).
+        """
+        if str(event_id).strip().lower() == "all":
+            raise ValueError("/historical-dfs-data/points requires a specific event_id; 'all' is not supported")
+        params: Dict[str, Any] = {
+            "tour": tour,
+            "site": site,
+            "event_id": str(event_id),
+            "year": str(year),
+        }
+        return self.request("/historical-dfs-data/points", params=params, file_format=file_format)

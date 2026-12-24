@@ -250,5 +250,247 @@ class TestSeasonLogsPipeline(unittest.TestCase):
         self.assertEqual(updated2[0][24], "GOOD")
 
 
+class TestPreviewOffseasonWeather(unittest.TestCase):
+    def _event(self, start):
+        return {
+            "event_name": "Korn Ferry Tour Championship",
+            "course": "The Federal Club",
+            "start_date": start,
+            "season": 2026,
+            "latitude": "38.0",
+            "longitude": "-78.0",
+        }
+
+    def test_window_helper(self):
+        today = date(2026, 12, 24)
+        self.assertFalse(gptp.forecast_window_applies(date(2026, 10, 11), today))
+        self.assertTrue(gptp.forecast_window_applies(date(2026, 12, 21), today))
+        self.assertTrue(gptp.forecast_window_applies(date(2027, 1, 7), today))
+        self.assertFalse(gptp.forecast_window_applies(date(2026, 12, 20), today))
+        self.assertFalse(gptp.forecast_window_applies(date(2027, 1, 8), today))
+        self.assertFalse(gptp.forecast_window_applies(None, today))
+        self.assertEqual(gptp.parse_finish_date("10/11/2026"), date(2026, 10, 11))
+
+    def test_finished_offseason_event_skips_open_meteo(self):
+        calls = []
+        orig = gptp.fetch_weather_summary
+        gptp.fetch_weather_summary = lambda lat, lon: calls.append((lat, lon)) or ("POOR", "7-day forecast: x", "YES")
+        try:
+            meta = gptp.load_course_metadata()
+            row = gptp.build_preview_row("kft", self._event("2026-10-08"), meta, today=date(2026, 12, 24))
+            self.assertEqual(calls, [])
+            self.assertEqual(row[0], "10/11/2026")
+            self.assertEqual(row[24], "")
+            self.assertEqual(row[25], "")
+
+            # Existing weather is preserved by the upsert when the new row leaves it blank.
+            prior = list(row)
+            prior[24], prior[25], prior[36] = "GOOD", "recorded during event week", "NO"
+            merged = gptp.upsert_preview_row([prior], row)
+            self.assertEqual(merged[0][24], "GOOD")
+            self.assertEqual(merged[0][25], "recorded during event week")
+
+            # Current/upcoming event inside the window still gets the live forecast.
+            row2 = gptp.build_preview_row("kft", self._event("2026-12-24"), meta, today=date(2026, 12, 24))
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(row2[24], "POOR")
+        finally:
+            gptp.fetch_weather_summary = orig
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeDGClient:
+    """Records calls and serves canned CSV rows keyed by (path, event_id)."""
+
+    def __init__(self, event_list=None, points=None, outrights=None, errors=None, event_list_error=None):
+        self.event_list = event_list or []
+        self.points = points or {}
+        self.outrights = outrights or []
+        self.errors = errors or {}
+        self.event_list_error = event_list_error
+        self.calls = []
+
+    def fetch_csv_dicts(self, path, params):
+        self.calls.append((path, dict(params)))
+        if path == "/historical-dfs-data/event-list":
+            if self.event_list_error:
+                raise RuntimeError(self.event_list_error)
+            return [dict(r) for r in self.event_list]
+        if path == "/historical-dfs-data/points":
+            eid = str(params.get("event_id"))
+            if str(params.get("event_id")).lower() == "all":
+                raise RuntimeError("HTTP 400 on /historical-dfs-data/points: Bad Request")
+            if eid in self.errors:
+                raise RuntimeError(self.errors[eid])
+            return [dict(r) for r in self.points.get(eid, [])]
+        if path == "/historical-odds/outrights":
+            return [dict(r) for r in self.outrights]
+        raise AssertionError(f"unexpected path {path}")
+
+    def calls_to(self, path):
+        return [p for (pp, p) in self.calls if pp == path]
+
+
+DFS_EVENT_LIST = [
+    {"event_id": "6", "calendar_year": "2026", "tour": "pga", "event_name": "Sony Open in Hawaii"},
+    {"event_id": "2", "calendar_year": "2026", "tour": "pga", "event_name": "The American Express"},
+    {"event_id": "4", "calendar_year": "2026", "tour": "pga", "event_name": "Farmers Insurance Open"},
+    {"event_id": "2026105", "calendar_year": "2026", "tour": "euro", "event_name": "Dubai Invitational"},
+    {"event_id": "6", "calendar_year": "2025", "tour": "pga", "event_name": "Sony Open in Hawaii"},
+]
+
+
+def _rounds_for(event_ids, n=2):
+    return [{"event_id": e, "dg_id": str(i)} for e in event_ids for i in range(n)]
+
+
+def _existing_row(tour, event_id, dg_id, rnd="1", dfs=False, outright=False):
+    row = [""] * len(bsl.HEADERS)
+    row[0], row[5], row[7], row[9] = tour, event_id, dg_id, rnd
+    if dfs:
+        row[49] = "8500"
+    if outright:
+        row[39] = "45/1"
+    return row
+
+
+class TestHistoricalDfsFetch(unittest.TestCase):
+    def test_parse_event_list_filters_tour_and_year(self):
+        self.assertEqual(bsl.parse_dfs_event_list(DFS_EVENT_LIST, "pga", 2026), ["6", "2", "4"])
+        self.assertEqual(bsl.parse_dfs_event_list(DFS_EVENT_LIST, "euro", 2026), ["2026105"])
+        self.assertEqual(bsl.parse_dfs_event_list(DFS_EVENT_LIST, "pga", 2024), [])
+
+    def test_per_event_dfs_fetch_uses_event_list_ids(self):
+        client = FakeDGClient(
+            event_list=DFS_EVENT_LIST,
+            points={
+                "6": [{"dg_id": "1", "salary": "8500"}],  # no event_id column -> stamped
+                "2": [{"dg_id": "2", "event_id": "2", "salary": "9000"}],
+                "4": [{"dg_id": "3", "event_id": "4", "salary": "7000"}],
+            },
+        )
+        rows, info = bsl.fetch_dfs_for_tour(
+            client, "pga", 2026, _rounds_for(["6", "2", "4"]), existing_rows=[], rebuild=True
+        )
+        self.assertEqual(len(client.calls_to("/historical-dfs-data/event-list")), 1)
+        pts_calls = client.calls_to("/historical-dfs-data/points")
+        self.assertEqual([c["event_id"] for c in pts_calls], ["6", "2", "4"])
+        for c in pts_calls:
+            self.assertNotEqual(c["event_id"], "all")
+            self.assertEqual(c["tour"], "pga")
+            self.assertEqual(c["site"], "draftkings")
+            self.assertEqual(c["year"], 2026)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["event_id"], "6")
+        self.assertEqual(info["status"], "ok")
+
+    def test_unsupported_tours_skip_dfs_and_outrights(self):
+        for tour in ("kft", "liv"):
+            client = FakeDGClient(event_list=DFS_EVENT_LIST)
+            rows, info = bsl.fetch_dfs_for_tour(client, tour, 2026, _rounds_for(["125"]), [], rebuild=True)
+            self.assertEqual(rows, [])
+            self.assertEqual(info["status"], "skipped_unsupported_tour")
+            o_rows, o_info = bsl.fetch_outrights_for_tour(client, tour, 2026)
+            self.assertEqual(o_rows, [])
+            self.assertEqual(o_info["status"], "skipped_unsupported_tour")
+            self.assertEqual(client.calls, [])
+
+    def test_outrights_use_event_id_all_for_supported_tours(self):
+        for tour in ("pga", "euro"):
+            client = FakeDGClient(outrights=[{"dg_id": "1", "event_id": "6", "close_odds": "5.0"}])
+            rows, info = bsl.fetch_outrights_for_tour(client, tour, 2026)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(info["status"], "ok")
+            call = client.calls_to("/historical-odds/outrights")[0]
+            self.assertEqual(call["event_id"], "all")
+            self.assertEqual(call["tour"], tour)
+            self.assertEqual(call["market"], "win")
+            self.assertEqual(call["book"], "draftkings")
+
+    def test_outrights_error_is_graceful(self):
+        class Boom(FakeDGClient):
+            def fetch_csv_dicts(self, path, params):
+                raise RuntimeError("HTTP 400 on /historical-odds/outrights: bad year")
+
+        rows, info = bsl.fetch_outrights_for_tour(Boom(), "pga", 2026)
+        self.assertEqual(rows, [])
+        self.assertEqual(info["status"], "error")
+
+    def test_per_event_400_warns_and_continues(self):
+        client = FakeDGClient(
+            event_list=DFS_EVENT_LIST,
+            points={"6": [{"dg_id": "1"}], "4": [{"dg_id": "3"}]},
+            errors={"2": "HTTP 400 on /historical-dfs-data/points: HTTP Error 400: Bad Request: not available"},
+        )
+        rows, info = bsl.fetch_dfs_for_tour(
+            client, "pga", 2026, _rounds_for(["6", "2", "4"]), [], rebuild=True
+        )
+        self.assertEqual(len(rows), 2)
+        self.assertIn("2", info["events_failed"])
+        self.assertEqual(info["status"], "partial")
+        self.assertEqual([c["event_id"] for c in client.calls_to("/historical-dfs-data/points")], ["6", "2", "4"])
+
+    def test_event_list_error_does_not_abort(self):
+        client = FakeDGClient(event_list_error="HTTP 500 on /historical-dfs-data/event-list")
+        rows, info = bsl.fetch_dfs_for_tour(client, "pga", 2026, _rounds_for(["6"]), [], rebuild=True)
+        self.assertEqual(rows, [])
+        self.assertEqual(info["status"], "event_list_error")
+        self.assertEqual(client.calls_to("/historical-dfs-data/points"), [])
+
+    def test_incremental_only_fetches_new_updated_or_missing_dfs(self):
+        existing = (
+            [_existing_row("pga", "6", "1", dfs=True)] * 2  # complete -> skip
+            + [_existing_row("pga", "2", "2", dfs=False)] * 2  # missing DFS -> fetch
+            + [_existing_row("pga", "4", "3", dfs=True)] * 1  # gained rows (1 -> 2) -> fetch
+        )
+        client = FakeDGClient(event_list=DFS_EVENT_LIST, points={"2": [{"dg_id": "2"}], "4": [{"dg_id": "3"}]})
+        rows, info = bsl.fetch_dfs_for_tour(
+            client, "pga", 2026, _rounds_for(["6", "2", "4"], n=2), existing, rebuild=False
+        )
+        self.assertEqual(info["events_requested"], ["2", "4"])
+        self.assertEqual(len(rows), 2)
+
+    def test_prior_enrichment_never_dropped(self):
+        prior = _existing_row("pga", "6", "1", dfs=True, outright=True)
+        merged = _existing_row("pga", "6", "1")  # fresh recompute without DFS/outrights
+        res = bsl.backfill_enrichment_from_existing([merged], [prior])
+        self.assertEqual(merged[49], "8500")
+        self.assertEqual(merged[39], "45/1")
+        self.assertEqual(res, {"outright_rows_restored": 1, "dfs_rows_restored": 1})
+
+        preserved = _existing_row("pga", "2", "2")
+        preserved[117] = "SENTINEL"
+        fresh = _existing_row("pga", "2", "2", dfs=True)
+        res2 = bsl.fill_missing_enrichment_from_fresh([preserved], [fresh])
+        self.assertEqual(preserved[49], "8500")
+        self.assertEqual(preserved[117], "SENTINEL")
+        self.assertEqual(res2["dfs_rows_filled"], 1)
+
+
+class TestRawClientErrorBody(unittest.TestCase):
+    def test_http_400_includes_redacted_body(self):
+        import io as _io
+        import urllib.error
+
+        secret = "dg_secret_key_123"
+        body = ("event_id=all is not valid; key=" + secret + " " + "x" * 500).encode()
+
+        def boom(req, timeout=None):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, _io.BytesIO(body))
+
+        client = bsl.DataGolfRawClient(api_key=secret, min_interval_sec=0)
+        orig = bsl.urllib.request.urlopen
+        bsl.urllib.request.urlopen = boom
+        try:
+            with self.assertRaises(RuntimeError) as ctx:
+                client.fetch_csv_dicts("/historical-dfs-data/points", {"tour": "pga", "event_id": "all"})
+        finally:
+            bsl.urllib.request.urlopen = orig
+        msg = str(ctx.exception)
+        self.assertIn("HTTP 400 on /historical-dfs-data/points", msg)
+        self.assertIn("event_id=all is not valid", msg)
+        self.assertNotIn(secret, msg)
+        self.assertEqual(ctx.exception.status_code, 400)
