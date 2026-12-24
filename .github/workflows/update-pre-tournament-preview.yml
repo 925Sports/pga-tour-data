@@ -2,11 +2,17 @@ name: Update Pre-Tournament Preview
 
 on:
   workflow_dispatch:
+    inputs:
+      tours:
+        description: "Comma-separated tours (pga,euro,kft)"
+        required: false
+        default: "pga,euro,kft"
   schedule:
     - cron: "15 * * * *"
   push:
     paths:
       - "scripts/generate_pre_tournament_preview.py"
+      - "data/course_metadata.csv"
 
 # All pga-tour-data workflows push to main; run them one at a time so they
 # can't race each other. A run already in progress finishes; newer runs wait.
@@ -24,17 +30,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Fetch pre-tournament preview
-        run: python scripts/generate_pre_tournament_preview.py
+      - name: Generate pre-tournament previews (PGA, DP World, KFT)
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+          INPUT_TOURS: ${{ github.event.inputs.tours }}
+        run: |
+          TOURS="${INPUT_TOURS:-pga,euro,kft}"
+          python scripts/generate_pre_tournament_preview.py --tours "$TOURS"
+      - name: Refresh data/freshness.json
+        run: python scripts/update_freshness.py
       - name: Commit & push
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pre_tournament_preview.csv
+          git add data/pre_tournament_preview*.csv data/freshness.json
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0
           fi
-          git commit -m "Auto-update pre_tournament_preview.csv"
-          bash scripts/safe_push.sh data/pre_tournament_preview.csv
+          git commit -m "Auto-update pre-tournament preview CSVs"
+          bash scripts/safe_push.sh "data/pre_tournament_preview*.csv" data/freshness.json
