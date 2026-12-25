@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T21:54:12Z",
+  "generated_at": "2026-12-25T21:55:33Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -8,7 +8,7 @@
       "bytes": 42951,
       "git_commit": "8c740ec",
       "git_updated_at": "2026-12-25T21:08:39Z",
-      "source_updated_at": "2026-12-25T21:54:04Z",
+      "source_updated_at": "2026-12-25T16:53:10Z",
       "source_column": "updated_at",
       "notes": []
     },
@@ -200,7 +200,7 @@
       "bytes": 3898,
       "git_commit": "8c740ec",
       "git_updated_at": "2026-12-25T21:08:39Z",
-      "source_updated_at": "2026-12-25T21:54:03Z",
+      "source_updated_at": "2026-12-25T16:53:09Z",
       "source_column": "updated_at",
       "latest_date": "2026-12-13",
       "latest_date_column": "game_start",
@@ -230,7 +230,7 @@
       "bytes": 47823,
       "git_commit": "8c740ec",
       "git_updated_at": "2026-12-25T21:08:39Z",
-      "source_updated_at": "2026-12-25T21:54:10Z",
+      "source_updated_at": "2026-12-25T16:53:14Z",
       "source_column": "updated_at",
       "latest_date": "2026-12-13",
       "latest_date_column": "Game Start Time",
@@ -830,7 +830,7 @@
       "bytes": 12339,
       "git_commit": "8c740ec",
       "git_updated_at": "2026-12-25T21:08:39Z",
-      "source_updated_at": "2026-12-25T21:54:10Z",
+      "source_updated_at": "2026-12-25T16:53:14Z",
       "source_column": "updated_at",
       "latest_date": "2026-12-20",
       "latest_date_column": "date",
