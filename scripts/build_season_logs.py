@@ -8,7 +8,8 @@ Replaces the manual Google Apps Script + Excel workbook workflow that produced:
 Pulls from Data Golf API (using DATAGOLF_API_KEY env var):
   1. /historical-raw-data/rounds?tour=<tour>&event_id=all&year=<year>&file_format=csv
   2. /historical-odds/outrights?tour=<tour>&event_id=all&year=<year>&market=win&book=draftkings&file_format=csv
-  3. /historical-dfs-data/points?tour=<tour>&site=draftkings&event_id=all&year=<year>&file_format=csv
+  3. /historical-dfs-data/event-list, then /historical-dfs-data/points per event_id
+     (tour=pga|euro only; the DFS points endpoint does not accept event_id=all)
 
 Joins rounds + outrights + DFS on (dg_id, event_id), computes all calculated columns,
 merges static course profiles from data/course_metadata.csv, and writes the exact
@@ -323,6 +324,15 @@ def write_csv_atomic(path: Path, header: list[str], rows: list[list[str]]) -> No
         raise
 
 
+class DataGolfHTTPError(RuntimeError):
+    """HTTP error from Data Golf, carrying the status code and endpoint."""
+
+    def __init__(self, status_code: int, path: str, message: str) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.path = path
+
+
 class DataGolfRawClient:
     """Minimal, rate-limited Data Golf CSV client with retry and key redaction."""
 
@@ -333,9 +343,22 @@ class DataGolfRawClient:
         self._last_call = 0.0
 
     def _redact(self, text: str) -> str:
+        out = re.sub(r"([?&]key=)[^&\s]+", r"\1[REDACTED]", str(text or ""), flags=re.I)
         if self.api_key:
-            return text.replace(self.api_key, "[REDACTED]")
-        return text
+            out = out.replace(self.api_key, "[REDACTED]")
+        return out
+
+    def _error_body(self, err: urllib.error.HTTPError, limit: int = 300) -> str:
+        """Read Data Golf's error response body (truncated, key-redacted) for log output."""
+        try:
+            raw = err.read() or b""
+        except Exception:
+            return ""
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8", errors="replace")
+        text = " ".join(str(raw).split())
+        text = self._redact(text)
+        return text[:limit] + "..." if len(text) > limit else text
 
     def fetch_csv_dicts(self, path: str, params: dict[str, Any], max_retries: int = 4) -> list[dict[str, str]]:
         q = {k: str(v) for k, v in params.items() if v is not None}
@@ -366,7 +389,11 @@ class DataGolfRawClient:
                 if e.code == 404:
                     # Some tours/years have no outrights or DFS points yet
                     return []
-                last_err = RuntimeError(f"HTTP {e.code} on {path}: {self._redact(str(e))}")
+                body = self._error_body(e)
+                detail = f": {body}" if body else ""
+                last_err = DataGolfHTTPError(
+                    e.code, path, f"HTTP {e.code} on {path}: {self._redact(str(e))}{detail}"
+                )
                 if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
                     time.sleep(min(2.0 * (2 ** (attempt - 1)), 20.0))
                     continue
@@ -915,6 +942,273 @@ def validate_existing(year: int) -> int:
     return 0
 
 
+# Historical endpoint coverage per Data Golf API docs (https://datagolf.com/api-access):
+#   /historical-odds/outrights   tour: pga (default), euro, alt; event_id may be "all"
+#   /historical-dfs-data/points  tour: pga, euro; event_id REQUIRED to be a specific event
+#                                (from /historical-dfs-data/event-list) -- "all" returns HTTP 400
+OUTRIGHT_SUPPORTED_TOURS = {"pga", "euro", "alt"}
+DFS_SUPPORTED_TOURS = {"pga", "euro"}
+
+OUTRIGHT_COL_START, OUTRIGHT_COL_END = 35, 46
+DFS_COL_START, DFS_COL_END = 46, 59
+
+
+def _row_get(row: dict[str, Any], *names: str) -> str:
+    """Case-insensitive lookup of the first present, non-empty column among names."""
+    lowered = {str(k).strip().lower(): v for k, v in row.items() if k is not None}
+    for n in names:
+        v = lowered.get(n.lower())
+        if v is not None and str(v).strip() != "":
+            return str(v).strip()
+    return ""
+
+
+def _norm_event_id(val: Any) -> str:
+    s = str(val or "").strip()
+    if re.fullmatch(r"\d+\.0+", s):
+        s = s.split(".")[0]
+    return s
+
+
+def parse_dfs_event_list(rows: list[dict[str, Any]], tour: str, year: int) -> list[str]:
+    """Return event IDs from /historical-dfs-data/event-list matching tour and calendar year."""
+    tour = tour.strip().lower()
+    out: list[str] = []
+    seen: set[str] = set()
+    for r in rows:
+        eid = _norm_event_id(_row_get(r, "event_id"))
+        if not eid:
+            continue
+        r_tour = _row_get(r, "tour").lower()
+        if r_tour and r_tour != tour:
+            continue
+        r_year = _row_get(r, "calendar_year", "year")
+        if r_year:
+            try:
+                if int(float(r_year)) != int(year):
+                    continue
+            except ValueError:
+                pass
+        if eid not in seen:
+            seen.add(eid)
+            out.append(eid)
+    return out
+
+
+def _index_existing_events(existing_rows: list[list[str]]) -> dict[tuple[str, str], dict[str, Any]]:
+    idx: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in existing_rows:
+        if len(r) < 6:
+            continue
+        key = (r[0].strip().lower(), _norm_event_id(r[5]))
+        info = idx.setdefault(key, {"rows": 0, "has_dfs": False, "has_outrights": False})
+        info["rows"] += 1
+        if any(c.strip() for c in r[DFS_COL_START:DFS_COL_END]):
+            info["has_dfs"] = True
+        if any(c.strip() for c in r[OUTRIGHT_COL_START:OUTRIGHT_COL_END]):
+            info["has_outrights"] = True
+    return idx
+
+
+def fetch_outrights_for_tour(
+    client: DataGolfRawClient, tour: str, year: int
+) -> tuple[list[dict[str, str]], dict[str, Any]]:
+    """Historical win outrights (DraftKings) for a tour/year via event_id=all.
+
+    Skips tours the endpoint does not cover (kft, liv, ...) and never raises: a failure
+    is reported in the returned info so prior outright data can be preserved.
+    """
+    info: dict[str, Any] = {"status": "ok"}
+    if tour not in OUTRIGHT_SUPPORTED_TOURS:
+        info["status"] = "skipped_unsupported_tour"
+        print(f"  tour={tour}: historical outrights not offered by Data Golf for this tour; skipping")
+        return [], info
+    try:
+        rows = client.fetch_csv_dicts(
+            "/historical-odds/outrights",
+            {
+                "tour": tour,
+                "event_id": "all",
+                "year": year,
+                "market": "win",
+                "book": "draftkings",
+            },
+        )
+    except Exception as e:
+        info["status"] = "error"
+        info["error"] = str(e)
+        print(f"  WARNING tour={tour}: historical outrights unavailable ({e}); keeping prior outright data")
+        return [], info
+    return rows, info
+
+
+def fetch_dfs_for_tour(
+    client: DataGolfRawClient,
+    tour: str,
+    year: int,
+    rounds: list[dict[str, str]],
+    existing_rows: list[list[str]],
+    rebuild: bool = False,
+    event_list_cache: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, str]], dict[str, Any]]:
+    """Historical DraftKings DFS points for a tour/year, fetched one event at a time.
+
+    /historical-dfs-data/points only accepts pga/euro and a specific event_id, so the
+    event IDs come from /historical-dfs-data/event-list filtered to tour + calendar year.
+    In incremental mode only events that are new, gained rows, or still lack DFS data are
+    requested. Per-event failures are logged and skipped; prior DFS data is preserved later.
+    """
+    info: dict[str, Any] = {"status": "ok", "events_requested": [], "events_failed": {}, "events_ok": 0}
+    if tour not in DFS_SUPPORTED_TOURS:
+        info["status"] = "skipped_unsupported_tour"
+        print(f"  tour={tour}: historical DFS data only covers pga/euro; skipping")
+        return [], info
+
+    rounds_by_event: dict[str, int] = defaultdict(int)
+    for r in rounds:
+        eid = _norm_event_id(_row_get(r, "event_id"))
+        if eid:
+            rounds_by_event[eid] += 1
+    if not rounds_by_event:
+        info["status"] = "no_rounds"
+        return [], info
+
+    cache = event_list_cache if event_list_cache is not None else {}
+    if "rows" not in cache and "error" not in cache:
+        try:
+            cache["rows"] = client.fetch_csv_dicts("/historical-dfs-data/event-list", {})
+        except Exception as e:
+            cache["error"] = str(e)
+    if "error" in cache:
+        info["status"] = "event_list_error"
+        info["error"] = cache["error"]
+        print(f"  WARNING tour={tour}: DFS event-list unavailable ({cache['error']}); keeping prior DFS data")
+        return [], info
+
+    listed = parse_dfs_event_list(cache.get("rows") or [], tour, year)
+    candidates = [eid for eid in listed if eid in rounds_by_event]
+    if not candidates and rounds_by_event:
+        # Event list had no tour/year match (e.g. unexpected columns): fall back to the
+        # event IDs present in the rounds data; per-event failures are tolerated below.
+        print(f"  tour={tour}: DFS event-list had no {year} matches; trying event IDs from rounds data")
+        candidates = sorted(rounds_by_event)
+
+    if not rebuild:
+        existing = _index_existing_events(existing_rows)
+        selected = []
+        for eid in candidates:
+            prev = existing.get((tour, eid))
+            if prev is None or not prev["has_dfs"] or rounds_by_event[eid] > prev["rows"]:
+                selected.append(eid)
+        skipped = len(candidates) - len(selected)
+        if skipped:
+            print(f"  tour={tour}: incremental mode, {skipped} event(s) already have DFS data; not re-fetched")
+        candidates = selected
+
+    out: list[dict[str, str]] = []
+    for eid in candidates:
+        info["events_requested"].append(eid)
+        try:
+            rows = client.fetch_csv_dicts(
+                "/historical-dfs-data/points",
+                {"tour": tour, "site": "draftkings", "event_id": eid, "year": year},
+            )
+        except Exception as e:
+            info["events_failed"][eid] = str(e)
+            print(f"  WARNING tour={tour}: DFS points unavailable for event_id={eid} ({e}); continuing")
+            continue
+        if not rows:
+            info["events_failed"][eid] = "no DFS rows returned"
+            print(f"  WARNING tour={tour}: no DFS rows for event_id={eid}; continuing")
+            continue
+        for d in rows:
+            if not _norm_event_id(d.get("event_id")):
+                d["event_id"] = eid
+            else:
+                d["event_id"] = _norm_event_id(d.get("event_id"))
+        out.extend(rows)
+        info["events_ok"] += 1
+    if info["events_failed"] and not out:
+        info["status"] = "error"
+    elif info["events_failed"]:
+        info["status"] = "partial"
+    print(
+        f"  tour={tour}: DFS events requested={len(info['events_requested'])}, "
+        f"ok={info['events_ok']}, failed={len(info['events_failed'])}"
+    )
+    return out, info
+
+
+def backfill_enrichment_from_existing(
+    merged_rows: list[list[str]],
+    existing_rows: list[list[str]],
+) -> dict[str, int]:
+    """Never drop prior outright/DFS values: fill blanks in merged rows from existing rows.
+
+    Matches on (tour, event_id, dg_id, round_num). Only blank cells are filled, so fresh
+    data always wins when present.
+    """
+    prior: dict[tuple[str, str, str, str], list[str]] = {}
+    for r in existing_rows:
+        if len(r) < DFS_COL_END:
+            continue
+        k = (r[0].strip().lower(), _norm_event_id(r[5]), r[7].strip(), r[9].strip())
+        prior.setdefault(k, r)
+    filled_o = filled_d = 0
+    for r in merged_rows:
+        if len(r) < DFS_COL_END:
+            continue
+        p = prior.get((r[0].strip().lower(), _norm_event_id(r[5]), r[7].strip(), r[9].strip()))
+        if not p:
+            continue
+        if not any(c.strip() for c in r[OUTRIGHT_COL_START:OUTRIGHT_COL_END]) and any(
+            c.strip() for c in p[OUTRIGHT_COL_START:OUTRIGHT_COL_END]
+        ):
+            r[OUTRIGHT_COL_START:OUTRIGHT_COL_END] = p[OUTRIGHT_COL_START:OUTRIGHT_COL_END]
+            filled_o += 1
+        if not any(c.strip() for c in r[DFS_COL_START:DFS_COL_END]) and any(
+            c.strip() for c in p[DFS_COL_START:DFS_COL_END]
+        ):
+            r[DFS_COL_START:DFS_COL_END] = p[DFS_COL_START:DFS_COL_END]
+            filled_d += 1
+    return {"outright_rows_restored": filled_o, "dfs_rows_restored": filled_d}
+
+
+def fill_missing_enrichment_from_fresh(
+    merged_rows: list[list[str]],
+    fresh_rows: list[list[str]],
+) -> dict[str, int]:
+    """Fill blank outright/DFS cells on preserved rows when fresh data now has them.
+
+    Lets late-posting DFS/outright data land on events whose round count did not change,
+    without touching any other column of those preserved rows.
+    """
+    fresh: dict[tuple[str, str, str, str], list[str]] = {}
+    for r in fresh_rows:
+        if len(r) < DFS_COL_END:
+            continue
+        k = (r[0].strip().lower(), _norm_event_id(r[5]), r[7].strip(), r[9].strip())
+        fresh.setdefault(k, r)
+    filled_o = filled_d = 0
+    for r in merged_rows:
+        if len(r) < DFS_COL_END:
+            continue
+        f = fresh.get((r[0].strip().lower(), _norm_event_id(r[5]), r[7].strip(), r[9].strip()))
+        if not f:
+            continue
+        if not any(c.strip() for c in r[OUTRIGHT_COL_START:OUTRIGHT_COL_END]) and any(
+            c.strip() for c in f[OUTRIGHT_COL_START:OUTRIGHT_COL_END]
+        ):
+            r[OUTRIGHT_COL_START:OUTRIGHT_COL_END] = list(f[OUTRIGHT_COL_START:OUTRIGHT_COL_END])
+            filled_o += 1
+        if not any(c.strip() for c in r[DFS_COL_START:DFS_COL_END]) and any(
+            c.strip() for c in f[DFS_COL_START:DFS_COL_END]
+        ):
+            r[DFS_COL_START:DFS_COL_END] = list(f[DFS_COL_START:DFS_COL_END])
+            filled_d += 1
+    return {"outright_rows_filled": filled_o, "dfs_rows_filled": filled_d}
+
+
 def run_sync(year: int, tours: list[str], rebuild: bool, dry_run: bool) -> int:
     api_key = os.environ.get("DATAGOLF_API_KEY", "").strip()
     if not api_key:
@@ -922,6 +1216,7 @@ def run_sync(year: int, tours: list[str], rebuild: bool, dry_run: bool) -> int:
         return 1
 
     client = DataGolfRawClient(api_key=api_key)
+    dfs_event_list_cache: dict[str, Any] = {}
     course_lookup = CourseMetadataLookup()
 
     # Partition requested tours into PGA vs OTHER outputs
@@ -954,15 +1249,25 @@ def run_sync(year: int, tours: list[str], rebuild: bool, dry_run: bool) -> int:
         for tour in bucket_tours:
             print(f"[{suffix}] Fetching Data Golf historical data for tour={tour}, year={year}...")
             rounds = client.fetch_csv_dicts("/historical-raw-data/rounds", {"tour": tour, "event_id": "all", "year": year})
-            outrights = client.fetch_csv_dicts(
-                "/historical-odds/outrights",
-                {"tour": tour, "event_id": "all", "year": year, "market": "win", "book": "draftkings"},
+            outrights, outrights_info = fetch_outrights_for_tour(client, tour, year)
+            dfs_rows, dfs_info = fetch_dfs_for_tour(
+                client,
+                tour,
+                year,
+                rounds,
+                existing_rows,
+                rebuild=rebuild,
+                event_list_cache=dfs_event_list_cache,
             )
-            dfs_rows = client.fetch_csv_dicts(
-                "/historical-dfs-data/points",
-                {"tour": tour, "site": "draftkings", "event_id": "all", "year": year},
-            )
-            tour_counts[tour] = {"rounds": len(rounds), "outrights": len(outrights), "dfs": len(dfs_rows)}
+            tour_counts[tour] = {
+                "rounds": len(rounds),
+                "outrights": len(outrights),
+                "outrights_status": outrights_info.get("status"),
+                "dfs": len(dfs_rows),
+                "dfs_status": dfs_info.get("status"),
+                "dfs_events_requested": dfs_info.get("events_requested", []),
+                "dfs_events_failed": dfs_info.get("events_failed", {}),
+            }
             print(f"  tour={tour}: rounds={len(rounds)}, outrights={len(outrights)}, dfs={len(dfs_rows)}")
             if rounds:
                 fresh_rows.extend(join_raw_sources(tour, rounds, outrights, dfs_rows))
@@ -974,11 +1279,37 @@ def run_sync(year: int, tours: list[str], rebuild: bool, dry_run: bool) -> int:
             rebuild=rebuild,
             course_lookup=course_lookup,
         )
+        restored = backfill_enrichment_from_existing(merged_rows, existing_rows)
+        if restored["outright_rows_restored"] or restored["dfs_rows_restored"]:
+            print(
+                f"[{suffix}] Restored prior enrichment on blank cells: "
+                f"outrights={restored['outright_rows_restored']} rows, dfs={restored['dfs_rows_restored']} rows"
+            )
+        filled = (
+            fill_missing_enrichment_from_fresh(merged_rows, fresh_rows)
+            if not rebuild
+            else {"outright_rows_filled": 0, "dfs_rows_filled": 0}
+        )
+        if filled["outright_rows_filled"] or filled["dfs_rows_filled"]:
+            print(
+                f"[{suffix}] Filled newly available enrichment on preserved rows: "
+                f"outrights={filled['outright_rows_filled']} rows, dfs={filled['dfs_rows_filled']} rows"
+            )
+        merge_info["prior_enrichment_restored"] = restored
+        merge_info["late_enrichment_filled"] = filled
         merge_info["fetched"] = tour_counts
         merge_info["output_path"] = str(out_path.relative_to(ROOT))
         summary["outputs"][suffix] = merge_info
 
-        changed = bool(merge_info.get("events_added") or merge_info.get("events_updated") or rebuild)
+        changed = bool(
+            merge_info.get("events_added")
+            or merge_info.get("events_updated")
+            or rebuild
+            or restored["outright_rows_restored"]
+            or restored["dfs_rows_restored"]
+            or filled["outright_rows_filled"]
+            or filled["dfs_rows_filled"]
+        )
         if dry_run:
             print(f"[{suffix}] DRY-RUN: would write {len(merged_rows)} rows to {out_path.name} (changed={changed})")
         elif changed or not out_path.exists():

@@ -416,11 +416,38 @@ def pick_upcoming_event(schedule: list[dict[str, Any]], today: date) -> dict[str
     return parsed[-1][1]
 
 
+# Only stamp the live 7-day Open-Meteo forecast on tournaments whose finishing date is
+# near today; finished off-season events (e.g. last season's tour championship picked as
+# the fallback "latest" event) must not get this week's forecast.
+WEATHER_WINDOW_DAYS_BEFORE = 3
+WEATHER_WINDOW_DAYS_AFTER = 14
+
+
+def parse_finish_date(finish_date_str: str) -> date | None:
+    """Parse the preview's M/D/YYYY finishing date (also accepts ISO)."""
+    s = fix_date_typo(str(finish_date_str or "").strip())
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:10], fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def forecast_window_applies(finish: date | None, today: date) -> bool:
+    """True when the finishing date is within [-3, +14] days of today."""
+    if finish is None:
+        return False
+    delta = (finish - today).days
+    return -WEATHER_WINDOW_DAYS_BEFORE <= delta <= WEATHER_WINDOW_DAYS_AFTER
+
+
 def build_preview_row(
     tour: str,
     event: dict[str, Any],
     meta_records: list[dict[str, str]],
     fetch_weather: bool = True,
+    today: date | None = None,
 ) -> list[str]:
     row = [""] * len(PREVIEW_HEADERS)
     event_name = str(event.get("event_name") or "").strip()
@@ -470,6 +497,12 @@ def build_preview_row(
     if not row[28] and hist.get("WINNING SCORE"):
         row[28] = hist["WINNING SCORE"]
 
+    if fetch_weather and not forecast_window_applies(parse_finish_date(finish_date_str), today or datetime.now(timezone.utc).date()):
+        fetch_weather = False
+        print(
+            f"[preview:{tour}] {event_name}: finishing date {finish_date_str} is outside the live forecast window "
+            f"(-{WEATHER_WINDOW_DAYS_BEFORE} to +{WEATHER_WINDOW_DAYS_AFTER} days); skipping Open-Meteo and keeping existing weather"
+        )
     if fetch_weather:
         w_rating, w_details, w_rain = fetch_weather_summary(lat, lon)
         if w_rating:
@@ -550,7 +583,7 @@ def sync_tour_preview(
         print(f"[preview:{tour}] No upcoming event found; skipping.")
         return None
 
-    new_row = build_preview_row(tour, upcoming, meta_records)
+    new_row = build_preview_row(tour, upcoming, meta_records, today=today)
     updated_rows = upsert_preview_row(existing_rows, new_row)
     write_csv_atomic(out_path, PREVIEW_HEADERS, updated_rows)
     print(

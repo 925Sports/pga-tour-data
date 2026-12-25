@@ -106,6 +106,84 @@ class TestDataGolfClient(unittest.TestCase):
             self.assertEqual(kwargs["params"].get("key"), "k")
 
 
+class TestDataGolfHistoricalHelpers(unittest.TestCase):
+    def _client(self, sess):
+        return dg_client.DataGolfClient(api_key="k", min_interval=0, session=sess)
+
+    def _sess(self):
+        sess = mock.Mock()
+        sess.headers = {}
+        sess.get.return_value = FakeResponse(200, json_data={"ok": True})
+        return sess
+
+    def test_historical_helper_paths_and_params(self):
+        sess = self._sess()
+        client = self._client(sess)
+        calls = [
+            (lambda: client.get_historical_dfs_event_list(), "/historical-dfs-data/event-list", {}),
+            (lambda: client.get_historical_odds_event_list(tour="euro"), "/historical-odds/event-list", {"tour": "euro"}),
+            (
+                lambda: client.get_historical_dfs_points(tour="pga", event_id=6, year=2026),
+                "/historical-dfs-data/points",
+                {"tour": "pga", "site": "draftkings", "event_id": "6", "year": "2026"},
+            ),
+            (
+                lambda: client.get_historical_outrights(tour="pga", event_id="all", year=2026, market="win", book="draftkings"),
+                "/historical-odds/outrights",
+                {"tour": "pga", "event_id": "all", "year": "2026", "market": "win", "book": "draftkings"},
+            ),
+        ]
+        for fn, ep, subset in calls:
+            sess.get.reset_mock()
+            fn()
+            args, kwargs = sess.get.call_args
+            self.assertTrue(args[0].endswith(ep), f"Expected {ep}, got {args[0]}")
+            for k, v in subset.items():
+                self.assertEqual(kwargs["params"].get(k), v)
+        # DFS event-list takes no tour parameter
+        client.get_historical_dfs_event_list()
+        self.assertNotIn("tour", sess.get.call_args[1]["params"])
+
+    def test_dfs_points_rejects_event_id_all(self):
+        client = self._client(self._sess())
+        with self.assertRaises(ValueError):
+            client.get_historical_dfs_points(tour="pga", event_id="all", year=2026)
+
+    def test_400_error_includes_body_and_redacts_key(self):
+        secret = "dg_live_secret_abc"
+        sess = mock.Mock()
+        sess.headers = {}
+        sess.get.return_value = FakeResponse(
+            400, text="Invalid event_id 'all'. " + f"key={secret} " + "y" * 600
+        )
+        client = dg_client.DataGolfClient(api_key=secret, min_interval=0, session=sess)
+        with self.assertRaises(dg_client.DataGolfRequestError) as ctx:
+            client.get_historical_dfs_points(tour="pga", event_id="535", year=2026)
+        msg = str(ctx.exception)
+        self.assertIn("HTTP 400 on /historical-dfs-data/points", msg)
+        self.assertIn("Invalid event_id 'all'", msg)
+        self.assertNotIn(secret, msg)
+        self.assertIn("key=REDACTED", msg)
+        self.assertLess(len(msg), 450)
+        self.assertEqual(ctx.exception.status_code, 400)
+
+    def test_auth_and_retry_exhausted_errors_include_body(self):
+        sess = mock.Mock()
+        sess.headers = {}
+        sess.get.return_value = FakeResponse(403, text="API key not authorized for this endpoint")
+        client = dg_client.DataGolfClient(api_key="longtestkey", min_interval=0, session=sess)
+        with self.assertRaises(dg_client.DataGolfAuthError) as ctx:
+            client.get_dg_rankings()
+        self.assertIn("API key not authorized", str(ctx.exception))
+
+        sess.get.return_value = FakeResponse(503, text="Service temporarily unavailable")
+        client = dg_client.DataGolfClient(api_key="longtestkey", min_interval=2, backoff_base=0.01, session=sess)
+        with mock.patch("datagolf_client.time.sleep"):
+            with self.assertRaises(dg_client.DataGolfRequestError) as ctx:
+                client.get_dg_rankings()
+        self.assertIn("Service temporarily unavailable", str(ctx.exception))
+
+
 class TestSyncDataGolf(unittest.TestCase):
     def test_unset_key_exits_0_by_default_and_1_with_require_key(self):
         with mock.patch.dict(os.environ, {}, clear=True):
