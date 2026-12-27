@@ -42,7 +42,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests pandas
 
       - name: Sync Data Golf API
         env:
@@ -59,6 +59,12 @@ jobs:
             ARGS+=(--sync-upcoming-field)
           fi
           python scripts/sync_datagolf.py "${ARGS[@]}"
+
+      - name: Upcoming Event Preview + Majors JSON
+        # Compact pre-built files for the lazy-loaded Upcoming Preview and Majors tabs.
+        # Never fails the Data Golf sync.
+        continue-on-error: true
+        run: python scripts/generate_event_previews.py
 
       - name: Freshness manifest
         run: python scripts/update_freshness.py
@@ -82,6 +88,8 @@ jobs:
             data/betting_odds.csv
             data/upcoming_field.csv
             data/freshness.json
+            data/upcoming_event_previews.json
+            data/majors_previews.json
           )
           TO_PUSH=()
           for f in "${FILES[@]}"; do
