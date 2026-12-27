@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>925 Fantasy Golf Hub</title>
+    <title>NineToFive Fantasy Golf Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <style>
@@ -1497,9 +1497,205 @@
         }
 
     </style>
+<style id="pga-clubhouse-polish">
+  /* ==== 925 Private-Club Polish: clubhouse ivory surfaces, brass accents, editorial serif ==== */
+  :root {
+    --club-teal-900: #0C2627;
+    --club-teal-800: #174D4D;
+    --club-teal-600: #237374;
+    --club-ivory: #F6F4EE;
+    --club-linen: #FDFBF7;
+    --club-stone: #E5E0D5;
+    --club-hairline: rgba(23, 77, 77, 0.14);
+    --club-brass: #C5A059;
+    --club-brass-deep: #B58D3D;
+    --club-brass-soft: rgba(197, 160, 89, 0.22);
+    --club-serif: "Fraunces", "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+
+  /* Canvas & surfaces */
+  body, body.bg-slate-50 { background-color: var(--club-ivory) !important; color: #1f2a2a; }
+  #main-section-0, #main-section-1, #main-section-2, #main-section-3, #main-section-4,
+  [class*="bg-slate-50"] { background-color: var(--club-ivory); }
+  [class*="bg-white"] { background-color: var(--club-linen); }
+  [class*="border-slate-200"], [class*="border-slate-100"] { border-color: var(--club-stone); }
+  .shadow-sm { box-shadow: 0 1px 2px rgba(23, 77, 77, 0.05), 0 1px 3px rgba(60, 50, 30, 0.04); }
+  .shadow, .shadow-md { box-shadow: 0 2px 6px rgba(23, 77, 77, 0.06), 0 8px 24px rgba(60, 50, 30, 0.05); }
+
+  /* Editorial serif for hero, tournament titles, modal headings */
+  .pga-hero-title, #app-loader .pga-boot-title, .pga-setup-card h2,
+  #data-health-banner .club-event-name, .pv-root .pv-title, .pv-root .pv-evname, .pv-root .pv-major-btn .mn,
+  #player-modal h2, #player-modal h3, #hub-tour-card h2, #hub-tour-card h3 {
+    font-family: var(--club-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.005em;
+  }
+  .pga-hero-title {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-weight: 600 !important; font-size: 1.7rem !important; color: var(--club-teal-900) !important;
+  }
+  .pga-crest {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--club-serif); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em;
+    color: #F3E3BC;
+    background: radial-gradient(circle at 35% 30%, #1d5a5a 0%, var(--club-teal-900) 72%);
+    border: 1.5px solid var(--club-brass);
+    box-shadow: inset 0 0 0 3px var(--club-teal-900), inset 0 0 0 4px rgba(197, 160, 89, 0.55), 0 2px 6px rgba(12, 38, 39, 0.18);
+  }
+
+  /* Header: clubhouse chrome with a fine brass rule */
+  header.bg-white { background-color: var(--club-linen) !important; border-bottom-color: var(--club-stone) !important; }
+  header { position: relative; }
+  header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.55) 18%, var(--club-brass) 50%, rgba(197,160,89,0.55) 82%, rgba(197,160,89,0) 100%);
+  }
+  header p.text-slate-500 { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; font-weight: 600; color: #7a7262 !important; }
+
+  /* Navigation: brass active underline, deep-teal active pills */
+  .nav-tab { letter-spacing: 0.01em; transition: color 0.2s ease, border-color 0.2s ease; }
+  .nav-tab.active { border-bottom: 3px solid var(--club-brass) !important; color: var(--club-teal-800) !important; font-weight: 600; }
+  .sub-nav.active, .bet-sub-nav.active, .live-sub-nav.active,
+  button.bg-blue-600, .bg-blue-600 { background-color: var(--club-teal-800) !important; color: #fff !important; }
+  .sub-nav.active, .bet-sub-nav.active { box-shadow: inset 0 -2px 0 var(--club-brass); }
+  #btn-scope-current.bg-blue-600, #btn-scope-upcoming.bg-blue-600 { box-shadow: inset 0 -2px 0 var(--club-brass); }
+  .text-blue-600 { color: var(--club-teal-800); }
+
+  /* Engraved tee-sheet tournament header bar */
+  #data-health-banner {
+    background: linear-gradient(180deg, #FBF9F3 0%, #F4F0E6 100%) !important;
+    border-bottom: 1px solid var(--club-stone) !important;
+    color: #4b5563 !important;
+    padding-top: 0.55rem !important; padding-bottom: 0.55rem !important;
+    letter-spacing: 0.01em;
+  }
+  #data-health-banner .font-medium.text-slate-800,
+  #data-health-banner .font-semibold {
+    font-family: var(--club-serif); font-weight: 600; font-size: 0.98rem;
+    color: var(--club-teal-900) !important; letter-spacing: 0.005em;
+  }
+  #data-health-banner .text-slate-500::before { color: var(--club-brass-deep); }
+
+  /* Freshness pill */
+  .pga-data-status { background: var(--club-linen); border-color: var(--club-stone); color: var(--club-teal-900); }
+  .pga-data-status:hover { border-color: var(--club-brass); background: #FBF7EC; }
+  .pga-data-pop { background: var(--club-teal-900); border-color: rgba(197, 160, 89, 0.55); }
+
+  /* Tables: tabular numerals everywhere, warm header rule */
+  table, table td, table th, .tabular-nums, [class*="font-mono"] { font-variant-numeric: tabular-nums; }
+  .modern-table th { background: var(--club-teal-900); box-shadow: inset 0 -1px 0 rgba(197, 160, 89, 0.45); }
+  .modern-table tbody tr:hover { background: #F7F2E6; }
+
+  /* ---------- Upcoming Preview & Majors: deep-teal clubhouse with brass detailing ---------- */
+#main-section-preview .pv-root, #main-section-majors .pv-root { background: radial-gradient(1200px 500px at 50% -10%, #12393a 0%, #0b1f20 60%, #091a1b 100%); }
+#main-section-preview .pv-title, #main-section-majors .pv-title { font-weight: 600; font-size: 26px; letter-spacing: 0; }
+#main-section-preview .pv-title span, #main-section-majors .pv-title span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--club-brass); font-style: italic; }
+#main-section-preview .pv-head, #main-section-majors .pv-head { padding-bottom: 12px; border-bottom: 1px solid rgba(197, 160, 89, 0.28); }
+#main-section-preview .pv-evname, #main-section-majors .pv-evname { font-weight: 600; font-size: 23px; letter-spacing: 0; }
+#main-section-preview .pv-card, #main-section-majors .pv-card { background: linear-gradient(180deg, #102a2b 0%, #0e2425 100%); border-color: rgba(197, 160, 89, 0.22); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); }
+#main-section-preview .pv-label, #main-section-majors .pv-label { color: #D9BE82; letter-spacing: 0.14em; }
+#main-section-preview .pv-chip, #main-section-majors .pv-chip { background: rgba(255, 255, 255, 0.035); border-color: rgba(197, 160, 89, 0.26); }
+#main-section-preview .pv-pill, #main-section-majors .pv-pill { border-color: rgba(197, 160, 89, 0.22); }
+#main-section-preview .pv-pill.on, #main-section-majors .pv-pill.on { background: linear-gradient(135deg, #1d5a5a, #237374); color: #F6E7C1; border-color: var(--club-brass); box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.5); }
+#main-section-preview .pv-major-btn, #main-section-majors .pv-major-btn { background: linear-gradient(180deg, #112c2d 0%, #0e2425 100%); border-color: rgba(197, 160, 89, 0.24); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+#main-section-preview .pv-major-btn .mn, #main-section-majors .pv-major-btn .mn { font-weight: 600; font-size: 16px; }
+#main-section-preview .pv-major-btn:hover, #main-section-majors .pv-major-btn:hover { border-color: var(--club-brass); }
+#main-section-preview .pv-major-btn.on, #main-section-majors .pv-major-btn.on { border-color: var(--club-brass); background: linear-gradient(135deg, rgba(29, 90, 90, 0.75), rgba(23, 77, 77, 0.35)); box-shadow: 0 0 0 1px var(--club-brass) inset, 0 8px 22px rgba(0, 0, 0, 0.25); }
+#main-section-preview .pv-major-btn.on .mn, #main-section-majors .pv-major-btn.on .mn { color: #F6E7C1; }
+#main-section-preview .pv-badge.projected, #main-section-majors .pv-badge.projected { border-color: rgba(197, 160, 89, 0.7); color: #E6CF98; background: rgba(197, 160, 89, 0.10); }
+#main-section-preview .pv-ks-bar i, #main-section-majors .pv-ks-bar i { background: linear-gradient(90deg, #237374, #47C6C8 70%, #C5A059); }
+#main-section-preview .pv-tablewrap, #main-section-majors .pv-tablewrap { border-color: rgba(197, 160, 89, 0.22); }
+:is(#main-section-preview, #main-section-majors) table.pv-table { font-variant-numeric: tabular-nums; }
+:is(#main-section-preview, #main-section-majors) table.pv-table th { box-shadow: inset 0 -1px 0 rgba(197, 160, 89, 0.4); }
+:is(#main-section-preview, #main-section-majors) table.pv-table th.sorted { color: #E6CF98; }
+#main-section-preview .pv-sum li:first-child .v, #main-section-majors .pv-sum li:first-child .v { color: #E6CF98; }
+#main-section-preview .pv-sum li:first-child .n, #main-section-majors .pv-sum li:first-child .n { color: var(--club-brass); }
+
+  /* ---------- Members-only loader ---------- */
+  #app-loader {
+    background:
+      radial-gradient(900px 600px at 50% 38%, rgba(35, 115, 116, 0.55) 0%, rgba(12, 38, 39, 0) 70%),
+      linear-gradient(180deg, #0C2627 0%, #081c1d 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #app-loader::before {
+    content: ""; position: absolute; inset: 14px; pointer-events: none;
+    border: 1px solid rgba(197, 160, 89, 0.38); border-radius: 6px;
+    box-shadow: inset 0 0 0 5px rgba(12, 38, 39, 0.0), inset 0 0 0 6px rgba(197, 160, 89, 0.10);
+  }
+  .pga-boot-card {
+    position: relative;
+    background: linear-gradient(170deg, #10302f 0%, #0C2627 100%);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 14px;
+    padding: 1.7rem 1.9rem 1.35rem;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(197, 160, 89, 0.08);
+    transition: transform 0.8s ease;
+  }
+  .pga-boot-green { border: 1px solid rgba(197, 160, 89, 0.35); background: linear-gradient(180deg, #143b3b 0%, #0C2627 100%); }
+  .pga-boot-ball { animation-duration: 3.2s; }
+  .pga-boot-flag { animation-duration: 3.2s; }
+  .pga-boot-brand { flex-direction: column; gap: 0.55rem; margin-bottom: 0.5rem; }
+  .pga-boot-brand-text { text-align: center; }
+  .pga-boot-badge, .pga-setup-brand .pga-boot-badge {
+    width: 58px !important; height: 58px !important; border-radius: 50% !important;
+    font-family: var(--club-serif); font-weight: 600 !important; font-size: 1.15rem !important; letter-spacing: 0.03em;
+    color: #F3E3BC !important;
+    background: radial-gradient(circle at 35% 30%, #1d5a5a 0%, #0a2021 75%) !important;
+    border: 1.5px solid var(--club-brass);
+    box-shadow: inset 0 0 0 4px #0C2627, inset 0 0 0 5px rgba(197, 160, 89, 0.55), 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  }
+  .pga-boot-eyebrow {
+    font-size: 0.64rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--club-brass); margin-bottom: 0.2rem;
+  }
+  .pga-boot-title { font-weight: 600; font-size: 1.45rem; color: #FBF7EC; letter-spacing: 0; }
+  .pga-boot-tag { font-size: 0.7rem; color: #b9d6d5; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 0.25rem; }
+  .pga-boot-bar { height: 3px; background: rgba(197, 160, 89, 0.16); }
+  .pga-boot-fill { background: linear-gradient(90deg, #8f6f2e, var(--club-brass), #E6CF98); transition: width 0.6s ease; }
+  .pga-boot-steps li.active::before { border-color: var(--club-brass); border-right-color: transparent; animation-duration: 1.4s; }
+  .pga-boot-steps li.done::before { background: var(--club-brass); color: #0C2627; }
+
+  /* ---------- Members-only 2-step setup wizard ---------- */
+  .pga-setup-overlay { background: rgba(6, 20, 21, 0.78); backdrop-filter: blur(8px); transition: opacity 0.5s ease; }
+  .pga-setup-card {
+    background: linear-gradient(170deg, #10302f 0%, #0C2627 100%);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 14px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(197, 160, 89, 0.08);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pga-setup-card::before { height: 1px; background: linear-gradient(90deg, rgba(197,160,89,0), var(--club-brass), rgba(197,160,89,0)); border-radius: 0; top: 10px; left: 18px; right: 18px; }
+  .pga-setup-brand { letter-spacing: 0.04em; color: #E6CF98; font-family: var(--club-serif); font-weight: 600; font-size: 0.95rem; margin-top: 0.4rem; }
+  .pga-setup-brand .pga-boot-badge { width: 40px !important; height: 40px !important; font-size: 0.85rem !important; }
+  .pga-setup-members {
+    font-family: Inter, sans-serif; font-style: normal; font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--club-brass);
+    border: 1px solid rgba(197, 160, 89, 0.5); border-radius: 999px; padding: 0.15rem 0.5rem; margin-left: 0.35rem; vertical-align: middle;
+  }
+  .pga-setup-card h2 { font-weight: 600; font-size: 1.55rem; letter-spacing: 0; color: #FBF7EC; }
+  .pga-setup-step.on { border-color: var(--club-brass); background: rgba(197, 160, 89, 0.12); color: #F6E7C1; }
+  .pga-setup-step.on i { background: var(--club-brass); color: #0C2627; }
+  .pga-setup-choice { border-color: rgba(197, 160, 89, 0.22); background: rgba(8, 28, 29, 0.6); transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; }
+  .pga-setup-choice:hover, .pga-setup-choice:focus-visible { border-color: var(--club-brass); transform: translateY(-1px); background: rgba(23, 77, 77, 0.5); }
+  .pga-setup-choice.current { border-color: var(--club-brass); box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.45); }
+  .pga-setup-choice b { font-family: var(--club-serif); font-weight: 600; font-size: 1.12rem; letter-spacing: 0; }
+  .pga-setup-bb:hover { border-color: var(--club-brass); }
+
+  @media (max-width: 640px) {
+    .pga-hero-title { font-size: 1.35rem !important; gap: 0.55rem; }
+    .pga-crest { width: 36px; height: 36px; font-size: 0.82rem; }
+    #app-loader::before { inset: 8px; }
+    .pga-boot-title { font-size: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pga-boot-ball, .pga-boot-flag { animation: none; }
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800">
-<div id="app-loader" role="status" aria-live="polite" aria-label="Loading 925 Fantasy Golf Hub">
+<div id="app-loader" role="status" aria-live="polite" aria-label="Loading NineToFive Fantasy Golf Hub">
     <div class="pga-boot-card">
         <div class="pga-boot-green" aria-hidden="true">
             <svg viewBox="0 0 260 92" fill="none">
@@ -1521,7 +1717,7 @@
         <div class="pga-boot-brand">
             <span class="pga-boot-badge">925</span>
             <div class="pga-boot-brand-text">
-                <div class="pga-boot-title">925 Fantasy Golf Hub</div>
+                <div class="pga-boot-eyebrow">Members Only</div><div class="pga-boot-title">NineToFive Fantasy Golf Hub</div>
                 <div class="pga-boot-tag">Model &middot; Betting &middot; DFS &middot; Live</div>
             </div>
         </div>
@@ -1546,7 +1742,7 @@
         <button type="button" class="pga-setup-x" id="pgaSetupClose" aria-label="Skip setup" title="Skip (Esc)">&times;</button>
         <div class="pga-setup-brand">
             <span class="pga-boot-badge" style="width:26px;height:26px;font-size:0.72rem;border-radius:7px;">925</span>
-            <span>925 Sports &middot; PGA Hub</span>
+            <span>NineToFive Fantasy Golf Hub <em class="pga-setup-members">Members Only</em></span>
         </div>
         <div class="pga-setup-steps" id="pgaSetupSteps" aria-label="Setup steps">
             <button type="button" class="pga-setup-step on" data-pga-step="1"><i>1</i>Event</button>
@@ -1566,7 +1762,7 @@
     <header class="bg-white border-b border-slate-200">
         <div class="px-6 py-4 flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">925 Fantasy Golf Hub</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900 pga-hero-title"><span class="pga-crest" aria-hidden="true">925</span><span>NineToFive Fantasy Golf Hub</span></h1>
                 <p class="text-sm text-slate-500 mt-0.5">Professional PGA Tour Analysis Tools</p>
             </div>
 
@@ -33690,7 +33886,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       if (detailTxt) {
         const lines = detailTxt.split(/\r?\n/).slice(0, 3).join(" ");
         const m = lines.match(/Event:[^"]+/i);
-        liveCache.holeDetailMeta = m ? m[0].trim() : "";
+        liveCache.holeDetailMeta = m ? m[0].trim().replace(/\|?\s*Source:\s*[^|"]+/gi, "").replace(/\bESPN\b/gi, "Live Feed").trim() : "";
       }
       liveCache.loaded = true;
 
@@ -34222,7 +34418,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   table.pv-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
   table.pv-table th { position: sticky; top: 0; z-index: 2; background: #0f2426; color: #9fdcdd; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 9px 8px; text-align: right; cursor: pointer; white-space: nowrap; border-bottom: 1px solid #235153; user-select: none; }
   table.pv-table th.l, table.pv-table td.l { text-align: left; }
-  table.pv-table th.sorted { color: #00D2AA; }
+  :is(#main-section-preview, #main-section-majors) table.pv-table th.sorted { color: #00D2AA; }
   table.pv-table td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #15302f; white-space: nowrap; color: #e2e8f0; }
   table.pv-table tbody tr:nth-child(even) td { background: rgba(255,255,255,.015); }
   table.pv-table tbody tr:hover td { background: rgba(71,198,200,.08); }
@@ -34405,7 +34601,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     var body = document.getElementById(kind === "upcoming" ? "pv-upcoming-body" : "pv-majors-body");
     if (!data[kind] && body) body.innerHTML = '<div class="pv-msg">Loading ' + (kind === "majors" ? "Majors" : "Upcoming Event") + ' preview…</div>';
     load(kind).then(function () { render(kind); }).catch(function (e) {
-      if (body) body.innerHTML = '<div class="pv-msg">Preview data is not available yet (' + esc(e.message) + '). It refreshes automatically with the Data Golf updates.</div>';
+      if (body) body.innerHTML = '<div class="pv-msg">Preview data is not available yet (' + esc(e.message) + '). It refreshes automatically with the scheduled data updates.</div>';
     });
   }
   function hookNav() {
@@ -34516,7 +34712,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     var ev = evs[st.idx];
     var html = "";
     html += '<div class="pv-head"><div><div class="pv-title">Upcoming Event <span>Preview</span></div><div class="pv-sub">Pick an upcoming event to see which golfers fit the course best, using the 925 Cheat Sheet ingredients: course key stats, course history and recent form.' +
-      (d.schedule_source === "pre_tournament_preview" ? " Off-season: events come from the 925 pre-tournament preview schedule until Data Golf publishes next season." : "") + "</div></div>" +
+      (d.schedule_source === "pre_tournament_preview" ? " Off-season: events come from the 925 pre-tournament preview schedule until the official next-season schedule is published." : "") + "</div></div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="pv-select" id="pv-event-select" aria-label="Upcoming event">' +
       evs.map(function (e, i) { return '<option value="' + i + '"' + (i === st.idx ? " selected" : "") + ">" + esc(e.event_name) + " · " + esc(fmtDate(e.start_date)) + "</option>"; }).join("") +
       "</select></div></div>";
@@ -34526,7 +34722,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     html += '<div class="pv-profile"><div class="pv-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="pv-evname">' + esc(ev.event_name) + "</div>" +
       '<div class="pv-meta">' + esc(courseText(ev.course)) + (ev.location ? " · " + esc(ev.location) : "") + " · " + esc(dateRange(ev.start_date, ev.end_date)) + "</div></div><div>" + fieldBadge(ev) + "</div></div>" +
       '<div class="pv-chips">' + profileChips(ev.course_profile) + "</div>" +
-      (ev.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (ev.golfers || []).length + " golfers by Data Golf ranking.</div>") + "</div>" +
+      (ev.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (ev.golfers || []).length + " golfers by 925 Model ranking.</div>") + "</div>" +
       '<div class="pv-card"><div class="pv-label">Course Key Stats &amp; Weights</div>' + keyStatBars(ev.key_stats) + "</div></div>";
     var gs = ev.golfers || [];
     html += '<div class="pv-sum">' +
@@ -34541,7 +34737,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     html += '<div class="pv-toolbar"><input class="pv-search" id="pv-upcoming-search" type="search" placeholder="Search golfer…" value="' + esc(st.q) + '" aria-label="Search golfer">' +
       '<span class="pv-count">' + rows.length + " of " + gs.length + " golfers · click a column to sort</span></div>";
     html += '<div class="pv-tablewrap"><table class="pv-table"><thead><tr>' +
-      '<th class="l">#</th>' + th("upcoming", "name", "Golfer", "l") + th("upcoming", "dg_rank", "DG Rank") + th("upcoming", "fit_score", "925 Fit", "", "0-100 Cheat Sheet-style composite") +
+      '<th class="l">#</th>' + th("upcoming", "name", "Golfer", "l") + th("upcoming", "dg_rank", "Model Rank") + th("upcoming", "fit_score", "925 Fit", "", "0-100 Cheat Sheet-style composite") +
       th("upcoming", "stat_fit_score", "Key Stat Fit") +
       th("upcoming", "ch_starts", "CH Starts", "", "Starts at this course/event") + th("upcoming", "ch_avg", "CH Avg Fin") + th("upcoming", "ch_best", "CH Best") +
       th("upcoming", "ch_cuts", "CH Cuts Made") + th("upcoming", "ch_sg", "CH Avg SG") +
@@ -34561,7 +34757,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     });
     if (!rows.length) html += '<tr><td colspan="20" class="pv-msg">No golfers match "' + esc(st.q) + '"</td></tr>';
     html += "</tbody></table></div>";
-    html += '<div class="pv-note">925 Fit Score blends Data Golf skill (' + Math.round((d.fit_weights || {}).skill * 100 || 35) + "%), course key-stat fit, course history and recent form (last 7 starts), each scored as a percentile. CH = course history. Updated " + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
+    html += '<div class="pv-note">925 Fit Score blends 925 Model skill (' + Math.round((d.fit_weights || {}).skill * 100 || 35) + "%), course key-stat fit, course history and recent form (last 7 starts), each scored as a percentile. CH = course history. Updated " + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
     body.innerHTML = html;
     bindCommon("upcoming", body);
     var sel = document.getElementById("pv-event-select");
@@ -34608,7 +34804,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       '<div class="pv-meta">' + esc(courseText(m.course)) + (m.location ? " · " + esc(m.location) : "") + "</div></div><div>" + fieldBadge(m) + "</div></div>" +
       '<div class="pv-chips">' + profileChips(m.course_profile) + "</div>" +
       ((m.past_editions || []).length ? '<div class="pv-note">Recent editions: ' + m.past_editions.slice(0, 6).map(function (e) { return esc(e.year) + " " + esc(e.course); }).join(" · ") + "</div>" : "") +
-      (m.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (m.golfers || []).length + " golfers by Data Golf ranking.</div>") + "</div>" +
+      (m.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (m.golfers || []).length + " golfers by 925 Model ranking.</div>") + "</div>" +
       '<div class="pv-card"><div class="pv-label">' + esc(m.name) + ' Key Stat Profile</div>' + keyStatBars(m.key_stats) +
       ((m.cheat_sheet_key_stats || []).length ? '<div class="pv-note">Cheat Sheet key stats: ' + m.cheat_sheet_key_stats.map(esc).join(" · ") + "</div>" : "") + "</div></div>";
     var gs = m.golfers || [];
@@ -34625,7 +34821,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     html += '<div class="pv-toolbar"><input class="pv-search" id="pv-majors-search" type="search" placeholder="Search golfer…" value="' + esc(st.q) + '" aria-label="Search golfer">' +
       '<span class="pv-count">' + rows.length + " of " + gs.length + " golfers · click a column to sort</span></div>";
     html += '<div class="pv-tablewrap"><table class="pv-table"><thead><tr>' +
-      '<th class="l">#</th>' + th("majors", "name", "Golfer", "l") + th("majors", "dg_rank", "DG Rank") + th("majors", "fit_score", "925 Fit") +
+      '<th class="l">#</th>' + th("majors", "name", "Golfer", "l") + th("majors", "dg_rank", "Model Rank") + th("majors", "fit_score", "925 Fit") +
       th("majors", "mh_starts", "Major Starts", "", "Starts in this Major") + th("majors", "mh_avg", "Major Avg Fin") + th("majors", "mh_best", "Major Best") + th("majors", "mh_t10", "Major Top 10s") + th("majors", "mh_sg", "Major Avg SG") +
       th("majors", "vh_starts", "Venue Starts", "", "Starts at the upcoming venue") + th("majors", "vh_avg", "Venue Avg Fin") +
       th("majors", "ah_starts", "All Majors Starts") + th("majors", "ah_t10", "All Majors Top 10s") + th("majors", "ah_avg", "All Majors Avg Fin") + th("majors", "ah_sg", "All Majors Avg SG") +
@@ -34646,7 +34842,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     });
     if (!rows.length) html += '<tr><td colspan="24" class="pv-msg">No golfers match "' + esc(st.q) + '"</td></tr>';
     html += "</tbody></table></div>";
-    html += '<div class="pv-note">925 Fit Score blends Data Golf skill, the Major key-stat fit, history at this Major, history across all four Majors and recent form (last 7 starts). Updated ' + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
+    html += '<div class="pv-note">925 Fit Score blends 925 Model skill, the Major key-stat fit, history at this Major, history across all four Majors and recent form (last 7 starts). Updated ' + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
     body.innerHTML = html;
     bindCommon("majors", body);
     body.querySelectorAll("[data-pv-major]").forEach(function (b) {
@@ -34685,5 +34881,6 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   window.pgaPreviewOpen = openTab;
 })();
 </script>
+
 </body>
 </html>
