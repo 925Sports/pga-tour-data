@@ -298,9 +298,44 @@ class TestPreviewOffseasonWeather(unittest.TestCase):
             gptp.fetch_weather_summary = orig
 
 
+    def test_stale_offseason_forecast_is_cleared_but_notes_kept(self):
+        today = date(2026, 12, 26)
+        stale = "7-day forecast: highs 43-69F, lows 29-52F, max wind 15 mph, total rain 0.94 in."
+
+        def mk(finish, weather, details):
+            r = [""] * len(gptp.PREVIEW_HEADERS)
+            r[0], r[24], r[25] = finish, weather, details
+            return r
+
+        finished = mk("10/11/2026", "FAIR", stale)
+        far_out = mk("1/24/2027", "GOOD", stale)
+        noted = mk("10/11/2026", "GOOD", "FALL CONDITIONS IN VIRGINIA - MILD TEMPS.")
+        in_window = mk("12/27/2026", "POOR", stale)
+        rows = [finished, far_out, noted, in_window]
+        cleared = gptp.clear_stale_forecast_weather(rows, today)
+        self.assertEqual(cleared, 2)
+        self.assertEqual((finished[24], finished[25]), ("", ""))
+        self.assertEqual((far_out[24], far_out[25]), ("", ""))
+        self.assertEqual((noted[24], noted[25]), ("GOOD", "FALL CONDITIONS IN VIRGINIA - MILD TEMPS."))
+        self.assertEqual((in_window[24], in_window[25]), ("POOR", stale))
+
+        # Upsert of a finished off-season event no longer preserves the stale forecast.
+        meta = gptp.load_course_metadata()
+        orig = gptp.fetch_weather_summary
+        gptp.fetch_weather_summary = lambda lat, lon: (_ for _ in ()).throw(AssertionError("Open-Meteo should be skipped"))
+        try:
+            row = gptp.build_preview_row("kft", self._event("2026-10-08"), meta, today=today)
+        finally:
+            gptp.fetch_weather_summary = orig
+        prior = list(row)
+        prior[24], prior[25] = "FAIR", stale
+        merged = gptp.upsert_preview_row([prior], row)
+        gptp.clear_stale_forecast_weather(merged, today)
+        self.assertEqual((merged[0][24], merged[0][25]), ("", ""))
+
+
 if __name__ == "__main__":
     unittest.main()
-
 
 class FakeDGClient:
     """Records calls and serves canned CSV rows keyed by (path, event_id)."""

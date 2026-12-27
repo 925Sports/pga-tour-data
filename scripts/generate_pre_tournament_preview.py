@@ -522,6 +522,28 @@ def build_preview_row(
     return row
 
 
+FORECAST_DETAILS_PREFIX = "7-day forecast:"
+
+
+def clear_stale_forecast_weather(rows: list[list[str]], today: date) -> int:
+    """Blank WEATHER / WEATHER DETAILS on rows outside the live forecast window whose
+    WEATHER DETAILS is an auto-generated "7-day forecast:" string (left over from when the
+    event was inside the window). Hand-written weather notes are preserved."""
+    cleared = 0
+    for r in rows:
+        if len(r) <= 25:
+            continue
+        details = (r[25] or "").strip()
+        if not details.startswith(FORECAST_DETAILS_PREFIX):
+            continue
+        if forecast_window_applies(parse_finish_date(r[0]), today):
+            continue
+        r[24] = ""
+        r[25] = ""
+        cleared += 1
+    return cleared
+
+
 def upsert_preview_row(existing_rows: list[list[str]], new_row: list[str]) -> list[list[str]]:
     """Upsert new_row by (SEASON, normalized TOURNAMENT), placing latest event at top."""
     new_season = new_row[1].strip()
@@ -585,6 +607,9 @@ def sync_tour_preview(
 
     new_row = build_preview_row(tour, upcoming, meta_records, today=today)
     updated_rows = upsert_preview_row(existing_rows, new_row)
+    stale = clear_stale_forecast_weather(updated_rows, today)
+    if stale:
+        print(f"[preview:{tour}] Cleared {stale} stale off-season 7-day forecast weather value(s)")
     write_csv_atomic(out_path, PREVIEW_HEADERS, updated_rows)
     print(
         f"[preview:{tour}] Wrote {out_path.name} ({len(updated_rows)} rows; "

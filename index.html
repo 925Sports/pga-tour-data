@@ -5265,7 +5265,43 @@ function switchFantasySubTab(sub) {
         }
     }
 
-    async function loadPreTournamentPreview(force) {
+    // Speed: pre_tournament_preview.csv is fetched once per event scope + live event/course.
+    // Concurrent callers share the in-flight request, and a completed load (even one that found
+    // no matching row / whose row was ignored) is remembered, so buildCheatSheet() /
+    // buildSpecialist() can no longer re-fetch it in a rebuild loop. The load itself still
+    // applies the preview row exactly as before.
+    const _previewLoadDone = new Map();      // scope key -> Promise settled after the load finished
+    const _previewLoadInflight = new Map();  // scope key -> Promise of the running load
+    function previewLoadScopeKey() {
+        let ev = "", crs = "";
+        try {
+            const liveId = (typeof hubLiveWeekIdentity === "function") ? hubLiveWeekIdentity() : { event: "", course: "" };
+            ev = liveId.event || (allPlayers[0] && allPlayers[0].event_name) || "";
+            crs = liveId.course || (allPlayers[0] && allPlayers[0].course_name) || currentCourseName || "";
+        } catch (e) {}
+        return String(window._eventScope || "current") + "||" + String(ev || "").toLowerCase().trim() + "||" + String(crs || "").toLowerCase().trim();
+    }
+    function loadPreTournamentPreview(force) {
+        if (force) return loadPreTournamentPreviewUncached(force);
+        const key = previewLoadScopeKey();
+        if (_previewLoadDone.has(key)) return _previewLoadDone.get(key);
+        if (_previewLoadInflight.has(key)) return _previewLoadInflight.get(key);
+        window._previewLoadOk = false;
+        const p = Promise.resolve()
+            .then(() => loadPreTournamentPreviewUncached(false))
+            .catch((e) => { window._previewLoadOk = false; console.warn("pre tournament preview", e); return null; })
+            .then((row) => {
+                _previewLoadInflight.delete(key);
+                // Remember completion even when no row matched the live event.
+                // A failed download is not remembered, so a later caller can retry.
+                if (window._previewLoadOk) _previewLoadDone.set(key, Promise.resolve(row));
+                return row;
+            });
+        _previewLoadInflight.set(key, p);
+        return p;
+    }
+
+    async function loadPreTournamentPreviewUncached(force) {
         const tryUrl = (url) => fetch(url, { cache: force ? "no-store" : "default" })
             .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); });
         try {
@@ -5316,9 +5352,11 @@ function switchFantasySubTab(sub) {
             if (row) applyPreviewRow(row);
             else console.log("[hub] no matching pre_tournament_preview row for", ev || crs);
             try { hubSyncWeatherToCourse(); } catch (e) {}
+            window._previewLoadOk = true;
             return row;
         } catch (e) {
             console.warn("pre tournament preview", e);
+            window._previewLoadOk = false;
             return null;
         }
     }
@@ -10550,17 +10588,26 @@ function runCustomModel() {
         try { indexPropsSpecialistBoard(window.propsSpecialistBoard); } catch (e) {}
         try { _propSpecCache = { sig: "", players: new Map(), fieldAvgs: null }; } catch (e) {}
         // Point log loader at scoped file (clear cache so next load is correct pack)
-        window._scopedLogsUrl = pack.logsUrl || eventDataUrl("field_player_logs.csv", scope);
-        try {
-            if (typeof _csvCache !== "undefined" && _csvCache && typeof _csvCache.delete === "function") {
-                // delete any prior logs cache keys
-                [..._csvCache.keys()].forEach(k => {
-                    if (/field_player_logs/i.test(k)) _csvCache.delete(k);
-                });
-            }
-        } catch (e) {}
-        window._logsLoadPromise = null;
-        window._logsLoaded = false;
+        const nextLogsUrl = pack.logsUrl || eventDataUrl("field_player_logs.csv", scope);
+        const prevLogsUrl = window._scopedLogsUrl || `${DATA_BASE}/field_player_logs.csv`;
+        window._scopedLogsUrl = nextLogsUrl;
+        // Speed: re-applying the same history file (boot applies the current pack after the
+        // logs download may already have started) must not drop the cached/in-flight download.
+        // Only a real change of scoped logs file resets it, so switching scopes still loads
+        // the other scope's logs when they live in a different file.
+        const sameLogsFile = String(nextLogsUrl) === String(prevLogsUrl);
+        if (!sameLogsFile) {
+            try {
+                if (typeof _csvCache !== "undefined" && _csvCache && typeof _csvCache.delete === "function") {
+                    // delete any prior logs cache keys
+                    [..._csvCache.keys()].forEach(k => {
+                        if (/field_player_logs/i.test(k)) _csvCache.delete(k);
+                    });
+                }
+            } catch (e) {}
+            window._logsLoadPromise = null;
+            window._logsLoaded = false;
+        }
 
         // Update labels
         try {
@@ -10657,6 +10704,18 @@ function runCustomModel() {
     }
 
     function hubNormEventName(s) {
+        if (typeof s === "string" || s == null) {
+            const mk = s == null ? "" : s;
+            const hit = _hubNormEventMemo.get(mk);
+            if (hit !== undefined) return hit;
+            const out = hubNormEventNameUncached(s);
+            if (_hubNormEventMemo.size >= _MEMO_LIMIT) _hubNormEventMemo.clear();
+            _hubNormEventMemo.set(mk, out);
+            return out;
+        }
+        return hubNormEventNameUncached(s);
+    }
+    function hubNormEventNameUncached(s) {
         return String(s || "").toLowerCase()
             .replace(/presented by.*$/i, "")
             .replace(/(the|championship|classic|open|invitational|tournament|mortgage)/g, " ")
@@ -11576,8 +11635,13 @@ function setEventScope(scope) {
             // It loads on-demand the first time Course History / Course Stats /
             // Specialist / Custom Model / Props detail / player popup needs it.
             playerLogs = playerLogs || [];
-            _logsLoading = false;
-            _logsLoadPromise = null;
+            // Speed: if the history download already started (e.g. after the preview load),
+            // keep its in-flight promise so the next caller reuses it instead of
+            // downloading + parsing field_player_logs.csv a second time.
+            if (!_logsLoadPromise && !(playerLogs && playerLogs.length)) {
+                _logsLoading = false;
+                _logsLoadPromise = null;
+            }
 
             // Default landing: Fantasy Golf → Cheat Sheet, sorted by salary
             try {
@@ -20150,7 +20214,24 @@ el.innerHTML = `
     }
 
     /** Strip accents/diacritics (Åberg → Aberg, José → Jose, mojibake Ã…berg → Aberg). */
+    // Speed: bounded memo caches for pure string normalizers (same inputs → same outputs).
+    const _stripDiacriticsMemo = new Map();
+    const _nameTokensMemo = new Map();
+    const _hubNormEventMemo = new Map();
+    const _MEMO_LIMIT = 20000;
     function stripDiacritics(s) {
+        if (typeof s === "string" || s == null) {
+            const mk = s == null ? "" : s;
+            const hit = _stripDiacriticsMemo.get(mk);
+            if (hit !== undefined) return hit;
+            const out = stripDiacriticsUncached(s);
+            if (_stripDiacriticsMemo.size >= _MEMO_LIMIT) _stripDiacriticsMemo.clear();
+            _stripDiacriticsMemo.set(mk, out);
+            return out;
+        }
+        return stripDiacriticsUncached(s);
+    }
+    function stripDiacriticsUncached(s) {
         let t = String(s || "");
         if (!t) return "";
         // UTF-8 sequences mis-decoded as Latin-1 / Windows-1252
@@ -20227,6 +20308,19 @@ el.innerHTML = `
 
     /** Tokenize a player name for matching (order: first … last). */
     function nameTokens(n) {
+        // Cached; always return a fresh copy so callers can mutate the array safely.
+        if (typeof n === "string" || n == null) {
+            const mk = n == null ? "" : n;
+            const hit = _nameTokensMemo.get(mk);
+            if (hit !== undefined) return hit.slice();
+            const out = nameTokensUncached(n);
+            if (_nameTokensMemo.size >= _MEMO_LIMIT) _nameTokensMemo.clear();
+            _nameTokensMemo.set(mk, out);
+            return out.slice();
+        }
+        return nameTokensUncached(n);
+    }
+    function nameTokensUncached(n) {
         let s = stripDiacritics(String(n || "").trim().toLowerCase());
         if (!s) return [];
         // "Last, First" / "Last, First M."
@@ -21964,7 +22058,28 @@ function renderOwnershipLeverage() {
         return m ? parseInt(m[1], 10) : null;
     }
     /** Event aggregation key — MUST include year so empty event_completed does not collapse seasons. */
+    const _logEventKeyMemo = (typeof WeakMap === "function") ? new WeakMap() : null;
     function logEventKey(r, includePlayer) {
+        if (!_logEventKeyMemo || !r || typeof r !== "object") return logEventKeyUncached(r, includePlayer);
+        const sig = [
+            r.player_name || r.name_adjusted || "",
+            r.event_name || "",
+            r.year != null ? String(r.year) : "",
+            r.event_completed || "",
+            r.date || "",
+            r.Date || "",
+            r.event_id || ""
+        ].join("\u0001");
+        let ent = _logEventKeyMemo.get(r);
+        if (!ent || ent.sig !== sig) {
+            ent = { sig, plain: logEventKeyUncached(r, false), withPlayer: null };
+            _logEventKeyMemo.set(r, ent);
+        }
+        if (!includePlayer) return ent.plain;
+        if (ent.withPlayer == null) ent.withPlayer = logEventKeyUncached(r, true);
+        return ent.withPlayer;
+    }
+    function logEventKeyUncached(r, includePlayer) {
         const y = logEventYear(r);
         const parts = [
             includePlayer ? (r.player_name || r.name_adjusted || "") : "",
@@ -22170,7 +22285,7 @@ function renderOwnershipLeverage() {
         }
         const safeSrc = String(src).replace(/[<>"]/g, "");
         return `<div class="cs-shot flex-shrink-0" style="width:${size}px;height:${size}px">
-            <img src="${safeSrc}" alt="" width="${size}" height="${size}" class="rounded-full object-cover bg-slate-100"
+            <img src="${safeSrc}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" class="rounded-full object-cover bg-slate-100"
                  style="width:${size}px;height:${size}px;display:block"
                  onerror="this.style.display='none';var f=this.nextElementSibling;if(f){f.style.display='flex';}"/>
             ${fallback}
