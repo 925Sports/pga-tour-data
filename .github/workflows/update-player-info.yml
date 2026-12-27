@@ -1,0 +1,59 @@
+name: Update Player Info & Local Ties
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Also fill blank cells on existing player_info rows (never changes non-blank cells)"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # Mondays 8:30 AM CST (14:30 UTC), after the weekend season-log updates land.
+    - cron: "30 14 * * 1"
+
+# All pga-tour-data workflows push to main; run them one at a time so they
+# can't race each other. A run already in progress finishes; newer runs wait.
+concurrency:
+  group: pga-tour-data-main
+  cancel-in-progress: false
+
+jobs:
+  update-player-info:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Append missing golfers to player_info.csv and player_ties.csv
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+          INPUT_BACKFILL: ${{ github.event.inputs.backfill }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ "${INPUT_BACKFILL:-false}" = "true" ]; then
+            ARGS+=(--backfill)
+          fi
+          python scripts/update_player_info.py "${ARGS[@]}"
+
+      - name: Refresh data/freshness.json
+        run: python scripts/update_freshness.py
+
+      - name: Commit & push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/player_info.csv data/player_ties.csv data/freshness.json
+          git add data/geocode_cache.json data/player_bio_cache.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No player info / ties changes"
+            exit 0
+          fi
+          git commit -m "Auto-update player_info.csv and player_ties.csv"
+          bash scripts/safe_push.sh data/player_info.csv data/player_ties.csv data/freshness.json data/geocode_cache.json data/player_bio_cache.json
