@@ -4,5 +4,22 @@
   "trait_sig": "",
   "traits": [],
   "field_avgs": {},
-  "window": 24
+  "window": 24,
+  "context": {
+    "course_name": "Albany GC",
+    "event_name": "Hero World Challenge",
+    "course_constraints": [],
+    "course_constraints_source": "none",
+    "weather_status": "neutral / no live forecast",
+    "weather_summary": "neutral / no live forecast (forecast is for 'PGA Tour Q-School', not Hero World Challenge)",
+    "weather_day": null,
+    "weather_round": null,
+    "weather_windows": {},
+    "weather_env_adj": {},
+    "model": {
+      "course": "field-relative golfer split on rounds matching each active constraint vs golfer baseline; shrink n/(n+30); capped",
+      "weather": "wind/gust/rain/cold scoring-environment delta for the day/wave + severity-weighted tough-conditions golfer split (shrink n/(n+40))",
+      "units": "birdies_plus/bogeys/pars counts; strokes = score-to-par delta; fw/gir holes; fantasy DK pts; sg strokes"
+    }
+  }
 }
