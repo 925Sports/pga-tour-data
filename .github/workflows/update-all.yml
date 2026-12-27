@@ -28,14 +28,15 @@ jobs:
       - name: Install dependencies
         run: pip install pandas numpy requests
 
-      - name: Upcoming field
-        run: |
-          bash scripts/download_csv.sh             "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYFnwmt5yHygXP28HHRrg47ARQgV0IKm3wnaxoIz8MnGJH_mcIj6HUY96tbl1j7vD2r8JRDgR1wVxD/pub?gid=2136420689&single=true&output=csv"             data/upcoming_field.csv event_name
-
       - name: Data Golf API sync (schedule, field, predictions, odds)
         env:
           DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
         run: python scripts/sync_datagolf.py
+
+      - name: Upcoming field (from Data Golf field-updates)
+        env:
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+        run: python scripts/generate_upcoming_field.py --from-api
 
       - name: Recent form and field logs
         run: |
@@ -50,8 +51,8 @@ jobs:
           DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
         run: |
           python scripts/fetch_dk_salaries.py
+          python scripts/sync_datagolf.py --endpoints outrights,dfs_projections --no-enrich-betting-odds
           python scripts/generate_slate_data.py
-          python scripts/sync_datagolf.py --endpoints outrights
 
       - name: Weather (Open-Meteo direct, Sheet fallback)
         run: python scripts/generate_weather.py
