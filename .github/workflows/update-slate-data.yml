@@ -34,9 +34,13 @@ jobs:
         env:
           DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
         run: |
+          # Live DraftKings draftables (drafttable.csv) when DK has a slate posted.
           python scripts/fetch_dk_salaries.py
+          # Refresh Data Golf DFS projections + outrights BEFORE building the slate.
+          python scripts/sync_datagolf.py --endpoints outrights,dfs_projections --no-enrich-betting-odds
+          # dk_salaries / betting_odds / fantasy_points from Data Golf;
+          # props from 925Sports/pga-props-data. Empty feeds keep existing files.
           python scripts/generate_slate_data.py
-          python scripts/sync_datagolf.py --endpoints outrights,dfs_projections
 
       - name: Freshness manifest
         run: python scripts/update_freshness.py
