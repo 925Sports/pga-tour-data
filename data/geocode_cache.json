@@ -1,0 +1,653 @@
+{
+ "adelaide south australia": {
+  "checked": "2026-12-27",
+  "display": "Adelaide, South Australia, Australia",
+  "lat": -34.9281805,
+  "lon": 138.5999312,
+  "source": "nominatim"
+ },
+ "aichi prefecture japan": {
+  "checked": "2026-12-27",
+  "display": "愛知県, 日本",
+  "lat": 34.9991645,
+  "lon": 137.254574,
+  "source": "nominatim"
+ },
+ "ann arbor michigan": {
+  "checked": "2026-12-27",
+  "display": "Ann Arbor, Washtenaw County, Michigan, United States",
+  "lat": 42.2813722,
+  "lon": -83.7484616,
+  "source": "nominatim"
+ },
+ "atmore alabama": {
+  "checked": "2026-12-27",
+  "display": "Atmore, Escambia County, Alabama, United States",
+  "lat": 31.0237921,
+  "lon": -87.4938708,
+  "source": "nominatim"
+ },
+ "aurora colorado": {
+  "checked": "2026-12-27",
+  "display": "Aurora, Adams County, Colorado, United States",
+  "lat": 39.7401441,
+  "lon": -104.8733376,
+  "source": "nominatim"
+ },
+ "bagdad florida": {
+  "checked": "2026-12-27",
+  "display": "Bagdad, Santa Rosa County, Florida, 32530, United States",
+  "lat": 30.58915,
+  "lon": -87.0364763,
+  "source": "nominatim"
+ },
+ "beaumont texas": {
+  "checked": "2026-12-27",
+  "display": "Beaumont, Jefferson County, Texas, United States",
+  "lat": 30.0829344,
+  "lon": -94.0984277,
+  "source": "nominatim"
+ },
+ "bergen netherlands": {
+  "checked": "2026-12-27",
+  "display": "Bergen, Noord-Holland, Nederland",
+  "lat": 52.666155,
+  "lon": 4.6806595,
+  "source": "nominatim"
+ },
+ "biella italy": {
+  "checked": "2026-12-27",
+  "display": "Biella, Piemonte, Italia",
+  "lat": 45.5669538,
+  "lon": 8.086912,
+  "source": "nominatim"
+ },
+ "buenos aires argentina": {
+  "checked": "2026-12-27",
+  "display": "Buenos Aires, Comuna 1, Ciudad Autónoma de Buenos Aires, Argentina",
+  "lat": -34.6095579,
+  "lon": -58.3887904,
+  "source": "nominatim"
+ },
+ "burton upon trent england": {
+  "checked": "2026-12-27",
+  "display": "Burton upon Trent, East Staffordshire, Staffordshire, England, DE14 1JG, United Kingdom",
+  "lat": 52.802742,
+  "lon": -1.629917,
+  "source": "nominatim"
+ },
+ "campbellsville kentucky": {
+  "checked": "2026-12-27",
+  "display": "Campbellsville, Taylor County, Kentucky, 42718, United States",
+  "lat": 37.3433974,
+  "lon": -85.3419069,
+  "source": "nominatim"
+ },
+ "castellon de la plana spain": {
+  "checked": "2026-12-27",
+  "display": "Castelló de la Plana / Castellón de la Plana, la Plana Alta, Castelló / Castellón, Comunitat Valenciana, España",
+  "lat": 39.9860347,
+  "lon": -0.0377354,
+  "source": "nominatim"
+ },
+ "champaign county illinois": {
+  "checked": "2026-12-27",
+  "display": "Champaign County, Illinois, United States",
+  "lat": 40.1346857,
+  "lon": -88.1975558,
+  "source": "nominatim"
+ },
+ "champaign illinois": {
+  "checked": "2026-12-27",
+  "display": "Champaign, Champaign County, Illinois, United States",
+  "lat": 40.1164841,
+  "lon": -88.2430932,
+  "source": "nominatim"
+ },
+ "cheltenham england": {
+  "checked": "2026-12-27",
+  "display": "Cheltenham, Gloucestershire, England, GL52 2RX, United Kingdom",
+  "lat": 51.8995685,
+  "lon": -2.0711559,
+  "source": "nominatim"
+ },
+ "cherry hills village colorado": {
+  "checked": "2026-12-27",
+  "display": "Cherry Hills Village, Arapahoe County, Colorado, 80113, United States",
+  "lat": 39.6416544,
+  "lon": -104.959425,
+  "source": "nominatim"
+ },
+ "chicago illinois": {
+  "checked": "2026-12-27",
+  "display": "Chicago, South Chicago Township, Cook County, Illinois, United States",
+  "lat": 41.8755616,
+  "lon": -87.6244212,
+  "source": "nominatim"
+ },
+ "clearwater florida": {
+  "checked": "2026-12-27",
+  "display": "Clearwater, Pinellas County, Florida, United States",
+  "lat": 27.9658533,
+  "lon": -82.8001026,
+  "source": "nominatim"
+ },
+ "cleveland ohio": {
+  "checked": "2026-12-27",
+  "display": "Cleveland, Cuyahoga County, Ohio, United States",
+  "lat": 41.4996574,
+  "lon": -81.6936772,
+  "source": "nominatim"
+ },
+ "coral springs florida": {
+  "checked": "2026-12-27",
+  "display": "Coral Springs, Broward County, Florida, United States",
+  "lat": 26.271192,
+  "lon": -80.2706044,
+  "source": "nominatim"
+ },
+ "cypress california": {
+  "checked": "2026-12-27",
+  "display": "Cypress, Orange County, California, 90630, United States",
+  "lat": 33.8248235,
+  "lon": -118.0399368,
+  "source": "nominatim"
+ },
+ "dickson tennessee": {
+  "checked": "2026-12-27",
+  "display": "Dickson County, Middle Tennessee, Tennessee, United States",
+  "lat": 36.1459327,
+  "lon": -87.3480592,
+  "source": "nominatim"
+ },
+ "dungannon northern ireland": {
+  "checked": "2026-12-27",
+  "display": "Dungannon, Mid-Ulster District, County Tyrone, Northern Ireland / Tuaisceart Éireann, BT70 1AR, United Kingdom",
+  "lat": 54.5039088,
+  "lon": -6.7703622,
+  "source": "nominatim"
+ },
+ "falsterbo sweden": {
+  "checked": "2026-12-27",
+  "display": "Falsterbo, Skanör med Falsterbo, Vellinge kommun, Skåne län, 239 41, Sverige",
+  "lat": 55.39609,
+  "lon": 12.8371665,
+  "source": "nominatim"
+ },
+ "ferntree gully australia": {
+  "checked": "2026-12-27",
+  "display": "Ferntree Gully, Station Street, Ferntree Gully, Melbourne, Victoria, 3156, Australia",
+  "lat": -37.8815825,
+  "lon": 145.2951466,
+  "source": "nominatim"
+ },
+ "fife scotland": {
+  "checked": "2026-12-27",
+  "display": "Fife, Alba / Scotland, United Kingdom",
+  "lat": 56.3333331,
+  "lon": -3.0000001,
+  "source": "nominatim"
+ },
+ "fiskebackskil sweden": {
+  "checked": "2026-12-27",
+  "display": "Fiskebäckskil, Lysekils kommun, Västra Götalands län, 451 78, Sverige",
+  "lat": 58.2456466,
+  "lon": 11.4566294,
+  "source": "nominatim"
+ },
+ "france": {
+  "checked": "2026-12-27",
+  "display": "France",
+  "lat": 46.603354,
+  "lon": 1.8883335,
+  "source": "nominatim"
+ },
+ "fuengirola spain": {
+  "checked": "2026-12-27",
+  "display": "Fuengirola, Costa del Sol Occidental, Málaga, Andalucía, 29640, España",
+  "lat": 36.5388398,
+  "lon": -4.6233974,
+  "source": "nominatim"
+ },
+ "gig harbor washington": {
+  "checked": "2026-12-27",
+  "display": "Gig Harbor, Pierce County, Washington, United States",
+  "lat": 47.3259697,
+  "lon": -122.5878659,
+  "source": "nominatim"
+ },
+ "greenville north carolina": {
+  "checked": "2026-12-27",
+  "display": "Greenville, Pitt County, North Carolina, United States",
+  "lat": 35.613224,
+  "lon": -77.3724593,
+  "source": "nominatim"
+ },
+ "grove city ohio": {
+  "checked": "2026-12-27",
+  "display": "Grove City, Jackson Township, Franklin County, Ohio, 43123, United States",
+  "lat": 39.8814519,
+  "lon": -83.0929645,
+  "source": "nominatim"
+ },
+ "hemel hempstead england": {
+  "checked": "2026-12-27",
+  "display": "Hemel Hempstead, Dacorum, Hertfordshire, England, HP1 1BA, United Kingdom",
+  "lat": 51.7511784,
+  "lon": -0.472528,
+  "source": "nominatim"
+ },
+ "hitchin england": {
+  "checked": "2026-12-27",
+  "display": "Hitchin, North Hertfordshire, Hertfordshire, England, SG5 1HP, United Kingdom",
+  "lat": 51.9486943,
+  "lon": -0.2779124,
+  "source": "nominatim"
+ },
+ "holesov czech republic": {
+  "checked": "2026-12-27",
+  "display": "Holešov, okres Kroměříž, Zlínský kraj, Česko",
+  "lat": 49.333718,
+  "lon": 17.5786751,
+  "source": "nominatim"
+ },
+ "hondarribia spain": {
+  "checked": "2026-12-27",
+  "display": "Hondarribia, Gipuzkoa, Euskadi, 20280, España",
+  "lat": 43.3624468,
+  "lon": -1.7914309,
+  "source": "nominatim"
+ },
+ "huddinge sweden": {
+  "checked": "2026-12-27",
+  "display": "Huddinge kommun, Stockholms län, Sverige",
+  "lat": 59.216667,
+  "lon": 18.0,
+  "source": "nominatim"
+ },
+ "hudson ohio": {
+  "checked": "2026-12-27",
+  "display": "Hudson, Summit County, Ohio, United States",
+  "lat": 41.240056,
+  "lon": -81.440667,
+  "source": "nominatim"
+ },
+ "idyllwild california": {
+  "checked": "2026-12-27",
+  "display": "Idyllwild, Riverside County, California, 92549, United States",
+  "lat": 33.7402774,
+  "lon": -116.718942,
+  "source": "nominatim"
+ },
+ "incheon south korea": {
+  "checked": "2026-12-27",
+  "display": "인천광역시, 대한민국",
+  "lat": 37.456,
+  "lon": 126.7052,
+  "source": "nominatim"
+ },
+ "jarfalla sweden": {
+  "checked": "2026-12-27",
+  "display": "Järfälla kommun, Stockholms län, Sverige",
+  "lat": 59.4204736,
+  "lon": 17.8285472,
+  "source": "nominatim"
+ },
+ "jupiter island florida": {
+  "checked": "2026-12-27",
+  "display": "Jupiter Island, Martin County, Florida, United States",
+  "lat": 27.03419,
+  "lon": -80.1035822,
+  "source": "nominatim"
+ },
+ "kempton park south africa": {
+  "checked": "2026-12-27",
+  "display": "Kempton Park, City of Ekurhuleni Metropolitan Municipality, Gauteng, 1619, South Africa",
+  "lat": -26.0964372,
+  "lon": 28.2336325,
+  "source": "nominatim"
+ },
+ "kyiv ukraine": {
+  "checked": "2026-12-27",
+  "display": "Київ, Україна",
+  "lat": 50.4500336,
+  "lon": 30.5241361,
+  "source": "nominatim"
+ },
+ "laguna niguel california": {
+  "checked": "2026-12-27",
+  "display": "Laguna Niguel, Orange County, California, United States",
+  "lat": 33.5225261,
+  "lon": -117.7075526,
+  "source": "nominatim"
+ },
+ "lautoka fiji": {
+  "checked": "2026-12-27",
+  "display": "Lautoka, Ba, Western, Viti",
+  "lat": -17.6046057,
+  "lon": 177.4482766,
+  "source": "nominatim"
+ },
+ "lawrence kansas": {
+  "checked": "2026-12-27",
+  "display": "Lawrence, Douglas County, Kansas, United States",
+  "lat": 38.9719137,
+  "lon": -95.2359403,
+  "source": "nominatim"
+ },
+ "leeds england": {
+  "checked": "2026-12-27",
+  "display": "Leeds, West Yorkshire, England, LS1 6AL, United Kingdom",
+  "lat": 53.7974185,
+  "lon": -1.5437941,
+  "source": "nominatim"
+ },
+ "manhattan kansas": {
+  "checked": "2026-12-27",
+  "display": "Manhattan, Riley County, Kansas, United States",
+  "lat": 39.1836082,
+  "lon": -96.5716694,
+  "source": "nominatim"
+ },
+ "moultrie georgia": {
+  "checked": "2026-12-27",
+  "display": "Moultrie, Colquitt County, Georgia, United States",
+  "lat": 31.1793436,
+  "lon": -83.788579,
+  "source": "nominatim"
+ },
+ "murray kentucky": {
+  "checked": "2026-12-27",
+  "display": "Murray, Calloway County, Kentucky, United States",
+  "lat": 36.6106122,
+  "lon": -88.3021092,
+  "source": "nominatim"
+ },
+ "newport beach california": {
+  "checked": "2026-12-27",
+  "display": "Newport Beach, Orange County, California, United States",
+  "lat": 33.6086082,
+  "lon": -117.8724744,
+  "source": "nominatim"
+ },
+ "north bay ontario": {
+  "checked": "2026-12-27",
+  "display": "North Bay, Nipissing District, Northeastern Ontario, Ontario, Canada",
+  "lat": 46.3092115,
+  "lon": -79.4607617,
+  "source": "nominatim"
+ },
+ "northfield illinois": {
+  "checked": "2026-12-27",
+  "display": "Northfield, Northfield Township, Cook County, Illinois, United States",
+  "lat": 42.09975,
+  "lon": -87.7808967,
+  "source": "nominatim"
+ },
+ "olching germany": {
+  "checked": "2026-12-27",
+  "display": "Olching, Landkreis Fürstenfeldbruck, Bayern, 82140, Deutschland",
+  "lat": 48.2077801,
+  "lon": 11.3278779,
+  "source": "nominatim"
+ },
+ "orange county florida": {
+  "checked": "2026-12-27",
+  "display": "Orange County, Florida, United States",
+  "lat": 28.495156,
+  "lon": -81.3111658,
+  "source": "nominatim"
+ },
+ "pensacola florida": {
+  "checked": "2026-12-27",
+  "display": "Pensacola, Escambia County, Florida, United States",
+  "lat": 30.421309,
+  "lon": -87.2169149,
+  "source": "nominatim"
+ },
+ "perth western australia": {
+  "checked": "2026-12-27",
+  "display": "Perth, Western Australia, 6000, Australia",
+  "lat": -31.9558967,
+  "lon": 115.8605784,
+  "source": "nominatim"
+ },
+ "port neches texas": {
+  "checked": "2026-12-27",
+  "display": "Port Neches, Jefferson County, Texas, 77651, United States",
+  "lat": 29.9913244,
+  "lon": -93.9585067,
+  "source": "nominatim"
+ },
+ "portrush northern ireland": {
+  "checked": "2026-12-27",
+  "display": "Portrush, Causeway Coast and Glens District, County Antrim, Northern Ireland / Tuaisceart Éireann, BT56 8DX, United Kingdom",
+  "lat": 55.2045078,
+  "lon": -6.6528595,
+  "source": "nominatim"
+ },
+ "potomac maryland": {
+  "checked": "2026-12-27",
+  "display": "Potomac, Montgomery County, Maryland, 20854, United States",
+  "lat": 39.0180508,
+  "lon": -77.1956331,
+  "source": "nominatim"
+ },
+ "providence rhode island": {
+  "checked": "2026-12-27",
+  "display": "Providence, Providence County, Rhode Island, United States",
+  "lat": 41.8239891,
+  "lon": -71.4128343,
+  "source": "nominatim"
+ },
+ "pune india": {
+  "checked": "2026-12-27",
+  "display": "Pune, Pune City Subdistrict, Pune, Maharashtra, 411001, India",
+  "lat": 18.5213738,
+  "lon": 73.8545071,
+  "source": "nominatim"
+ },
+ "quincy illinois": {
+  "checked": "2026-12-27",
+  "display": "Quincy, Adams County, Illinois, United States",
+  "lat": 39.9356016,
+  "lon": -91.4098727,
+  "source": "nominatim"
+ },
+ "ranger texas": {
+  "checked": "2026-12-27",
+  "display": "Ranger, Eastland County, Texas, 76470, United States",
+  "lat": 32.4705727,
+  "lon": -98.6808223,
+  "source": "nominatim"
+ },
+ "rayong thailand": {
+  "checked": "2026-12-27",
+  "display": "จังหวัดระยอง, ประเทศไทย",
+  "lat": 12.7943716,
+  "lon": 101.3705344,
+  "source": "nominatim"
+ },
+ "richardson texas": {
+  "checked": "2026-12-27",
+  "display": "Richardson, Dallas County, Texas, United States",
+  "lat": 32.9481789,
+  "lon": -96.7297206,
+  "source": "nominatim"
+ },
+ "riverside california": {
+  "checked": "2026-12-27",
+  "display": "Riverside, Riverside County, California, United States",
+  "lat": 33.9732079,
+  "lon": -117.3730926,
+  "source": "nominatim"
+ },
+ "roskilde denmark": {
+  "checked": "2026-12-27",
+  "display": "Roskilde, Roskilde Kommune, Region Sjælland, 4000, Danmark",
+  "lat": 55.6433478,
+  "lon": 12.0819247,
+  "source": "nominatim"
+ },
+ "royal palm beach florida": {
+  "checked": "2026-12-27",
+  "display": "Royal Palm Beach, Palm Beach County, Florida, 33411, United States",
+  "lat": 26.7050822,
+  "lon": -80.2279519,
+  "source": "nominatim"
+ },
+ "ruimsig south africa": {
+  "checked": "2026-12-27",
+  "display": "Ruimsig, Van Dalen Road South, Wilgeheuwel, Johannesburg Ward 97, Roodepoort, City of Johannesburg Metropolitan Municipality, Gauteng, 1724, South Africa",
+  "lat": -26.0909169,
+  "lon": 27.8719328,
+  "source": "nominatim"
+ },
+ "san pedro de jujuy argentina": {
+  "checked": "2026-12-27",
+  "display": "San Pedro de Jujuy, Municipio de San Pedro de Jujuy, Departamento San Pedro, Jujuy, 4500, Argentina",
+  "lat": -24.2316261,
+  "lon": -64.8678819,
+  "source": "nominatim"
+ },
+ "silver springs florida": {
+  "checked": "2026-12-27",
+  "display": "Silver Springs, Marion County, Florida, 34470, United States",
+  "lat": 29.2166172,
+  "lon": -82.0575797,
+  "source": "nominatim"
+ },
+ "simi valley california": {
+  "checked": "2026-12-27",
+  "display": "Simi Valley, Ventura County, California, United States",
+  "lat": 34.2677404,
+  "lon": -118.7538071,
+  "source": "nominatim"
+ },
+ "smorumnedre denmark": {
+  "checked": "2026-12-27",
+  "display": "Smørumnedre, Egedal Kommune, Region Hovedstaden, 2765, Danmark",
+  "lat": 55.7366023,
+  "lon": 12.2998472,
+  "source": "nominatim"
+ },
+ "somerset west south africa": {
+  "checked": "2026-12-27",
+  "display": "Somerset West, City of Cape Town, Western Cape, South Africa",
+  "lat": -34.0822195,
+  "lon": 18.8489342,
+  "source": "nominatim"
+ },
+ "southampton england": {
+  "checked": "2026-12-27",
+  "display": "Southampton, England, United Kingdom",
+  "lat": 50.9025349,
+  "lon": -1.404189,
+  "source": "nominatim"
+ },
+ "spencer iowa": {
+  "checked": "2026-12-27",
+  "display": "Spencer, Sioux Township, Clay County, Iowa, 51301, United States",
+  "lat": 43.1415519,
+  "lon": -95.1477536,
+  "source": "nominatim"
+ },
+ "termonfeckin ireland": {
+  "checked": "2026-12-27",
+  "display": "Termonfeckin, Termonfeckin ED, The Borough District of Drogheda, County Louth, Leinster, Éire / Ireland",
+  "lat": 53.7615172,
+  "lon": -6.271401,
+  "source": "nominatim"
+ },
+ "tullamore ireland": {
+  "checked": "2026-12-27",
+  "display": "Tullamore, The Municipal District of Tullamore, County Offaly, Leinster, Éire / Ireland",
+  "lat": 53.2743768,
+  "lon": -7.4927486,
+  "source": "nominatim"
+ },
+ "turin italy": {
+  "checked": "2026-12-27",
+  "display": "Torino, Piemonte, Italia",
+  "lat": 45.0677551,
+  "lon": 7.6824892,
+  "source": "nominatim"
+ },
+ "turin piedmont": {
+  "checked": "2026-12-27",
+  "display": "Torino, Piemonte, Italia",
+  "lat": 45.0677551,
+  "lon": 7.6824892,
+  "source": "nominatim"
+ },
+ "vila nova de gaia portugal": {
+  "checked": "2026-12-27",
+  "display": "Vila Nova de Gaia, Porto, Portugal",
+  "lat": 41.1292264,
+  "lon": -8.6057396,
+  "source": "nominatim"
+ },
+ "west hartford connecticut": {
+  "checked": "2026-12-27",
+  "display": "West Hartford, Capitol Planning Region, Connecticut, United States",
+  "lat": 41.7620447,
+  "lon": -72.7420399,
+  "source": "nominatim"
+ },
+ "weybridge england": {
+  "checked": "2026-12-27",
+  "display": "Weybridge, Elmbridge, Surrey, England, United Kingdom",
+  "lat": 51.3727175,
+  "lon": -0.4549297,
+  "source": "nominatim"
+ },
+ "worksop england": {
+  "checked": "2026-12-27",
+  "display": "Worksop, Bassetlaw, Nottinghamshire, East Midlands, England, S80 1JB, United Kingdom",
+  "lat": 53.3042362,
+  "lon": -1.1246168,
+  "source": "nominatim"
+ },
+ "wyandotte michigan": {
+  "checked": "2026-12-27",
+  "display": "Wyandotte, Wayne County, Michigan, 48192, United States",
+  "lat": 42.200409,
+  "lon": -83.1506436,
+  "source": "nominatim"
+ },
+ "yamatokoriyama japan": {
+  "checked": "2026-12-27",
+  "display": "大和郡山市, 奈良県, 639-1160, 日本",
+  "lat": 34.6496181,
+  "lon": 135.7829497,
+  "source": "nominatim"
+ },
+ "yerba buena argentina": {
+  "checked": "2026-12-27",
+  "display": "Yerba Buena, Departamento Yerba Buena, Tucumán, T4107, Argentina",
+  "lat": -26.8121581,
+  "lon": -65.2981714,
+  "source": "nominatim"
+ },
+ "young harris georgia": {
+  "checked": "2026-12-27",
+  "display": "Young Harris, Towns County, Georgia, United States",
+  "lat": 34.9331453,
+  "lon": -83.8471223,
+  "source": "nominatim"
+ },
+ "ypsilanti michigan": {
+  "checked": "2026-12-27",
+  "display": "Ypsilanti, Washtenaw County, Michigan, United States",
+  "lat": 42.241051,
+  "lon": -83.6117646,
+  "source": "nominatim"
+ },
+ "yukon oklahoma": {
+  "checked": "2026-12-27",
+  "display": "Yukon, Canadian County, Oklahoma, United States",
+  "lat": 35.5067259,
+  "lon": -97.7625386,
+  "source": "nominatim"
+ }
+}
