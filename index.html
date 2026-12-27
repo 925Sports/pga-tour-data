@@ -34102,6 +34102,52 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     .pv-major-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 768px) { .pv-root { padding-bottom: 70px; } }
+  /* Mobile-only layout for Upcoming Preview + Majors. Desktop and the existing tabs are untouched. */
+  @media (max-width: 768px) {
+    #main-section-preview .pv-head > div,
+    #main-section-majors .pv-head > div {
+      max-width: 100%;
+      min-width: 0;
+    }
+    #main-section-preview .pv-head > div:has(#pv-event-select) {
+      width: 100%;
+    }
+    #main-section-preview #pv-event-select {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-height: 44px;
+    }
+    #main-section-preview .pv-search,
+    #main-section-majors .pv-search {
+      min-height: 44px;
+      box-sizing: border-box;
+    }
+    #main-section-preview .pv-pill,
+    #main-section-majors .pv-major-btn {
+      min-height: 44px;
+    }
+    #main-section-preview table.pv-table th:nth-child(2),
+    #main-section-preview table.pv-table td:nth-child(2),
+    #main-section-majors table.pv-table th:nth-child(2),
+    #main-section-majors table.pv-table td:nth-child(2) {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: #0b1a1b;
+      box-shadow: 6px 0 8px -6px rgba(0,0,0,.65);
+    }
+    #main-section-preview table.pv-table thead th:nth-child(2),
+    #main-section-majors table.pv-table thead th:nth-child(2) {
+      z-index: 5;
+      background: #0f2426;
+    }
+    #main-section-preview table.pv-table tbody tr:nth-child(even) td:nth-child(2),
+    #main-section-majors table.pv-table tbody tr:nth-child(even) td:nth-child(2) {
+      background: #0d1e1f;
+    }
+  }
 </style>
 <script id="pga-preview-script">
 (function () {
@@ -34413,7 +34459,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     st.key = m.key;
     var html = '<div class="pv-head"><div><div class="pv-title">Majors <span>Preview</span></div><div class="pv-sub">Preset Cheat Sheet-style view for The Masters, PGA Championship, U.S. Open and The Open Championship: venue profile, Major-specific key stats, history at this Major and across all Majors.</div></div></div>';
     html += '<div class="pv-major-grid">' + ms.map(function (x) {
-      return '<button type="button" class="pv-major-btn' + (x.key === m.key ? " on" : "") + '" data-pv-major="' + esc(x.key) + '"><div class="mn">' + esc(x.name) + '</div><div class="mc">' + esc(courseText(x.course) || "Venue TBD") + '</div><div class="md">' + esc(dateRange(x.start_date, x.end_date)) + (x.season ? " · " + esc(x.season) : "") + "</div></button>";
+      return '<button type="button" class="pv-major-btn' + (x.key === m.key ? " on" : "") + '" data-pv-major="' + esc(x.key) + '"><div class="mn">' + esc(x.name) + '</div><div class="mc">' + esc(courseText(x.course) || "Venue TBD") + '</div><div class="md">' + esc(dateRange(x.start_date, x.end_date)) + ((x.season && String(dateRange(x.start_date, x.end_date)).indexOf(String(x.season)) === -1) ? " · " + esc(x.season) : "") + "</div></button>";
     }).join("") + "</div>";
     html += '<div class="pv-profile"><div class="pv-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="pv-evname">' + esc(m.name) + (m.season ? " " + esc(m.season) : "") + "</div>" +
       '<div class="pv-meta">' + esc(courseText(m.course)) + (m.location ? " · " + esc(m.location) : "") + "</div></div><div>" + fieldBadge(m) + "</div></div>" +
