@@ -1599,6 +1599,8 @@
             <button data-main-tab="2" onclick="switchMainTab(2)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">DFS</button>
             <button data-main-tab="4" onclick="switchMainTab(4)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800"><span class="pga-live-dot" aria-hidden="true"></span>Live</button>
             <button data-main-tab="3" onclick="switchMainTab(3)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Terms</button>
+            <button type="button" data-preview-tab="upcoming" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Upcoming Preview</button>
+            <button type="button" data-preview-tab="majors" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Majors</button>
             <a href="https://tools.ninetofivesports.com/pga-best-ball/" target="_blank" rel="noopener noreferrer" class="ml-2 px-3 py-1 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition">Best Ball &#8599;</a>
         </div>
     </header>
@@ -3231,6 +3233,13 @@
         <!-- fallback IDs only if missing from live panels -->
         <table class="hidden"><tbody id="bet-table"></tbody></table>
     </div>
+<!-- Upcoming Event Preview + Majors (lazy-loaded; isolated from existing tabs) -->
+    <div id="main-section-preview" class="hidden flex-1 pv-root" style="display:none">
+        <div class="pv-wrap" id="pv-upcoming-body"></div>
+    </div>
+    <div id="main-section-majors" class="hidden flex-1 pv-root" style="display:none">
+        <div class="pv-wrap" id="pv-majors-body"></div>
+    </div>
 <!-- Player Modal -->
     <div id="player-modal" onclick="if(event.target.id==='player-modal') closeModal()"
          class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[80] p-3 sm:p-6">
@@ -3290,6 +3299,14 @@
         <button type="button" data-tab="3" onclick="switchMainTab(3)">
             <span class="bn-icon" aria-hidden="true">📖</span>
             <span>Terms</span>
+        </button>
+        <button type="button" data-preview-tab="upcoming">
+            <span class="bn-icon" aria-hidden="true">🔭</span>
+            <span>Preview</span>
+        </button>
+        <button type="button" data-preview-tab="majors">
+            <span class="bn-icon" aria-hidden="true">🏆</span>
+            <span>Majors</span>
         </button>
     </nav>
 
@@ -34018,6 +34035,466 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   };
 })();
 
+</script>
+<style id="pga-preview-style">
+  .pv-root { background: #0b1a1b; color: #e2e8f0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; min-height: 70vh; }
+  .pv-wrap { max-width: 1500px; margin: 0 auto; padding: 18px 16px 40px; }
+  .pv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .pv-title { font-size: 22px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
+  .pv-title span { background: linear-gradient(90deg, #47C6C8, #00D2AA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pv-sub { font-size: 12.5px; color: #94a3b8; margin-top: 3px; }
+  .pv-pills { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
+  .pv-pill { flex: 0 0 auto; border: 1px solid #234647; background: #10292a; color: #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .pv-pill:hover { border-color: #47C6C8; color: #fff; }
+  .pv-pill.on { background: linear-gradient(135deg, #237374, #00D2AA); color: #06201f; border-color: transparent; }
+  .pv-pill small { display: block; font-weight: 500; opacity: .8; font-size: 10px; }
+  .pv-select, .pv-search { background: #10292a; color: #e2e8f0; border: 1px solid #234647; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .pv-select { min-width: 240px; max-width: 100%; }
+  .pv-search { min-width: 200px; }
+  .pv-select:focus, .pv-search:focus { outline: 2px solid #47C6C8; outline-offset: 1px; }
+  .pv-card { background: #0f2426; border: 1px solid #1f4445; border-radius: 16px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .pv-profile { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .pv-evname { font-size: 19px; font-weight: 800; color: #f8fafc; }
+  .pv-meta { font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
+  .pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pv-chip { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #143335; border: 1px solid #235153; color: #cbd5e1; }
+  .pv-chip b { color: #f1f5f9; font-weight: 700; }
+  .pv-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em; }
+  .pv-badge.official { background: rgba(0,210,170,.16); color: #00D2AA; border: 1px solid #00D2AA; }
+  .pv-badge.projected { background: rgba(71,198,200,.12); color: #7ddfe0; border: 1px solid #47C6C8; }
+  .pv-ks { display: flex; flex-direction: column; gap: 6px; }
+  .pv-ks-row { display: grid; grid-template-columns: 1fr 90px 42px; align-items: center; gap: 8px; font-size: 12px; }
+  .pv-ks-bar { height: 7px; background: #143335; border-radius: 999px; overflow: hidden; }
+  .pv-ks-bar i { display: block; height: 100%; background: linear-gradient(90deg, #237374, #47C6C8, #00D2AA); }
+  .pv-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #47C6C8; margin-bottom: 8px; }
+  .pv-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .pv-sum ol { margin: 0; padding: 0; list-style: none; }
+  .pv-sum li { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px dashed #1f4445; }
+  .pv-sum li:last-child { border-bottom: 0; }
+  .pv-sum li .v { color: #00D2AA; font-weight: 700; white-space: nowrap; }
+  .pv-sum li .n { color: #64748b; width: 16px; display: inline-block; }
+  .pv-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pv-count { font-size: 12px; color: #94a3b8; }
+  .pv-tablewrap { overflow: auto; border: 1px solid #1f4445; border-radius: 14px; max-height: 75vh; }
+  table.pv-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+  table.pv-table th { position: sticky; top: 0; z-index: 2; background: #0f2426; color: #9fdcdd; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 9px 8px; text-align: right; cursor: pointer; white-space: nowrap; border-bottom: 1px solid #235153; user-select: none; }
+  table.pv-table th.l, table.pv-table td.l { text-align: left; }
+  table.pv-table th.sorted { color: #00D2AA; }
+  table.pv-table td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #15302f; white-space: nowrap; color: #e2e8f0; }
+  table.pv-table tbody tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+  table.pv-table tbody tr:hover td { background: rgba(71,198,200,.08); }
+  table.pv-table td.name { font-weight: 600; color: #f8fafc; }
+  .pv-fit { display: inline-block; min-width: 44px; padding: 2px 7px; border-radius: 8px; font-weight: 800; text-align: center; }
+  .pv-pos { color: #34d399; } .pv-neg { color: #f87171; }
+  .pv-muted { color: #64748b; }
+  .pv-msg { padding: 30px; text-align: center; color: #94a3b8; font-size: 13px; }
+  .pv-note { font-size: 11.5px; color: #64748b; margin-top: 10px; line-height: 1.5; }
+  .pv-major-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .pv-major-btn { text-align: left; border: 1px solid #234647; background: #10292a; color: #e2e8f0; border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+  .pv-major-btn:hover { border-color: #47C6C8; }
+  .pv-major-btn.on { border-color: #00D2AA; background: linear-gradient(135deg, rgba(35,115,116,.55), rgba(0,210,170,.18)); box-shadow: 0 0 0 1px #00D2AA inset; }
+  .pv-major-btn .mn { font-weight: 800; font-size: 14px; color: #f8fafc; }
+  .pv-major-btn .mc { font-size: 11.5px; color: #9fdcdd; margin-top: 2px; }
+  .pv-major-btn .md { font-size: 11px; color: #94a3b8; }
+  @media (max-width: 900px) {
+    .pv-profile { grid-template-columns: 1fr; }
+    .pv-sum { grid-template-columns: 1fr; }
+    .pv-major-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) { .pv-root { padding-bottom: 70px; } }
+</style>
+<script id="pga-preview-script">
+(function () {
+  "use strict";
+  var FILES = { upcoming: "upcoming_event_previews.json", majors: "majors_previews.json" };
+  var cache = {};      // kind -> promise
+  var data = {};       // kind -> parsed json
+  var state = {
+    upcoming: { idx: 0, q: "", sort: "fit_score", dir: "desc" },
+    majors: { key: "masters", q: "", sort: "fit_score", dir: "desc" }
+  };
+  var SECTION = { upcoming: "main-section-preview", majors: "main-section-majors" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function dispName(n) {
+    n = String(n || "");
+    var i = n.indexOf(",");
+    if (i > 0) return (n.slice(i + 1).trim() + " " + n.slice(0, i).trim()).trim();
+    return n;
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var p = String(iso).split("-");
+    if (p.length < 3) return iso;
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(p[1]) - 1] || p[1];
+    return m + " " + Number(p[2]) + ", " + p[0];
+  }
+  function dateRange(a, b) {
+    if (!a) return "";
+    if (!b || a === b) return fmtDate(a);
+    return fmtDate(a).replace(/, \d+$/, "") + " – " + fmtDate(b);
+  }
+  function n1(v, d) { return (v == null || v === "" || isNaN(v)) ? '<span class="pv-muted">—</span>' : Number(v).toFixed(d == null ? 1 : d); }
+  function sg(v) {
+    if (v == null || isNaN(v)) return '<span class="pv-muted">—</span>';
+    var x = Number(v);
+    return '<span class="' + (x > 0 ? "pv-pos" : x < 0 ? "pv-neg" : "") + '">' + (x > 0 ? "+" : "") + x.toFixed(2) + "</span>";
+  }
+  function pct(v) { return (v == null || isNaN(v)) ? '<span class="pv-muted">—</span>' : (Number(v) * 100).toFixed(1) + "%"; }
+  function fitBadge(v) {
+    if (v == null) return "—";
+    var x = Number(v), a = Math.max(0, Math.min(1, (x - 40) / 55));
+    var bg = "rgba(0,210,170," + (0.08 + a * 0.55).toFixed(2) + ")";
+    return '<span class="pv-fit" style="background:' + bg + ';color:' + (a > 0.55 ? "#04201d" : "#d1fae5") + '">' + x.toFixed(1) + "</span>";
+  }
+  function courseText(c) { return String(c || "").split(";").join(" / "); }
+
+  function dataUrls(file) {
+    var urls = ["data/" + file];
+    try {
+      if (typeof DATA_BASE !== "undefined" && DATA_BASE) urls.push(DATA_BASE + "/" + file);
+    } catch (e) {}
+    urls.push("https://raw.githubusercontent.com/925Sports/pga-tour-data/main/data/" + file);
+    return urls;
+  }
+  function fetchJson(file) {
+    var urls = dataUrls(file), i = 0;
+    function next() {
+      if (i >= urls.length) return Promise.reject(new Error("Could not load " + file));
+      var u = urls[i++];
+      return fetch(u, { cache: "default" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).catch(function () { return next(); });
+    }
+    return next();
+  }
+  function load(kind) {
+    if (!cache[kind]) {
+      cache[kind] = fetchJson(FILES[kind]).then(function (j) { data[kind] = j; return j; }).catch(function (e) {
+        cache[kind] = null; // allow retry
+        throw e;
+      });
+    }
+    return cache[kind];
+  }
+
+  // ---------------- navigation ----------------
+  function hidePreviewSections() {
+    ["upcoming", "majors"].forEach(function (k) {
+      var el = document.getElementById(SECTION[k]);
+      if (el) { el.classList.add("hidden"); el.style.display = "none"; }
+    });
+    document.querySelectorAll("[data-preview-tab]").forEach(function (b) {
+      b.classList.remove("active", "border-b-2", "border-blue-600");
+      b.classList.add("text-slate-500");
+    });
+    document.querySelectorAll("#hub-bottom-nav [data-preview-tab]").forEach(function (b) { b.classList.remove("active"); });
+  }
+  function openTab(kind) {
+    for (var i = 0; i <= 4; i++) {
+      var s = document.getElementById("main-section-" + i);
+      if (s) { s.classList.add("hidden"); s.style.display = "none"; }
+    }
+    hidePreviewSections();
+    var el = document.getElementById(SECTION[kind]);
+    if (el) { el.classList.remove("hidden"); el.style.display = "block"; }
+    document.querySelectorAll('[data-preview-tab="' + kind + '"]').forEach(function (b) {
+      b.classList.add("active");
+      if (!b.closest("#hub-bottom-nav")) { b.classList.add("border-b-2", "border-blue-600"); b.classList.remove("text-slate-500"); }
+    });
+    document.querySelectorAll(".nav-tab:not([data-preview-tab])").forEach(function (b) {
+      b.classList.remove("active", "border-b-2", "border-blue-600");
+      b.classList.add("text-slate-500");
+    });
+    document.querySelectorAll("#hub-bottom-nav button[data-tab]").forEach(function (b) { b.classList.remove("active"); });
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    var body = document.getElementById(kind === "upcoming" ? "pv-upcoming-body" : "pv-majors-body");
+    if (!data[kind] && body) body.innerHTML = '<div class="pv-msg">Loading ' + (kind === "majors" ? "Majors" : "Upcoming Event") + ' preview…</div>';
+    load(kind).then(function () { render(kind); }).catch(function (e) {
+      if (body) body.innerHTML = '<div class="pv-msg">Preview data is not available yet (' + esc(e.message) + '). It refreshes automatically with the Data Golf updates.</div>';
+    });
+  }
+  function hookNav() {
+    if (typeof window.switchMainTab === "function" && !window.switchMainTab.__pvWrapped) {
+      var orig = window.switchMainTab;
+      var wrapped = function () { hidePreviewSections(); return orig.apply(this, arguments); };
+      wrapped.__pvWrapped = true;
+      window.switchMainTab = wrapped;
+    }
+    document.querySelectorAll("[data-preview-tab]").forEach(function (b) {
+      if (b.__pvBound) return;
+      b.__pvBound = true;
+      b.addEventListener("click", function (ev) { ev.preventDefault(); openTab(b.getAttribute("data-preview-tab")); });
+    });
+  }
+
+  // ---------------- shared table helpers ----------------
+  function sortRows(rows, key, dir, getter) {
+    var mul = dir === "asc" ? 1 : -1;
+    return rows.slice().sort(function (a, b) {
+      var va = getter(a, key), vb = getter(b, key);
+      var na = va == null || va === "" || (typeof va === "number" && isNaN(va));
+      var nb = vb == null || vb === "" || (typeof vb === "number" && isNaN(vb));
+      if (na && nb) return 0;
+      if (na) return 1;
+      if (nb) return -1;
+      if (typeof va === "string" || typeof vb === "string") return mul * String(va).localeCompare(String(vb));
+      return mul * (va - vb);
+    });
+  }
+  function th(kind, key, label, cls, title) {
+    var st = state[kind];
+    var on = st.sort === key;
+    var arrow = on ? (st.dir === "desc" ? " ▼" : " ▲") : "";
+    return '<th class="' + (cls || "") + (on ? " sorted" : "") + '" data-pv-sort="' + key + '"' + (title ? ' title="' + esc(title) + '"' : "") + ">" + label + arrow + "</th>";
+  }
+  function histCells(h, withBest) {
+    h = h || { starts: 0 };
+    if (!h.starts) return '<td class="pv-muted">0</td><td class="pv-muted">—</td>' + (withBest ? '<td class="pv-muted">—</td>' : "") + '<td class="pv-muted">—</td><td class="pv-muted">—</td>';
+    return "<td>" + h.starts + "</td><td>" + n1(h.avg_finish) + "</td>" + (withBest ? "<td>" + (h.best_finish == null ? '<span class="pv-muted">—</span>' : h.best_finish) + "</td>" : "") +
+      "<td>" + (h.made_cuts == null ? "—" : h.made_cuts) + "</td><td>" + (h.top_10s == null ? "—" : h.top_10s) + "</td><td>" + sg(h.avg_sg_total) + "</td>";
+  }
+  function profileChips(p) {
+    p = p || {};
+    var map = [["style", "Style"], ["greens", "Greens"], ["yardage", "Yardage"], ["par", "Par"], ["length", "Length"], ["scoring", "Scoring"],
+      ["designer", "Designer"], ["fairway_width", "Fairways"], ["rough_length", "Rough"], ["bunkers", "Bunkers"]];
+    return map.filter(function (m) { return p[m[0]] != null && p[m[0]] !== ""; }).map(function (m) {
+      var v = p[m[0]];
+      if (m[0] === "yardage") v = Number(v).toLocaleString() + " yds";
+      return '<span class="pv-chip">' + m[1] + ": <b>" + esc(v) + "</b></span>";
+    }).join("");
+  }
+  function keyStatBars(list) {
+    list = list || [];
+    if (!list.length) return '<div class="pv-muted" style="font-size:12px">No key stats listed</div>';
+    var max = Math.max.apply(null, list.map(function (k) { return k.weight || 0; })) || 1;
+    return '<div class="pv-ks">' + list.map(function (k) {
+      return '<div class="pv-ks-row"><span>' + esc(k.label) + '</span><span class="pv-ks-bar"><i style="width:' + Math.round((k.weight || 0) / max * 100) + '%"></i></span><span style="text-align:right;color:#9fdcdd">' + Math.round((k.weight || 0) * 100) + "%</span></div>";
+    }).join("") + "</div>";
+  }
+  function fieldBadge(ev) {
+    var off = ev.field_status === "official";
+    return '<span class="pv-badge ' + (off ? "official" : "projected") + '">' + (off ? "✓ Official Field" : "Projected Top Field") + "</span>" +
+      '<span class="pv-count" style="margin-left:8px">' + (ev.field_size || (ev.golfers || []).length) + " golfers</span>";
+  }
+  function summaryCard(title, rows, valFn) {
+    return '<div class="pv-card"><div class="pv-label">' + title + '</div><ol>' + rows.map(function (g, i) {
+      return '<li><span><span class="n">' + (i + 1) + "</span>" + esc(dispName(g.name)) + '</span><span class="v">' + valFn(g) + "</span></li>";
+    }).join("") + (rows.length ? "" : '<li class="pv-muted">No data</li>') + "</ol></div>";
+  }
+  function topBy(rows, fn, filter, n) {
+    return rows.filter(filter || function () { return true; }).slice().sort(function (a, b) { return fn(b) - fn(a); }).slice(0, n || 5);
+  }
+  function matches(g, q) {
+    if (!q) return true;
+    var s = (String(g.name || "") + " " + dispName(g.name)).toLowerCase();
+    return s.indexOf(q.toLowerCase()) >= 0;
+  }
+
+  // ---------------- Upcoming Preview ----------------
+  function upGetter(g, key) {
+    var ch = g.course_history || {}, rf = g.recent_form || {};
+    switch (key) {
+      case "name": return dispName(g.name);
+      case "dg_rank": return g.dg_rank;
+      case "fit_score": return g.fit_score;
+      case "stat_fit_score": return g.stat_fit_score;
+      case "ch_starts": return ch.starts || 0;
+      case "ch_avg": return ch.avg_finish;
+      case "ch_best": return ch.best_finish;
+      case "ch_cuts": return ch.starts ? ch.made_cuts : null;
+      case "ch_t10": return ch.starts ? ch.top_10s : null;
+      case "ch_sg": return ch.avg_sg_total;
+      case "rf_avg": return rf.avg_sg;
+      case "win_prob": return g.win_prob;
+      case "top10_prob": return g.top10_prob;
+      case "make_cut_prob": return g.make_cut_prob;
+      default: return g[key];
+    }
+  }
+  function renderUpcoming() {
+    var d = data.upcoming, body = document.getElementById("pv-upcoming-body");
+    if (!body) return;
+    var evs = (d && d.events) || [];
+    if (!evs.length) { body.innerHTML = '<div class="pv-msg">No upcoming PGA Tour events found in the schedule yet.</div>'; return; }
+    var st = state.upcoming;
+    if (st.idx >= evs.length) st.idx = 0;
+    var ev = evs[st.idx];
+    var html = "";
+    html += '<div class="pv-head"><div><div class="pv-title">Upcoming Event <span>Preview</span></div><div class="pv-sub">Pick an upcoming event to see which golfers fit the course best, using the 925 Cheat Sheet ingredients: course key stats, course history and recent form.' +
+      (d.schedule_source === "pre_tournament_preview" ? " Off-season: events come from the 925 pre-tournament preview schedule until Data Golf publishes next season." : "") + "</div></div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="pv-select" id="pv-event-select" aria-label="Upcoming event">' +
+      evs.map(function (e, i) { return '<option value="' + i + '"' + (i === st.idx ? " selected" : "") + ">" + esc(e.event_name) + " · " + esc(fmtDate(e.start_date)) + "</option>"; }).join("") +
+      "</select></div></div>";
+    html += '<div class="pv-pills" id="pv-event-pills">' + evs.map(function (e, i) {
+      return '<button type="button" class="pv-pill' + (i === st.idx ? " on" : "") + '" data-pv-event="' + i + '">' + esc(e.event_name) + "<small>" + esc(fmtDate(e.start_date)) + "</small></button>";
+    }).join("") + "</div>";
+    html += '<div class="pv-profile"><div class="pv-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="pv-evname">' + esc(ev.event_name) + "</div>" +
+      '<div class="pv-meta">' + esc(courseText(ev.course)) + (ev.location ? " · " + esc(ev.location) : "") + " · " + esc(dateRange(ev.start_date, ev.end_date)) + "</div></div><div>" + fieldBadge(ev) + "</div></div>" +
+      '<div class="pv-chips">' + profileChips(ev.course_profile) + "</div>" +
+      (ev.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (ev.golfers || []).length + " golfers by Data Golf ranking.</div>") + "</div>" +
+      '<div class="pv-card"><div class="pv-label">Course Key Stats &amp; Weights</div>' + keyStatBars(ev.key_stats) + "</div></div>";
+    var gs = ev.golfers || [];
+    html += '<div class="pv-sum">' +
+      summaryCard("Top Course Fits (925 Fit)", topBy(gs, function (g) { return g.fit_score || 0; }), function (g) { return n1(g.fit_score); }) +
+      summaryCard("Best Course History", topBy(gs, function (g) { return (g.course_history && g.course_history.avg_sg_total != null) ? g.course_history.avg_sg_total : -99; }, function (g) { return g.course_history && g.course_history.starts >= 2; }),
+        function (g) { return sg(g.course_history.avg_sg_total) + ' <span class="pv-muted">SG · ' + g.course_history.starts + " st</span>"; }) +
+      summaryCard("Best Key Stat Fits", topBy(gs, function (g) { return g.stat_fit_score || 0; }), function (g) { return n1(g.stat_fit_score); }) +
+      "</div>";
+    var rows = gs.filter(function (g) { return matches(g, st.q); });
+    rows = sortRows(rows, st.sort, st.dir, upGetter);
+    var probs = !!ev.has_probs;
+    html += '<div class="pv-toolbar"><input class="pv-search" id="pv-upcoming-search" type="search" placeholder="Search golfer…" value="' + esc(st.q) + '" aria-label="Search golfer">' +
+      '<span class="pv-count">' + rows.length + " of " + gs.length + " golfers · click a column to sort</span></div>";
+    html += '<div class="pv-tablewrap"><table class="pv-table"><thead><tr>' +
+      '<th class="l">#</th>' + th("upcoming", "name", "Golfer", "l") + th("upcoming", "dg_rank", "DG Rank") + th("upcoming", "fit_score", "925 Fit", "", "0-100 Cheat Sheet-style composite") +
+      th("upcoming", "stat_fit_score", "Key Stat Fit") +
+      th("upcoming", "ch_starts", "CH Starts", "", "Starts at this course/event") + th("upcoming", "ch_avg", "CH Avg Fin") + th("upcoming", "ch_best", "CH Best") +
+      th("upcoming", "ch_cuts", "CH Cuts Made") + th("upcoming", "ch_sg", "CH Avg SG") +
+      th("upcoming", "rf_avg", "Form Avg SG", "", "Average SG Total over last 7 starts") +
+      th("upcoming", "sg_total", "SG Tot") + th("upcoming", "sg_ott", "SG OTT") + th("upcoming", "sg_app", "SG APP") + th("upcoming", "sg_arg", "SG ARG") + th("upcoming", "sg_putt", "SG PUTT") +
+      th("upcoming", "driving_dist", "Dist +/-") + th("upcoming", "driving_acc", "Acc +/-") +
+      (probs ? th("upcoming", "win_prob", "Win %") + th("upcoming", "top10_prob", "Top 10 %") + th("upcoming", "make_cut_prob", "Cut %") : "") +
+      "</tr></thead><tbody>";
+    rows.forEach(function (g, i) {
+      var ch = g.course_history || {}, rf = g.recent_form || {};
+      html += "<tr><td class=\"l pv-muted\">" + (i + 1) + '</td><td class="l name">' + esc(dispName(g.name)) + "</td><td>" + (g.dg_rank == null ? "—" : g.dg_rank) + "</td><td>" + fitBadge(g.fit_score) + "</td><td>" + n1(g.stat_fit_score) + "</td>";
+      if (!ch.starts) html += '<td class="pv-muted">0</td><td class="pv-muted">—</td><td class="pv-muted">—</td><td class="pv-muted">—</td><td class="pv-muted">—</td>';
+      else html += "<td>" + ch.starts + "</td><td>" + n1(ch.avg_finish) + "</td><td>" + (ch.best_finish == null ? '<span class="pv-muted">—</span>' : ch.best_finish) + "</td><td>" + (ch.made_cuts == null ? "—" : ch.made_cuts) + "</td><td>" + sg(ch.avg_sg_total) + "</td>";
+      html += "<td>" + sg(rf.avg_sg) + "</td><td>" + sg(g.sg_total) + "</td><td>" + sg(g.sg_ott) + "</td><td>" + sg(g.sg_app) + "</td><td>" + sg(g.sg_arg) + "</td><td>" + sg(g.sg_putt) + "</td><td>" + sg(g.driving_dist) + "</td><td>" + sg(g.driving_acc) + "</td>";
+      if (probs) html += "<td>" + pct(g.win_prob) + "</td><td>" + pct(g.top10_prob) + "</td><td>" + pct(g.make_cut_prob) + "</td>";
+      html += "</tr>";
+    });
+    if (!rows.length) html += '<tr><td colspan="20" class="pv-msg">No golfers match "' + esc(st.q) + '"</td></tr>';
+    html += "</tbody></table></div>";
+    html += '<div class="pv-note">925 Fit Score blends Data Golf skill (' + Math.round((d.fit_weights || {}).skill * 100 || 35) + "%), course key-stat fit, course history and recent form (last 7 starts), each scored as a percentile. CH = course history. Updated " + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
+    body.innerHTML = html;
+    bindCommon("upcoming", body);
+    var sel = document.getElementById("pv-event-select");
+    if (sel) sel.addEventListener("change", function () { st.idx = Number(sel.value) || 0; renderUpcoming(); });
+    body.querySelectorAll("[data-pv-event]").forEach(function (b) {
+      b.addEventListener("click", function () { st.idx = Number(b.getAttribute("data-pv-event")) || 0; renderUpcoming(); });
+    });
+  }
+
+  // ---------------- Majors ----------------
+  function mjGetter(g, key) {
+    var mh = g.major_course_history || {}, ah = g.all_majors_history || {}, vh = g.venue_history || {}, rf = g.recent_form || {};
+    switch (key) {
+      case "name": return dispName(g.name);
+      case "mh_starts": return mh.starts || 0;
+      case "mh_avg": return mh.avg_finish;
+      case "mh_best": return mh.best_finish;
+      case "mh_t10": return mh.starts ? mh.top_10s : null;
+      case "mh_sg": return mh.avg_sg_total;
+      case "vh_starts": return vh.starts || 0;
+      case "vh_avg": return vh.avg_finish;
+      case "ah_starts": return ah.starts || 0;
+      case "ah_t10": return ah.starts ? ah.top_10s : null;
+      case "ah_avg": return ah.avg_finish;
+      case "ah_sg": return ah.avg_sg_total;
+      case "rf_avg": return rf.avg_sg;
+      case "win_prob": return g.win_prob;
+      default: return g[key];
+    }
+  }
+  function renderMajors() {
+    var d = data.majors, body = document.getElementById("pv-majors-body");
+    if (!body) return;
+    var ms = (d && d.majors) || [];
+    if (!ms.length) { body.innerHTML = '<div class="pv-msg">Majors preview data is not available yet.</div>'; return; }
+    var st = state.majors;
+    var m = ms.filter(function (x) { return x.key === st.key; })[0] || ms[0];
+    st.key = m.key;
+    var html = '<div class="pv-head"><div><div class="pv-title">Majors <span>Preview</span></div><div class="pv-sub">Preset Cheat Sheet-style view for The Masters, PGA Championship, U.S. Open and The Open Championship: venue profile, Major-specific key stats, history at this Major and across all Majors.</div></div></div>';
+    html += '<div class="pv-major-grid">' + ms.map(function (x) {
+      return '<button type="button" class="pv-major-btn' + (x.key === m.key ? " on" : "") + '" data-pv-major="' + esc(x.key) + '"><div class="mn">' + esc(x.name) + '</div><div class="mc">' + esc(courseText(x.course) || "Venue TBD") + '</div><div class="md">' + esc(dateRange(x.start_date, x.end_date)) + (x.season ? " · " + esc(x.season) : "") + "</div></button>";
+    }).join("") + "</div>";
+    html += '<div class="pv-profile"><div class="pv-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="pv-evname">' + esc(m.name) + (m.season ? " " + esc(m.season) : "") + "</div>" +
+      '<div class="pv-meta">' + esc(courseText(m.course)) + (m.location ? " · " + esc(m.location) : "") + "</div></div><div>" + fieldBadge(m) + "</div></div>" +
+      '<div class="pv-chips">' + profileChips(m.course_profile) + "</div>" +
+      ((m.past_editions || []).length ? '<div class="pv-note">Recent editions: ' + m.past_editions.slice(0, 6).map(function (e) { return esc(e.year) + " " + esc(e.course); }).join(" · ") + "</div>" : "") +
+      (m.field_status === "official" ? "" : '<div class="pv-note">Field not released yet — showing the top ' + (m.golfers || []).length + " golfers by Data Golf ranking.</div>") + "</div>" +
+      '<div class="pv-card"><div class="pv-label">' + esc(m.name) + ' Key Stat Profile</div>' + keyStatBars(m.key_stats) +
+      ((m.cheat_sheet_key_stats || []).length ? '<div class="pv-note">Cheat Sheet key stats: ' + m.cheat_sheet_key_stats.map(esc).join(" · ") + "</div>" : "") + "</div></div>";
+    var gs = m.golfers || [];
+    html += '<div class="pv-sum">' +
+      summaryCard("Top 925 Fits", topBy(gs, function (g) { return g.fit_score || 0; }), function (g) { return n1(g.fit_score); }) +
+      summaryCard("Best History at This Major", topBy(gs, function (g) { return (g.major_course_history && g.major_course_history.avg_sg_total != null) ? g.major_course_history.avg_sg_total : -99; }, function (g) { return g.major_course_history && g.major_course_history.starts >= 2; }),
+        function (g) { return sg(g.major_course_history.avg_sg_total) + ' <span class="pv-muted">SG · ' + (g.major_course_history.top_10s || 0) + " top-10</span>"; }) +
+      summaryCard("Best All-Majors Record", topBy(gs, function (g) { return (g.all_majors_history && g.all_majors_history.avg_sg_total != null) ? g.all_majors_history.avg_sg_total : -99; }, function (g) { return g.all_majors_history && g.all_majors_history.starts >= 4; }),
+        function (g) { return sg(g.all_majors_history.avg_sg_total) + ' <span class="pv-muted">SG · ' + (g.all_majors_history.top_10s || 0) + " top-10</span>"; }) +
+      "</div>";
+    var rows = gs.filter(function (g) { return matches(g, st.q); });
+    rows = sortRows(rows, st.sort, st.dir, mjGetter);
+    var probs = !!m.has_probs;
+    html += '<div class="pv-toolbar"><input class="pv-search" id="pv-majors-search" type="search" placeholder="Search golfer…" value="' + esc(st.q) + '" aria-label="Search golfer">' +
+      '<span class="pv-count">' + rows.length + " of " + gs.length + " golfers · click a column to sort</span></div>";
+    html += '<div class="pv-tablewrap"><table class="pv-table"><thead><tr>' +
+      '<th class="l">#</th>' + th("majors", "name", "Golfer", "l") + th("majors", "dg_rank", "DG Rank") + th("majors", "fit_score", "925 Fit") +
+      th("majors", "mh_starts", "Major Starts", "", "Starts in this Major") + th("majors", "mh_avg", "Major Avg Fin") + th("majors", "mh_best", "Major Best") + th("majors", "mh_t10", "Major Top 10s") + th("majors", "mh_sg", "Major Avg SG") +
+      th("majors", "vh_starts", "Venue Starts", "", "Starts at the upcoming venue") + th("majors", "vh_avg", "Venue Avg Fin") +
+      th("majors", "ah_starts", "All Majors Starts") + th("majors", "ah_t10", "All Majors Top 10s") + th("majors", "ah_avg", "All Majors Avg Fin") + th("majors", "ah_sg", "All Majors Avg SG") +
+      th("majors", "key_stat_fit", "Key Stat Fit") + th("majors", "rf_avg", "Form Avg SG") +
+      th("majors", "sg_total", "SG Tot") + th("majors", "sg_ott", "SG OTT") + th("majors", "sg_app", "SG APP") + th("majors", "sg_arg", "SG ARG") + th("majors", "sg_putt", "SG PUTT") +
+      (probs ? th("majors", "win_prob", "Win %") : "") + "</tr></thead><tbody>";
+    rows.forEach(function (g, i) {
+      var mh = g.major_course_history || {}, ah = g.all_majors_history || {}, vh = g.venue_history || {}, rf = g.recent_form || {};
+      html += '<tr><td class="l pv-muted">' + (i + 1) + '</td><td class="l name">' + esc(dispName(g.name)) + "</td><td>" + (g.dg_rank == null ? "—" : g.dg_rank) + "</td><td>" + fitBadge(g.fit_score) + "</td>";
+      if (!mh.starts) html += '<td class="pv-muted">0</td><td class="pv-muted">—</td><td class="pv-muted">—</td><td class="pv-muted">—</td><td class="pv-muted">—</td>';
+      else html += "<td>" + mh.starts + "</td><td>" + n1(mh.avg_finish) + "</td><td>" + (mh.best_finish == null ? "—" : mh.best_finish) + "</td><td>" + (mh.top_10s || 0) + "</td><td>" + sg(mh.avg_sg_total) + "</td>";
+      html += "<td>" + (vh.starts || 0) + "</td><td>" + (vh.starts ? n1(vh.avg_finish) : '<span class="pv-muted">—</span>') + "</td>";
+      if (!ah.starts) html += '<td class="pv-muted">0</td><td class="pv-muted">—</td><td class="pv-muted">—</td><td class="pv-muted">—</td>';
+      else html += "<td>" + ah.starts + "</td><td>" + (ah.top_10s || 0) + "</td><td>" + n1(ah.avg_finish) + "</td><td>" + sg(ah.avg_sg_total) + "</td>";
+      html += "<td>" + n1(g.key_stat_fit) + "</td><td>" + sg(rf.avg_sg) + "</td><td>" + sg(g.sg_total) + "</td><td>" + sg(g.sg_ott) + "</td><td>" + sg(g.sg_app) + "</td><td>" + sg(g.sg_arg) + "</td><td>" + sg(g.sg_putt) + "</td>";
+      if (probs) html += "<td>" + pct(g.win_prob) + "</td>";
+      html += "</tr>";
+    });
+    if (!rows.length) html += '<tr><td colspan="24" class="pv-msg">No golfers match "' + esc(st.q) + '"</td></tr>';
+    html += "</tbody></table></div>";
+    html += '<div class="pv-note">925 Fit Score blends Data Golf skill, the Major key-stat fit, history at this Major, history across all four Majors and recent form (last 7 starts). Updated ' + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
+    body.innerHTML = html;
+    bindCommon("majors", body);
+    body.querySelectorAll("[data-pv-major]").forEach(function (b) {
+      b.addEventListener("click", function () { st.key = b.getAttribute("data-pv-major"); renderMajors(); });
+    });
+  }
+
+  function bindCommon(kind, body) {
+    var st = state[kind];
+    var rerender = kind === "majors" ? renderMajors : renderUpcoming;
+    body.querySelectorAll("[data-pv-sort]").forEach(function (h) {
+      h.addEventListener("click", function () {
+        var k = h.getAttribute("data-pv-sort");
+        if (st.sort === k) st.dir = st.dir === "desc" ? "asc" : "desc";
+        else { st.sort = k; st.dir = (k === "dg_rank" || k === "name" || /avg$/.test(k) && /ch_avg|mh_avg|ah_avg|vh_avg/.test(k)) ? "asc" : "desc"; }
+        rerender();
+      });
+    });
+    var inp = document.getElementById(kind === "majors" ? "pv-majors-search" : "pv-upcoming-search");
+    if (inp) inp.addEventListener("input", function () {
+      st.q = inp.value;
+      var pos = inp.selectionStart;
+      rerender();
+      var again = document.getElementById(inp.id);
+      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+    });
+  }
+  function render(kind) { if (kind === "majors") renderMajors(); else renderUpcoming(); }
+
+  function init() {
+    hookNav();
+    // switchMainTab may be defined later if scripts load out of order; retry once.
+    if (typeof window.switchMainTab !== "function") window.addEventListener("load", hookNav);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  window.pgaPreviewOpen = openTab;
+})();
 </script>
 </body>
 </html>
