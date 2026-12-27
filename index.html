@@ -2467,6 +2467,8 @@
                     <span class="text-slate-300">·</span>
                     <span class="text-slate-400">Course research (Trends / Base / Spec) sits under the chips</span>
                 </div>
+                <!-- Props course-constraint + weather context (course specialist & day/wave weather adjustments) -->
+                <div id="props-context-bar" class="px-5 py-2.5 border-b border-slate-100 bg-gradient-to-r from-sky-50 via-white to-emerald-50 text-[11px] text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-live="polite"></div>
                 <!-- Best bets summary (starts collapsed) -->
                 <div id="props-best-bets" class="border-b border-slate-100 bg-white" data-open="0">
                     <button type="button" onclick="togglePropsBestBets()" class="w-full px-5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition-colors">
@@ -28267,6 +28269,7 @@ function getPropsCourseBaseline() {
 
 function renderPropsTab() {
         try { renderPropsTournamentTrends(); } catch (e) {}
+        try { renderPropsContextBar(); } catch (e) { console.warn("props context bar", e); }
 
         const tbody = document.getElementById("props-table");
         if (!tbody) return;
@@ -28482,6 +28485,12 @@ function renderPropsTab() {
                         projVal: proj.expected,
                         specAvg: proj.specAvg != null ? proj.specAvg : null,
                         specN: proj.specN || 0,
+                        baseProjection: proj.baseProjection != null ? proj.baseProjection : null,
+                        courseSpecialistAdj: proj.courseSpecialistAdj != null ? proj.courseSpecialistAdj : null,
+                        weatherAdj: proj.weatherAdj != null ? proj.weatherAdj : null,
+                        courseConstraints: proj.courseConstraints || "",
+                        weatherSummary: proj.weatherSummary || "",
+                        teeWave: proj.teeWave || "",
                         hitProb,
                         noVig: nv, // no-vig for THIS side before any flip
                         bookImp,
@@ -28849,7 +28858,7 @@ function renderPropsTab() {
                 })()}</td>
                 <td class="px-2 py-2 text-center font-semibold ${row.playerAvg != null && row.playerAvg >= 0 ? "text-emerald-700" : (row.playerAvg != null ? "text-red-600" : "text-slate-600")}" title="Strokes: season/recent SG Total. Other props: relative vs field. + = better.">${row.playerAvg == null ? "—" : ((row.playerAvg >= 0 ? "+" : "") + fmt(row.playerAvg, 2))}</td>
                 <td class="px-2 py-2 text-center text-slate-600">${fmt(row.courseAvg, 2)}</td>
-                <td class="px-2 py-2 text-center font-semibold text-slate-900" title="${row.specAvg != null ? ("Spec trait avg: " + Number(row.specAvg).toFixed(2) + (row.specN ? " RDs(" + row.specN + ")" : "") + " · blended into proj") : "Projected absolute value"}">${fmt(row.projVal, 2)}${row.specAvg != null ? `<div class="text-[9px] font-medium text-indigo-600 tabular-nums">spec ${fmt(row.specAvg, 2)}</div>` : ""}</td>
+                <td class="px-2 py-2 text-center font-semibold text-slate-900" title="${propsContextTitle(row)}${row.specAvg != null ? ("Spec trait avg: " + Number(row.specAvg).toFixed(2) + (row.specN ? " RDs(" + row.specN + ")" : "") + " · blended into proj") : "Projected absolute value"}">${fmt(row.projVal, 2)}${row.specAvg != null ? `<div class="text-[9px] font-medium text-indigo-600 tabular-nums">spec ${fmt(row.specAvg, 2)}</div>` : ""}${typeof propsContextBadgeHtml === "function" ? propsContextBadgeHtml(row) : ""}</td>
                 <td class="px-2 py-2 text-center text-slate-600" title="No-vig % of the suggested side">${fmtPct(row.priceProb != null ? row.priceProb : row.bookImp)}</td>
                 <td class="px-2 py-2 text-center ${hitBg(row.hitProb)}" title="${row.pushProb > 0.02 ? ("Win " + fmtPct(row.hitProb) + " · Push ~" + fmtPct(row.pushProb)) : "Chance suggested side wins"}">${fmtPct(row.hitProb)}${row.pushProb > 0.05 ? `<div class="text-[9px] text-slate-400">push ~${fmtPct(row.pushProb)}</div>` : ""}</td>
                 <td class="px-2 py-2 text-center"><span class="inline-block min-w-[56px] px-2 py-0.5 rounded text-xs ${evBg(row.edgePts)}" title="Likelihood % − Book %">${row.edgePts == null ? "—" : ((row.edgePts >= 0 ? "+" : "") + row.edgePts.toFixed(1) + "%")}</span></td>
@@ -29948,6 +29957,118 @@ function isBirdieMatchupProp(stat) {
     }
 
 
+// ── Props: course-constraint specialist + day/wave weather adjustments ──
+    // Source: additive columns on props_specialist(.csv/_upcoming.csv) written by
+    // scripts/props_context_adjustments.py (via generate_props_specialist.py).
+    function propsCtxStatKey(stat) {
+        const s = String(stat || "").toLowerCase();
+        if (!s || /matchup|finish|position|place|leaderboard|made cut|make cut|cut/.test(s)) return null;
+        if (/birdie/.test(s)) return "birdies_plus";
+        if (/bogey/.test(s)) return "bogeys";
+        if (/\bpars?\b/.test(s)) return "pars";
+        if (/fairway/.test(s)) return "fw";
+        if (/gir|greens? in regulation/.test(s)) return "gir";
+        if (/fantasy/.test(s)) return "fantasy";
+        if (/stroke|score/.test(s)) return "strokes";
+        return null;
+    }
+
+    function propsCtxNum(v) {
+        if (v == null || v === "") return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+    }
+
+    function propsCtxEsc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    /** Per-player, per-stat course + weather adjustment from the precomputed board. */
+    function propsContextAdjustment(playerName, stat) {
+        const key = propsCtxStatKey(stat);
+        if (!key || !playerName) return null;
+        let row = null;
+        try { row = (typeof propsSpecRowForPlayer === "function") ? propsSpecRowForPlayer(playerName) : null; } catch (e) { row = null; }
+        if (!row || !("course_specialist_adj_" + key in row)) return null; // older file without context columns
+        const courseAdj = propsCtxNum(row["course_specialist_adj_" + key]) || 0;
+        const weatherAdj = propsCtxNum(row["weather_adj_" + key]) || 0;
+        const envAdj = propsCtxNum(row["weather_env_adj_" + key]);
+        return {
+            key,
+            courseAdj,
+            weatherAdj,
+            envAdj,
+            total: courseAdj + weatherAdj,
+            constraints: row.course_constraints || "",
+            activeConstraints: row.course_constraints_active || "",
+            weatherSummary: row.weather_summary || "",
+            weatherStatus: row.weather_status || "",
+            wave: row.tee_wave || "",
+            teeTime: row.tee_time || "",
+        };
+    }
+
+    function propsContextEventInfo() {
+        const board = window.propsSpecialistBoard || [];
+        const first = board.find(r => r && ("course_constraints_active" in r || "weather_status" in r)) || null;
+        const base = (window.propsSpecialistBaselines && window.propsSpecialistBaselines.context) || null;
+        if (!first && !base) return null;
+        const active = (first && first.course_constraints_active) || (base && Array.isArray(base.course_constraints) ? base.course_constraints.map(c => c.label).join(" · ") : "") || "";
+        return {
+            course: (first && first.course_name) || (base && base.course_name) || "",
+            event: (first && first.event_name) || (base && base.event_name) || "",
+            active,
+            weatherSummary: (first && first.weather_summary) || (base && base.weather_summary) || "",
+            weatherStatus: (first && first.weather_status) || (base && base.weather_status) || "",
+        };
+    }
+
+    function renderPropsContextBar() {
+        const el = document.getElementById("props-context-bar");
+        if (!el) return;
+        const info = propsContextEventInfo();
+        if (!info) {
+            el.innerHTML = '<span class="text-slate-400">Course + weather adjustments load with the props specialist board.</span>';
+            return;
+        }
+        const chips = String(info.active || "").split("·").map(x => x.trim()).filter(Boolean);
+        const chipHtml = chips.length
+            ? chips.map(c => '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200">' + propsCtxEsc(c) + '</span>').join("")
+            : '<span class="text-slate-400">No course constraints on file for ' + propsCtxEsc(info.course || "this course") + '</span>';
+        const live = /^live/i.test(String(info.weatherStatus || ""));
+        const wxHtml = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ' + (live ? "bg-sky-50 text-sky-800 border-sky-200" : "bg-slate-50 text-slate-500 border-slate-200") + '" title="' + propsCtxEsc(info.weatherSummary) + '">' + (live ? "⛅ " : "") + propsCtxEsc(info.weatherSummary || "neutral / no live forecast") + '</span>';
+        el.innerHTML =
+            '<span class="font-bold uppercase tracking-wide text-[10px] text-slate-500">Course constraints</span>' +
+            '<span class="inline-flex flex-wrap gap-1">' + chipHtml + '</span>' +
+            '<span class="text-slate-300">|</span>' +
+            '<span class="font-bold uppercase tracking-wide text-[10px] text-slate-500">Weather</span>' + wxHtml +
+            '<span class="text-slate-400 basis-full sm:basis-auto">Proj = base + course specialist adj + weather adj (shrunk for sample size). Hover a Proj value for the breakdown.</span>';
+    }
+
+    function propsContextTitle(row) {
+        try {
+            if (!row || row.courseSpecialistAdj == null) return "";
+            const f = (v) => (v == null || isNaN(v)) ? "—" : Number(v).toFixed(2);
+            const sg = (v) => (Number(v) >= 0 ? "+" : "") + Number(v || 0).toFixed(2);
+            const bits = [
+                "Base " + f(row.baseProjection),
+                "Course specialist " + sg(row.courseSpecialistAdj) + (row.courseConstraints ? " (" + row.courseConstraints + ")" : ""),
+                "Weather " + sg(row.weatherAdj) + (row.teeWave ? " (" + row.teeWave + " wave)" : "") + (row.weatherSummary ? " · " + row.weatherSummary : ""),
+                "Adjusted " + f(row.projVal),
+            ];
+            return propsCtxEsc(bits.join(" | ")) + " | ";
+        } catch (e) { return ""; }
+    }
+
+    function propsContextBadgeHtml(row) {
+        if (!row || (row.courseSpecialistAdj == null && row.weatherAdj == null)) return "";
+        const c = Number(row.courseSpecialistAdj || 0), w = Number(row.weatherAdj || 0);
+        if (Math.abs(c) < 0.005 && Math.abs(w) < 0.005) return "";
+        const f = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+        const cls = (c + w) > 0 ? "text-emerald-700" : "text-rose-600";
+        return '<div class="text-[9px] font-medium tabular-nums ' + cls + '">C ' + f(c) + ' · W ' + f(w) + '</div>';
+    }
+
 function propProjectLine(playerName, stat, line, sideKey, opts) {
         opts = opts || {};
         const meta = propStatField(stat);
@@ -30026,6 +30147,20 @@ function propProjectLine(playerName, stat, line, sideKey, opts) {
             }
         } catch (e) { console.warn("prop specialist blend", e); }
 
+        // Course-constraint specialist + day/wave weather adjustments (additive, precomputed)
+        const baseProjection = expected;
+        let courseSpecialistAdj = 0, weatherAdj = 0, propsCtx = null;
+        try {
+            if (typeof propsContextAdjustment === "function" && !isFinishProp) {
+                propsCtx = propsContextAdjustment(playerName, stat);
+                if (propsCtx) {
+                    courseSpecialistAdj = propsCtx.courseAdj || 0;
+                    weatherAdj = propsCtx.weatherAdj || 0;
+                    if (expected != null) expected = expected + courseSpecialistAdj + weatherAdj;
+                }
+            }
+        } catch (e) { console.warn("props context adjustment", e); }
+
         // Convert projected absolute vs line into a RAW win probability.
         // Whole-number lines (common on PP count props) can PUSH — neither side wins.
         // OVER integer L wins only if X >= L+1; UNDER wins only if X <= L-1.
@@ -30096,6 +30231,14 @@ function propProjectLine(playerName, stat, line, sideKey, opts) {
             specAvg: (typeof specAvg !== "undefined") ? specAvg : null,
             specN: (typeof specN !== "undefined") ? specN : 0,
             specDetail: (typeof specDetail !== "undefined") ? specDetail : null,
+            baseProjection: (typeof baseProjection !== "undefined") ? baseProjection : null,
+            courseSpecialistAdj: (typeof courseSpecialistAdj !== "undefined") ? courseSpecialistAdj : 0,
+            weatherAdj: (typeof weatherAdj !== "undefined") ? weatherAdj : 0,
+            adjustedProjection: expected,
+            courseConstraints: (typeof propsCtx !== "undefined" && propsCtx) ? propsCtx.constraints : "",
+            weatherSummary: (typeof propsCtx !== "undefined" && propsCtx) ? propsCtx.weatherSummary : "",
+            weatherStatus: (typeof propsCtx !== "undefined" && propsCtx) ? propsCtx.weatherStatus : "",
+            teeWave: (typeof propsCtx !== "undefined" && propsCtx) ? propsCtx.wave : "",
         };
     }
 

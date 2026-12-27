@@ -23,6 +23,11 @@ on:
     branches: [main]
     paths:
       - "data/props_combined.csv"
+      - "data/weather.csv"
+      - "data/course_metadata.csv"
+      - "data/dg_field.csv"
+      - "data/upcoming_field.csv"
+      - "scripts/props_context_adjustments.py"
       - "data/field_player_logs.csv"
       - "data/field_player_logs_upcoming.csv"
       - "data/recent_form.csv"

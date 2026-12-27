@@ -687,6 +687,14 @@ def build_props_specialist_for_scope(scope: str, window: int | None = DEFAULT_WI
     out_path = scoped_path(DATA, "props_specialist.csv", scope)
     out.to_csv(out_path, index=False)
 
+    # Course-constraint specialist + day/wave weather adjustments (additive columns).
+    # Never let this step break the existing props-specialist output.
+    try:
+        from props_context_adjustments import apply_context_adjustments
+        apply_context_adjustments(scope, data_dir=DATA, log_traits=traits)
+    except Exception as e:
+        print("[props-context] adjustment step failed (existing columns kept):", e)
+
     with_bp = int(out["birdies_plus"].notna().sum())
     with_st = int(out["strokes"].notna().sum())
     print(
