@@ -314,6 +314,8 @@ def event_window(event_name: str, data_dir: Path) -> Tuple[Optional[datetime], O
     end = _parse_date(meta.get("date_end", ""))
     if start is None:
         for s in read_csv(data_dir / "dg_schedule.csv"):
+            if str(s.get("tour") or "pga").strip().lower() in ("euro", "kft"):
+                continue
             if events_match(s.get("event_name", ""), event_name):
                 start = _parse_date(s.get("start_date", ""))
                 if not meta:
@@ -435,6 +437,9 @@ def build_fantasy_points(
 ) -> List[Dict[str, Any]]:
     odds_by: Dict[Tuple[str, str], Dict[str, str]] = {}
     for o in odds_rows:
+        # Fantasy points are PGA DFS; ignore DP World / Korn Ferry odds rows.
+        if clean(o.get("tour")).upper() in ("DP WORLD", "EUR", "EURO", "KFT"):
+            continue
         odds_by[(clean(o.get("market")).lower(), norm_key(o.get("player_name", "")))] = o
     preds_event = clean(pred_rows[0].get("event_name")) if pred_rows else ""
     pred_by = {norm_key(p.get("player_name", "")): p for p in pred_rows}
@@ -532,8 +537,10 @@ def build_betting_odds(
         if true_p is None and baseline is not None:
             true_p = implied(baseline)
         tour = clean(r.get("tour")).upper() or "PGA"
-        if tour == "EURO":
-            tour = "EUR"
+        if tour in ("EURO", "EUR", "DP WORLD TOUR"):
+            tour = "DP WORLD"
+        elif tour in ("KORN FERRY", "KORN FERRY TOUR"):
+            tour = "KFT"
         out.append({
             "tour": tour,
             "market": market,
@@ -893,7 +900,9 @@ def generate(
     print("\n[betting_odds] source: data/dg_outrights.csv + data/dg_pre_tournament.csv")
     target = data_dir / "betting_odds.csv"
     odds_rows = build_betting_odds(outright_rows, pred_rows, stamp)
-    odds_event = clean(outright_rows[0].get("event_name")) if outright_rows else ""
+    # Judge "already finished" from the primary-tour event, not a DP World / KFT row.
+    primary_outrights = [r for r in outright_rows if clean(r.get("tour")).lower() not in ("euro", "kft")]
+    odds_event = clean((primary_outrights or outright_rows)[0].get("event_name")) if outright_rows else ""
     if odds_rows and not allow_finished and has_rows(target) and event_finished(odds_event, data_dir, today):
         print(f"  [skip] Data Golf odds event '{odds_event}' already finished; keeping existing betting_odds.csv")
         status["betting_odds"] = "kept-offseason"

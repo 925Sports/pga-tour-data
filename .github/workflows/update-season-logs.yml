@@ -71,10 +71,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/pga_tour_player_logs_*_PGA.csv data/pga_tour_player_logs_*_OTHER.csv data/freshness.json
-          git add data/upcoming_event_previews.json data/majors_previews.json 2>/dev/null || true
+          git add data/upcoming_event_previews.json data/upcoming_event_previews_euro.json data/upcoming_event_previews_kft.json data/majors_previews.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to season logs"
             exit 0
           fi
           git commit -m "Auto-update Data Golf historical season logs"
-          bash scripts/safe_push.sh "data/pga_tour_player_logs_*_PGA.csv" "data/pga_tour_player_logs_*_OTHER.csv" data/freshness.json data/upcoming_event_previews.json data/majors_previews.json
+          bash scripts/safe_push.sh "data/pga_tour_player_logs_*_PGA.csv" "data/pga_tour_player_logs_*_OTHER.csv" data/freshness.json data/upcoming_event_previews.json data/upcoming_event_previews_euro.json data/upcoming_event_previews_kft.json data/majors_previews.json

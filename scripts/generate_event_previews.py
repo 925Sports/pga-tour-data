@@ -1788,6 +1788,376 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
     return upcoming, majors
 
 
+
+# --------------------------------------------------------------------------- other tours (DP World Tour / Korn Ferry Tour)
+OTHER_TOURS = {
+    "euro": {
+        "label": "DP World Tour",
+        "primary": "EURO",
+        "preview": "pre_tournament_preview_euro.csv",
+        "stats": ("dp_world_season_stats.csv", "pga_season_stats.csv", "korn_ferry_season_stats.csv"),
+        "out": "upcoming_event_previews_euro.json",
+        "default_field": 132,
+    },
+    "kft": {
+        "label": "Korn Ferry Tour",
+        "primary": "KFT",
+        "preview": "pre_tournament_preview_kft.csv",
+        "stats": ("korn_ferry_season_stats.csv", "pga_season_stats.csv", "dp_world_season_stats.csv"),
+        "out": "upcoming_event_previews_kft.json",
+        "default_field": 144,
+    },
+}
+OTHER_FIELD_NOTES = {
+    "euro": "Projected likely field based on recent attendance at this event, past champions, DP World Tour membership and recent DP World Tour starts, and 925 rankings.",
+    "kft": "Projected likely field based on recent attendance at this event, past champions, Korn Ferry Tour membership and recent Korn Ferry Tour starts, and 925 rankings.",
+}
+NON_EVENT_RE = re.compile(r"qualifying|q-school|tour school", re.I)
+
+
+def load_other_logs(data_dir: Path, tour: str) -> pd.DataFrame:
+    """Round-level season logs for one non-PGA tour (euro / kft) from the *_OTHER.csv files."""
+    files = sorted(glob.glob(str(data_dir / "pga_tour_player_logs_*_OTHER.csv")))
+    frames = []
+    for f in files:
+        try:
+            df = read_csv(Path(f), usecols=lambda c: c in LOG_COLS)
+        except Exception as e:  # pragma: no cover
+            print(f"  skip {Path(f).name}: {e}")
+            continue
+        if df.empty or "tour" not in df.columns:
+            continue
+        df = df[df["tour"].astype(str).str.lower().eq(tour)]
+        if not df.empty:
+            frames.append(df)
+    if not frames:
+        return pd.DataFrame(columns=LOG_COLS)
+    return pd.concat(frames, ignore_index=True)
+
+
+def load_tour_season_stats(data_dir: Path, files: tuple) -> dict:
+    out: dict = {}
+    for fname in files:
+        df = read_csv(data_dir / fname)
+        if df.empty or "player" not in df.columns:
+            continue
+        for _, r in df.iterrows():
+            k = name_key(r.get("player"))
+            if k and k not in out:
+                out[k] = {c: num(r.get(c)) for c in df.columns}
+    return out
+
+
+def other_tour_schedule_events(data_dir: Path, tour: str, today: date) -> tuple[list[dict], str]:
+    cfg = OTHER_TOURS[tour]
+    events: list[dict] = []
+    sch = read_csv(data_dir / "dg_schedule.csv")
+    if not sch.empty and "tour" in sch.columns:
+        for _, r in sch.iterrows():
+            if str(r.get("tour", "")).strip().lower() != tour:
+                continue
+            sd = to_date(r.get("start_date"))
+            status = str(r.get("status", "")).lower()
+            name = str(r.get("event_name") or "").strip()
+            if sd is None or not name or NON_EVENT_RE.search(name):
+                continue
+            if status == "completed" and sd < today:
+                continue
+            if sd + timedelta(days=4) < today:
+                continue
+            events.append({
+                "event_id": r.get("event_id"),
+                "event_name": display_name(name),
+                "course": str(r.get("course") or "").strip(),
+                "location": str(r.get("location") or "").strip(),
+                "start_date": sd.isoformat(),
+                "end_date": (sd + timedelta(days=3)).isoformat(),
+                "season": int(num(r.get("season")) or sd.year),
+                "status": status or "upcoming",
+                "source": "dg_schedule",
+            })
+    if events:
+        events.sort(key=lambda e: e["start_date"])
+        return events, "dg_schedule"
+
+    prev = read_csv(data_dir / cfg["preview"])
+    if prev.empty:
+        return [], "none"
+    rows = []
+    for _, r in prev.iterrows():
+        fd = to_date(r.get("TOURNAMENT FINISHING DATE"))
+        if fd is None or fd < today:
+            continue
+        name = str(r.get("TOURNAMENT") or "").strip()
+        if not name or "TBD" in name.upper() or NON_EVENT_RE.search(name):
+            continue
+        rows.append({
+            "event_id": None,
+            "event_name": display_name(name),
+            "course": display_name(_row_val(r, "COURSE NAME") or ""),
+            "location": display_location(_row_val(r, "LOCATION") or ""),
+            "start_date": (fd - timedelta(days=3)).isoformat(),
+            "end_date": fd.isoformat(),
+            "season": int(num(r.get("SEASON")) or fd.year),
+            "status": "upcoming",
+            "source": "pre_tournament_preview",
+            "_preview_row": r,
+        })
+    rows.sort(key=lambda e: e["start_date"])
+    return rows, ("pre_tournament_preview" if rows else "none")
+
+
+class TourFieldContext:
+    """Attendance / activity signals for DP World Tour or Korn Ferry Tour projections."""
+
+    def __init__(self, players: pd.DataFrame, ev_logs: pd.DataFrame, base: dict, primary: str):
+        self.ev = ev_logs
+        self.primary = primary
+        self.tour: dict[str, str] = {}
+        self.rank: dict[str, int] = {}
+        if not players.empty:
+            for _, r in players.iterrows():
+                k = r["pkey"]
+                if not k:
+                    continue
+                self.tour[k] = str(r.get("primary_tour") or "").upper()
+                rk = num(r.get("datagolf_rank"))
+                self.rank[k] = int(rk) if rk is not None else 9999
+        self.keys = [k for k in base]
+        self.max_season = int(ev_logs["season"].max()) if not ev_logs.empty and ev_logs["season"].notna().any() else None
+        self._event_cache: dict = {}
+        self._starts: dict = {}
+
+    def recent_seasons(self, target_season: int | None, n: int = 2) -> list[int]:
+        if self.max_season is None:
+            return []
+        # The target season's edition has not been played yet, so "last year" is the
+        # season before it (the target season may already hold earlier events).
+        last = self.max_season if target_season is None else min(self.max_season, int(target_season) - 1)
+        return [last - i for i in range(n)]
+
+    def event_rows(self, name: str) -> pd.DataFrame:
+        if name in self._event_cache:
+            return self._event_cache[name]
+        if self.ev.empty:
+            out = self.ev
+        else:
+            names = self.ev["event_name"].fillna("").unique()
+            matched = {u for u in names if same_event_family(u, name) or events_match(u, name)}
+            out = self.ev[self.ev["event_name"].fillna("").isin(matched)]
+        self._event_cache[name] = out
+        return out
+
+    def starts(self, target_season: int | None) -> dict:
+        if target_season in self._starts:
+            return self._starts[target_season]
+        seasons = set(self.recent_seasons(target_season, 2))
+        out: dict = {}
+        if not self.ev.empty and seasons:
+            sub = self.ev[self.ev["season"].isin(seasons)]
+            out = {k: int(len(g)) for k, g in sub.groupby("pkey")}
+        self._starts[target_season] = out
+        return out
+
+    def is_tour_regular(self, k: str, target_season: int | None) -> bool:
+        st = self.starts(target_season).get(k, 0)
+        if self.tour.get(k) == self.primary and st >= 2:
+            return True
+        return st >= 5
+
+    def edition_sizes(self, name: str, target_season: int | None, n: int = 3) -> list[int]:
+        rows = self.event_rows(name)
+        if rows.empty:
+            return []
+        sizes = rows.groupby("season")["pkey"].nunique().sort_index()
+        sizes = sizes[sizes >= 10]
+        return [int(x) for x in sizes.tail(n).tolist()]
+
+
+def project_other_tour_field(ctx: TourFieldContext, ev: dict, tour: str) -> dict:
+    name = ev["event_name"]
+    season = ev.get("season")
+    sizes = ctx.edition_sizes(name, season)
+    med = _median(sizes)
+    target = int(round(med)) if med else OTHER_TOURS[tour]["default_field"]
+    target = max(20, min(target, 160))
+
+    # attendance: reuse PGA helper (it relies only on event_rows / recent_seasons)
+    att = _attendance(ctx, name, season)
+    starts = ctx.starts(season)
+    scored = []
+    for k in ctx.keys:
+        a = att.get(k) or {"ago": set(), "wins": 0, "top10": 0}
+        ago = a["ago"]
+        regular = ctx.is_tour_regular(k, season)
+        st = starts.get(k, 0)
+        recent_here = bool(ago & {1, 2})
+        if not regular and not recent_here and not (st >= 2 and ago):
+            continue
+        score = 0.0
+        w = {1: 40, 2: 30, 3: 17, 4: 9, 5: 4, 6: 2}
+        for x in ago:
+            score += w.get(x, 0)
+        if {1, 2} <= ago:
+            score += 18
+        if {1, 2, 3} <= ago:
+            score += 8
+        if a["wins"]:
+            score += 22
+        score += min(a["top10"], 3) * 5
+        if regular:
+            score += 14
+        score += min(st, 20) * 0.8
+        rk = ctx.rank.get(k, 9999)
+        score += max(0.0, 30.0 - rk * 0.12)
+        if ctx.tour.get(k) == ctx.primary:
+            score += 6
+        scored.append((score, rk, k, ago, a, regular))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    chosen = scored[:target]
+    top = chosen[0][0] if chosen else 1.0
+    out, order = {}, []
+    tour_short = "DP World Tour" if tour == "euro" else "Korn Ferry Tour"
+    for score, rk, k, ago, a, regular in chosen:
+        if a["wins"]:
+            reason = "Past Champ"
+        else:
+            tag = _years_tag(ago)
+            if tag:
+                reason = tag
+            elif regular:
+                reason = tour_short + " Regular"
+            elif rk <= 50:
+                reason = "Top 50 Ranked"
+            else:
+                reason = "Likely Starter"
+        like = round(max(1.0, min(99.0, 100.0 * score / top)), 1) if top > 0 else 50.0
+        out[k] = {"field_likelihood": like, "field_reason": reason}
+        order.append(k)
+    return {"type": tour, "target": target, "order": order, "players": out,
+            "note": OTHER_FIELD_NOTES[tour], "history_sizes": sizes}
+
+
+def build_other_tour(data_dir: Path, tour: str, today: date, max_events: int, top_n: int,
+                     players: pd.DataFrame | None = None) -> dict:
+    cfg = OTHER_TOURS[tour]
+    if players is None:
+        players = load_players(data_dir)
+    season_stats = load_tour_season_stats(data_dir, cfg["stats"])
+    book = StatBook(players, season_stats)
+    logs = load_other_logs(data_dir, tour)
+    ev_logs = event_level(logs)
+    recent = recent_form_table(ev_logs, 7)
+    preview = read_csv(data_dir / cfg["preview"])
+    meta = read_csv(data_dir / "course_metadata.csv")
+    base = build_golfer_base(players, book)
+    ctx = TourFieldContext(players, ev_logs, base, cfg["primary"])
+    ranked = [k for k in players["pkey"].tolist() if k] if "pkey" in players.columns else []
+    tour_ranked = [k for k in ranked if ctx.tour.get(k) == cfg["primary"]]
+    ref_pool = (tour_ranked + [k for k in ranked[:150] if k not in set(tour_ranked)])[:150] or ranked[:150]
+
+    def pct_against_ref(metric_fn, keys):
+        ref_vals = sorted([metric_fn(k) for k in ref_pool if metric_fn(k) is not None])
+        out = {}
+        for k in keys:
+            v = metric_fn(k)
+            if v is None or not ref_vals:
+                out[k] = None
+                continue
+            below = sum(1 for x in ref_vals if x < v)
+            equal = sum(1 for x in ref_vals if x == v)
+            out[k] = (below + 0.5 * equal) / len(ref_vals) * 100.0
+        return out
+
+    events, sched_source = other_tour_schedule_events(data_dir, tour, today)
+    events = events[:max_events]
+    print(f"{cfg['label']} upcoming events: {len(events)} (source={sched_source}); log player-events={len(ev_logs)}")
+    out_events = []
+    for ev in events:
+        prow = ev.pop("_preview_row", None)
+        if prow is None:
+            prow = find_preview_row(preview, ev["event_name"], ev["course"], ev.get("season"))
+            if prow is None:
+                prow = find_preview_row(preview, ev["event_name"], ev["course"])
+        mrow = find_metadata_row(meta, ev["event_name"], ev["course"] or (_row_val(prow, "COURSE NAME") or ""))
+        course = ev["course"] or (_row_val(prow, "COURSE NAME") or "") or (_row_val(mrow, "course_name") or "")
+        prof = course_profile(prow, mrow)
+        labels = key_stat_labels(prow, mrow)
+        weights = upcoming_weights(labels, prof)
+
+        proj = project_other_tour_field(ctx, ev, tour)
+        order = proj["order"]
+        pool = order[:top_n] if top_n else order
+        if not pool:
+            pool = tour_ranked[:top_n] or ranked[:top_n]
+        field_meta = proj["players"]
+
+        ch_logs = course_history_for(ev_logs, course, ev["event_name"])
+        hists = {k: (summarize_history(ch_logs[ch_logs["pkey"] == k]) if not ch_logs.empty else {"starts": 0}) for k in pool}
+        hist_scores = combine_history_scores(hists)
+        pct_cache = {"_pool": ref_pool}
+        stat_fit = weighted_stat_fit(pool, [(w["metric"], w["w"], w["lower_better"]) for w in weights], pct_cache, book)
+        rf_pct = pct_against_ref(lambda k: (recent.get(k) or {}).get("sg_sum"), pool)
+        sk_pct = pct_against_ref(lambda k: book.get(k, "sg_total"), pool)
+
+        golfers = []
+        for k in pool:
+            if k not in base:
+                continue
+            b = base[k]
+            comps = {"skill": sk_pct.get(k), "stat_fit": stat_fit.get(k),
+                     "course_history": hist_scores.get(k), "recent_form": rf_pct.get(k)}
+            g = {
+                "name": b["name"],
+                "dg_rank": b["dg_rank"],
+                "fit_score": fit_blend(comps, UPCOMING_FIT_WEIGHTS),
+                "stat_fit_score": rnd(stat_fit.get(k), 1),
+                "course_history": hists[k],
+                "recent_form": recent.get(k) or {"starts": 0},
+            }
+            g.update(b["sg"])
+            if k in field_meta:
+                g.update(field_meta[k])
+            golfers.append(g)
+        golfers.sort(key=lambda g: (-g["fit_score"], g["dg_rank"] or 9999))
+        out_events.append({
+            "event_name": ev["event_name"],
+            "start_date": ev["start_date"],
+            "end_date": ev["end_date"],
+            "season": ev.get("season"),
+            "course": course,
+            "location": ev.get("location") or prof.get("location"),
+            "schedule_source": ev.get("source"),
+            "course_profile": prof,
+            "key_stats": [{"label": w["label"], "metric": w["metric"], "weight": round(w["w"], 3)} for w in weights],
+            "field_status": "projected",
+            "field_status_label": "Likely Field",
+            "field_type": tour,
+            "field_note": proj["note"],
+            "field_event_name": None,
+            "field_size": len(golfers),
+            "projected_field_size": len(order) or len(golfers),
+            "has_probs": False,
+            "golfers": golfers,
+        })
+        print(f"  {ev['event_name']} | {course} | likely field={len(order)} | shown={len(golfers)}")
+
+    label = cfg["label"]
+    return {
+        "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "as_of": today.isoformat(),
+        "tour": tour,
+        "tour_label": label,
+        "schedule_source": sched_source,
+        "fit_weights": UPCOMING_FIT_WEIGHTS,
+        "notes": {
+            "fit_score": "0-100 Cheat Sheet-style blend of 925 Model skill, course key-stat fit, course history and last-7-start form.",
+            "likely_field": OTHER_FIELD_NOTES[tour],
+            "empty": f"No upcoming {label} events are scheduled right now. Previews appear automatically when the next {label} schedule is published.",
+        },
+        "events": out_events,
+    }
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data-dir", default=str(DATA))
@@ -1807,6 +2177,15 @@ def main(argv=None) -> int:
     n2 = write_json_atomic(data_dir / MAJORS_OUT, majors)
     print(f"Wrote {UPCOMING_OUT}: {n1/1024:.1f} KB, events={len(upcoming['events'])}")
     print(f"Wrote {MAJORS_OUT}: {n2/1024:.1f} KB, majors={len(majors['majors'])}")
+    # DP World Tour / Korn Ferry Tour previews: separate lazy-loaded files so the
+    # PGA upcoming_event_previews.json stays untouched. Never fail the PGA build.
+    for tour in ("euro", "kft"):
+        try:
+            payload = build_other_tour(data_dir, tour, today, args.max_events, args.top_n)
+            n = write_json_atomic(data_dir / OTHER_TOURS[tour]["out"], payload)
+            print(f"Wrote {OTHER_TOURS[tour]['out']}: {n/1024:.1f} KB, events={len(payload['events'])}")
+        except Exception as e:
+            print(f"  [warn] {tour} previews skipped: {e}", file=sys.stderr)
     return 0
 
 
