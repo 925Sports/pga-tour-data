@@ -3467,6 +3467,7 @@
                         <div id="modal-player-meta" class="text-sm text-slate-400 mt-1"></div>
                         <div id="modal-player-datatag" class="mt-1.5"></div>
                         <div id="modal-player-odds" class="text-xs text-slate-500 mt-1"></div>
+                        <div id="modal-player-news-badge" class="mt-1.5"></div>
                     </div>
                 </div>
                 <div id="modal-player-counter" class="hidden sm:flex flex-col items-end justify-center text-right flex-shrink-0 max-w-[220px] pr-2"></div>
@@ -16306,6 +16307,9 @@ el.innerHTML = `
 
     function showModal(player) {
         currentModalPlayer = player;
+        try {
+            if (typeof ensurePlayerNewsLoaded === "function") ensurePlayerNewsLoaded().then(() => { try { updateModalNewsBadge(); } catch (e) {} }).catch(() => {});
+        } catch (e) {}
         const name = player.name_adjusted || player.player_name || "Player";
         document.getElementById("modal-player-name").textContent =
             (typeof formatPlayerDisplayName === "function" ? formatPlayerDisplayName(name) : name);
@@ -17704,6 +17708,170 @@ el.innerHTML = `
     }
 
     
+
+    // ---------- News & Injury Report (golfer profile) ----------
+    // Lazy-loaded once, after the page is idle, from data/player_news.json. Never blocks initial load.
+    let playerNewsDoc = null;
+    let _playerNewsPromise = null;
+    const PLAYER_NEWS_URLS = [
+        "data/player_news.json",
+        `${typeof DATA_BASE !== "undefined" ? DATA_BASE : "https://raw.githubusercontent.com/925Sports/pga-tour-data/main/data"}/player_news.json`,
+    ];
+
+    function ensurePlayerNewsLoaded() {
+        if (playerNewsDoc) return Promise.resolve(playerNewsDoc);
+        if (_playerNewsPromise) return _playerNewsPromise;
+        _playerNewsPromise = (async () => {
+            for (const u of PLAYER_NEWS_URLS) {
+                try {
+                    const res = await fetch(u + (u.includes("?") ? "&" : "?") + "v=" + Math.floor(Date.now() / 3600000), { cache: "no-cache" });
+                    if (!res.ok) continue;
+                    const doc = await res.json();
+                    if (doc && typeof doc === "object" && doc.players) { playerNewsDoc = doc; break; }
+                } catch (e) { /* try next */ }
+            }
+            return playerNewsDoc;
+        })();
+        return _playerNewsPromise;
+    }
+
+    function playerNewsEsc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function lookupPlayerNews(name) {
+        if (!playerNewsDoc || !playerNewsDoc.players || !name) return null;
+        const players = playerNewsDoc.players;
+        try {
+            const k = typeof nameKey === "function" ? nameKey(name) : "";
+            if (k && players[k]) return players[k];
+        } catch (e) {}
+        for (const key of Object.keys(players)) {
+            const p = players[key];
+            if (p && p.name && typeof namesMatch === "function" && namesMatch(p.name, name)) return p;
+        }
+        return null;
+    }
+
+    function playerNewsDate(iso) {
+        if (!iso) return "";
+        const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return playerNewsEsc(iso);
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `${months[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+    }
+
+    function playerNewsCategoryPill(it) {
+        const cat = String(it.category || "news");
+        const text = `${it.headline || ""} ${it.summary || ""}`;
+        if (cat === "wd") return { label: "WD", cls: "bg-rose-500/20 text-rose-200 border-rose-500/40" };
+        if (cat === "injury") {
+            if (/\b(health|rehab|recover\w*|illness|ill|flu|medical)\b/i.test(text) && !/\binjur/i.test(text)) {
+                return { label: "Health Update", cls: "bg-amber-500/20 text-amber-200 border-amber-500/40" };
+            }
+            return { label: "Injury", cls: "bg-amber-500/20 text-amber-200 border-amber-500/40" };
+        }
+        if (cat === "equipment") return { label: "Form &amp; Notes", cls: "bg-violet-500/20 text-violet-200 border-violet-500/40" };
+        return { label: "News", cls: "bg-sky-500/20 text-sky-200 border-sky-500/40" };
+    }
+
+    function playerNewsStatusBadge(rec) {
+        const st = rec && rec.status;
+        if (st === "WD") return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-rose-500/20 text-rose-200 border-rose-500/40">WD</span>`;
+        if (st === "Injury Watch") return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-amber-500/20 text-amber-200 border-amber-500/40">Injury Watch</span>`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold bg-emerald-500/15 text-emerald-200 border-emerald-500/30">No Active Injury Reports</span>`;
+    }
+
+    function playerNewsSectionHtml(name) {
+        const loaded = !!playerNewsDoc;
+        const rec = lookupPlayerNews(name);
+        const items = rec && Array.isArray(rec.items) ? rec.items.slice() : [];
+        items.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        let bodyHtml;
+        if (!loaded) {
+            bodyHtml = `<div class="text-xs text-slate-500 py-2">Checking latest news &amp; injury updates…</div>`;
+        } else if (!items.length) {
+            bodyHtml = `<div class="text-sm text-slate-400 py-2">No recent injury reports or news updates on file.</div>`;
+        } else {
+            bodyHtml = `<ol class="divide-y divide-slate-700/60">` + items.map(it => {
+                const pill = playerNewsCategoryPill(it);
+                const date = playerNewsDate(it.date);
+                const head = playerNewsEsc(it.headline || "");
+                const summ = playerNewsEsc(it.summary || "");
+                return `<li class="py-2.5">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wide ${pill.cls}">${pill.label}</span>
+                        ${date ? `<span class="text-[11px] text-slate-400 tabular-nums">${date}</span>` : ""}
+                    </div>
+                    <div class="text-sm font-semibold text-slate-100 leading-snug">${head}</div>
+                    ${summ ? `<div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${summ}</div>` : ""}
+                </li>`;
+            }).join("") + `</ol>`;
+        }
+        const updated = playerNewsDoc && playerNewsDoc.updated_at ? playerNewsDate(String(playerNewsDoc.updated_at).slice(0, 10)) : "";
+        return `<section id="player-news-report" class="mt-4 mb-4 rounded-xl border border-slate-700 bg-slate-800/50 p-4" aria-label="News &amp; Injury Report">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-1 h-4 rounded bg-amber-400/80"></span>
+                    <h3 class="text-sm font-bold text-slate-100 tracking-wide">News &amp; Injury Report</h3>
+                </div>
+                ${loaded ? playerNewsStatusBadge(rec) : ""}
+            </div>
+            ${bodyHtml}
+            <div class="mt-2 pt-2 border-t border-slate-700/60 text-[10px] text-slate-500">925 news desk${updated ? ` · updated ${updated}` : ""} · notes are informational; confirm status before lock.</div>
+        </section>`;
+    }
+
+    function updateModalNewsBadge() {
+        try {
+            const host = document.getElementById("modal-player-news-badge");
+            if (!host) return;
+            const player = currentModalPlayer;
+            if (!player || !playerNewsDoc) { host.innerHTML = ""; return; }
+            const name = player.name_adjusted || player.player_name || "";
+            const rec = lookupPlayerNews(name);
+            let label = "News &amp; Injury Report";
+            let cls = "bg-slate-800 text-slate-300 border-slate-600 hover:border-slate-400";
+            if (rec && rec.status === "WD") { label = "WD · News &amp; Injury"; cls = "bg-rose-500/20 text-rose-200 border-rose-500/40"; }
+            else if (rec && rec.status === "Injury Watch") { label = "Injury Watch · News &amp; Injury"; cls = "bg-amber-500/20 text-amber-200 border-amber-500/40"; }
+            else if (rec && rec.items && rec.items.length) { label = `News &amp; Injury · ${rec.items.length}`; }
+            host.innerHTML = `<button type="button" onclick="openPlayerNewsReport()" class="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-semibold ${cls}" title="Open this golfer's News &amp; Injury Report">${label}</button>`;
+        } catch (e) { console.warn("news badge", e); }
+    }
+
+    function openPlayerNewsReport() {
+        try {
+            if (typeof switchModalTab === "function") switchModalTab(1);
+            const go = () => {
+                const el = document.getElementById("player-news-report");
+                if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "start" });
+            };
+            setTimeout(go, 350);
+            setTimeout(go, 1200);
+        } catch (e) { console.warn(e); }
+    }
+
+    function refreshPlayerNewsViews() {
+        updateModalNewsBadge();
+        try {
+            const modal = document.getElementById("player-modal");
+            if (modal && !modal.classList.contains("hidden") && window._modalTabIdx === 1 && currentModalPlayer
+                && document.getElementById("player-news-report") && typeof renderModalProfile === "function") {
+                renderModalProfile(currentModalPlayer);
+            }
+        } catch (e) {}
+    }
+
+    (function schedulePlayerNewsLoad() {
+        const start = () => {
+            const kick = () => ensurePlayerNewsLoaded().then(refreshPlayerNewsViews).catch(() => {});
+            if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(kick, { timeout: 4000 });
+            else setTimeout(kick, 1500);
+        };
+        if (document.readyState === "complete") start();
+        else window.addEventListener("load", start, { once: true });
+    })();
+
     function renderModalProfile(player) {
         const body = document.getElementById("modal-body");
         const name = player.name_adjusted || player.player_name || "";
@@ -18040,6 +18208,8 @@ el.innerHTML = `
                     <div class="px-2 pb-3">${bioCard}</div>
                 </details>
 
+                ${typeof playerNewsSectionHtml === "function" ? playerNewsSectionHtml(name) : ""}
+
                 <div class="flex gap-2">
                     <button type="button" onclick="switchModalTab(0)" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-semibold text-slate-200">Game Log</button>
                     <button type="button" onclick="switchModalTab(2)" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-semibold text-slate-200">Course</button>
@@ -18050,6 +18220,7 @@ el.innerHTML = `
         body.innerHTML = `
             <div class="p-5">
                 ${bioCard}
+                ${typeof playerNewsSectionHtml === "function" ? playerNewsSectionHtml(name) : ""}
                 <div class="flex flex-wrap items-center gap-3 mb-3 text-xs">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-sky-400 inline-block rounded"></span> Course</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-orange-400 inline-block rounded"></span> Season</span>

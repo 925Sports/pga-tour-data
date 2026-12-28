@@ -1,0 +1,1471 @@
+{
+ "updated_at": "2026-12-28T02:39:09Z",
+ "summary": {
+  "golfers_with_news": 69,
+  "items": 142,
+  "wd_alerts": 12,
+  "injury_watch": 1,
+  "active_alerts": 13,
+  "recent_items_matched": 172,
+  "feed_items_seen": 244
+ },
+ "players": {
+  "aaronrai": {
+   "name": "Aaron Rai",
+   "status": "Clear",
+   "latest_date": "2026-09-17",
+   "items": [
+    {
+     "date": "2026-09-17",
+     "category": "news",
+     "headline": "Rai, Lagergren share BMW Championship lead as McIlroy falters late",
+     "summary": "PGA champion Aaron Rai and Joakim Lagergren of Sweden both shot 6-under 66 on Wednesday and share the lead after first-round play at the BMW Championship at Wentworth."
+    }
+   ]
+  },
+  "aaronwise": {
+   "name": "Aaron Wise",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "adriendumontdechassart": {
+   "name": "Adrien Dumont de Chassart",
+   "status": "Recent Note",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Sigg, Hoey, Dumont de Chassart, Watkins, Ponder get PGA Tour cards at Q-school",
+     "summary": "Greyson Sigg, Rico Hoey, Adrien Dumont de Chassart, Matthew Watkins and Thomas Ponder secured the five PGA Tour spots available at Q-school on Sunday."
+    }
+   ]
+  },
+  "alexfitzpatrick": {
+   "name": "Alex Fitzpatrick",
+   "status": "Recent Note",
+   "latest_date": "2026-12-14",
+   "items": [
+    {
+     "date": "2026-12-14",
+     "category": "news",
+     "headline": "England's Fitzpatrick & Woad win mixed event",
+     "summary": "Alex Fitzpatrick and Lottie Woad equal the tournament record of 28 under to win the 2026 Grant Thornton Invitational."
+    },
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Fitzpatrick & Woad win Grant Thornton Invitational",
+     "summary": "English pair Alex Fitzpatrick and Lottie Woad finish 28 under to win the 2026 Grant Thornton Invitational."
+    }
+   ]
+  },
+  "benjames": {
+   "name": "Ben James",
+   "status": "Clear",
+   "latest_date": "2026-11-09",
+   "items": [
+    {
+     "date": "2026-11-09",
+     "category": "news",
+     "headline": "Blades Brown, 19, outlasts Ben James, becomes youngest PGA Tour winner since '38",
+     "summary": "Blades Brown, 19, became the youngest PGA Tour winner in 88 years Sunday when he won the World Wide Technology Championship in a playoff."
+    },
+    {
+     "date": "2026-11-08",
+     "category": "news",
+     "headline": "Ben James closes in on 1st PGA Tour title with 4-shot lead in Mexico",
+     "summary": "Ben James made the most of another 36-hole lead with birdies on his opening three holes that propelled him to a 6-under 66 and a four-shot lead Saturday in the World Wide Technology Championship as he closes in on his first PGA Tour title."
+    },
+    {
+     "date": "2026-11-07",
+     "category": "news",
+     "headline": "Ben James fires another low round, takes 1-shot lead after 64 in Los Cabos",
+     "summary": "Ben James had his 14th round of 65 or lower in 13 tournaments since turning pro this summer, shooting an 8-under 64 for a one-shot lead at the World Wide Technology Championship."
+    }
+   ]
+  },
+  "billyhorschel": {
+   "name": "Billy Horschel",
+   "status": "Clear",
+   "latest_date": "2026-11-21",
+   "items": [
+    {
+     "date": "2026-11-21",
+     "category": "news",
+     "headline": "Rasmus Neergaard-Petersen shares lead at Sea Island; Horschel loses full cards",
+     "summary": "Rasmus Neergaard-Petersen, Marco Penge and Michael Thorbjornsen share the lead at the RSM Classic."
+    },
+    {
+     "date": "2026-11-13",
+     "category": "news",
+     "headline": "Bubble watch: Billy Horschel, Chris Kirk among names near cutoff as FedEx Cup Fall enters final stanza",
+     "summary": "Two tournaments remain for players to earn playing privileges for the 2027 season"
+    }
+   ]
+  },
+  "bladesbrown": {
+   "name": "Blades Brown",
+   "status": "Clear",
+   "latest_date": "2026-11-13",
+   "items": [
+    {
+     "date": "2026-11-13",
+     "category": "news",
+     "headline": "Trace Crowe leads, teen Blades Brown 3 back at PGA Tour's Austin Championship",
+     "summary": "Blades Brown had a 7-under 65 that quickly got him into the mix at the Austin Championship, three shots behind Trace Crowe and his career-best 62."
+    },
+    {
+     "date": "2026-11-09",
+     "category": "news",
+     "headline": "Blades Brown, 19, outlasts Ben James, becomes youngest PGA Tour winner since '38",
+     "summary": "Blades Brown, 19, became the youngest PGA Tour winner in 88 years Sunday when he won the World Wide Technology Championship in a playoff."
+    }
+   ]
+  },
+  "brandtsnedeker": {
+   "name": "Brandt Snedeker",
+   "status": "Clear",
+   "latest_date": "2026-09-21",
+   "items": [
+    {
+     "date": "2026-09-21",
+     "category": "news",
+     "headline": "Brandt Snedeker wary of U.S. dominance ahead of Presidents Cup",
+     "summary": "U.S. captain Brandt Snedeker says his country's dominance of the Presidents Cup is \"the elephant in the room\" and will be addressed with his team ahead of this week's competition."
+    }
+   ]
+  },
+  "brookskoepka": {
+   "name": "Brooks Koepka",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
+     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Brooks Koepka, Motor City TGL debut becomes Jackson Koivun Show",
+     "summary": "Motor City made easy work of Rory McIlroy's Boston Common in the TGL opener. For Koepka, it was unlike anything he's experienced."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "TGL is back! How to watch Tiger Woods in Season 3 opener",
+     "summary": "TGL's Season 3 kicks off on Sunday with a double-header featuring Rory McIlroy, Brooks Koepka and Tiger Woods."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "'It Hurts Their Instinct': Brooks Koepka’s Coach Spots Putting Flaw Behind His Overthinking",
+     "summary": "From mentally checking out on LIV Golf to falling back in love with the grind on the PGA Tour, Brooks Koepka has traveled a long road. Even with that renewed spark, his game still wasn’t where it needed to be."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Brooks Koepka & Wife Jena Sims Have Personal News Emerge Before TGL Debut",
+     "summary": "The 2026 PNC Championship brought several major champions and their families together for a special weekend in Orlando, Florida. The annual event took place from December 17-20 at The Ritz-Carlton Golf Club, featuring 20 teams competing in a two-person format. Brooks Koepka made his tournament debut alongside his…"
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy Receives High Praise Before Brooks Koepka TGL Clash",
+     "summary": "The golf world turns its attention to TGL’s third season as competition returns on Sunday, December 27. The opening doubleheader features several major champions, including Rory McIlroy, Brooks Koepka and Tiger Woods.McIlroy’s Boston Common Golf will face the newly introduced Motor City Golf Club in the opening…"
+    }
+   ]
+  },
+  "brysondechambeau": {
+   "name": "Bryson DeChambeau",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "The rankings which paint a slightly more concerning picture for Luke Donald ahead of the 2027 Ryder Cup",
+     "summary": "Europe will be heavy favourites going into the 2027 Ryder Cup at Adare Manor, with Team USA seeking their first win across the Atlantic in more than three decades. Bryson DeChambeau had only just been born the last time the American team returned across the pond with the Samuel Ryder Trophy."
+    },
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Bryson DeChambeau, Jordan Spieth, Matt Fitzpatrick among superlative winners after wild 2026 season",
+     "summary": "hands out 10 superlatives that encapsulate the year that was -- inside and outside the ropes -- across professional golf"
+    },
+    {
+     "date": "2026-12-15",
+     "category": "news",
+     "headline": "Players claim £182m in lost earnings from LIV Golf",
+     "summary": "A host of golfers, including Bryson DeChambeau and Dustin Johnson, as well as a number of companies, are claiming lost earnings of about $345m (£269m) as part of LIV Golf's bankruptcy proceedings."
+    },
+    {
+     "date": "2026-11-17",
+     "category": "news",
+     "headline": "Bryson DeChambeau leads 10 more ex-LIV Golf players joining DP World Tour amid rival tour's backruptcy",
+     "summary": "The DP World Tour has welcomed new and old faces back into the fold"
+    },
+    {
+     "date": "2026-11-10",
+     "category": "news",
+     "headline": "Rory McIlroy says Bryson DeChambeau would 'bring eyeballs' to DP World Tour",
+     "summary": "Rory McIlroy said Bryson DeChambeau would \"bring eyeballs\" to the DP World Tour in 2027 because of \"everything he brings with him, good and bad.\""
+    },
+    {
+     "date": "2026-11-08",
+     "category": "news",
+     "headline": "Bryson DeChambeau: No regrets about LIV Golf move, passion remains growing game",
+     "summary": "Bryson DeChambeau said Sunday his \"passion\" remains trying to grow the game of golf, even if he now must go at it without LIV Golf."
+    }
+   ]
+  },
+  "camdavis": {
+   "name": "Cam Davis",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "cameronyoung": {
+   "name": "Cameron Young",
+   "status": "Clear",
+   "latest_date": "2026-11-24",
+   "items": [
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Scottie Scheffler, Cameron Young and Wyndham Clark headline PGA Tour Player of the Year award nominees",
+     "summary": "Scheffler can join Tiger Woods as the only player to win the award in five straight seasons"
+    }
+   ]
+  },
+  "chadramey": {
+   "name": "Chad Ramey",
+   "status": "Clear",
+   "latest_date": "2026-11-16",
+   "items": [
+    {
+     "date": "2026-11-16",
+     "category": "news",
+     "headline": "Ramey wins rain-delayed Austin Championship, gets 2-year PGA Tour card exemption",
+     "summary": "Chad Ramey birdied three of the first five holes and closed with a 7-under 65 for a two-shot victory Monday in the rain-delayed Austin Championship."
+    }
+   ]
+  },
+  "chezreavie": {
+   "name": "Chez Reavie",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "chriskirk": {
+   "name": "Chris Kirk",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    },
+    {
+     "date": "2026-11-13",
+     "category": "news",
+     "headline": "Bubble watch: Billy Horschel, Chris Kirk among names near cutoff as FedEx Cup Fall enters final stanza",
+     "summary": "Two tournaments remain for players to earn playing privileges for the 2027 season"
+    }
+   ]
+  },
+  "danielhillier": {
+   "name": "Daniel Hillier",
+   "status": "Clear",
+   "latest_date": "2026-10-08",
+   "items": [
+    {
+     "date": "2026-10-08",
+     "category": "news",
+     "headline": "Daniel Hillier wins BMW SUV with hole-in-one despite mis-hit",
+     "summary": "Daniel Hillier aced the 187-yard par-3 17th hole at the Spanish Open despite a mis-hit and won a BMW iX5 SUV valued at about $157,000."
+    }
+   ]
+  },
+  "davidduval": {
+   "name": "David Duval",
+   "status": "Recent Note",
+   "latest_date": "2026-12-21",
+   "items": [
+    {
+     "date": "2026-12-21",
+     "category": "news",
+     "headline": "David Duval and his son, Brady, win PNC Championship by 3 shots",
+     "summary": "David Duval teamed with son Brady in the scramble format and they delivered a three-shot victory in the PNC Championship on Sunday."
+    },
+    {
+     "date": "2026-12-20",
+     "category": "news",
+     "headline": "Team Duval powers to three-shot PNC Championship victory",
+     "summary": "David Duval and his son Brady surged to a three-shot victory at the PNC Championship on Sunday, with Duval becoming the fourth player to win the 36-hole team event with a different son."
+    }
+   ]
+  },
+  "davidpuig": {
+   "name": "David Puig",
+   "status": "Recent Note",
+   "latest_date": "2026-12-06",
+   "items": [
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "David Puig wins Nedbank Challenge as ex-LIV players sweep European tour events",
+     "summary": "David Puig held off Justin Rose and closed with a 3-under 69 for a one-shot victory in the Nedbank Golf Challenge."
+    },
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "Puig pips Rose to win Nedbank Golf Challenge",
+     "summary": "Spain's David Puig pips Justin Rose to win the Nedbank Golf Challenge and finish one shot in front of the Briton."
+    }
+   ]
+  },
+  "davisthompson": {
+   "name": "Davis Thompson",
+   "status": "Clear",
+   "latest_date": "2026-11-19",
+   "items": [
+    {
+     "date": "2026-11-19",
+     "category": "news",
+     "headline": "Bubble watch: Taylor Moore, Davis Thompson among names near cutoff as FedEx Cup Fall enters final event",
+     "summary": "The reason for the season is securing a job for 2027"
+    }
+   ]
+  },
+  "dustinjohnson": {
+   "name": "Dustin Johnson",
+   "status": "Recent Note",
+   "latest_date": "2026-12-15",
+   "items": [
+    {
+     "date": "2026-12-15",
+     "category": "news",
+     "headline": "Players claim £182m in lost earnings from LIV Golf",
+     "summary": "A host of golfers, including Bryson DeChambeau and Dustin Johnson, as well as a number of companies, are claiming lost earnings of about $345m (£269m) as part of LIV Golf's bankruptcy proceedings."
+    }
+   ]
+  },
+  "eugeniochacarra": {
+   "name": "Eugenio Chacarra",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "‘An Idol for All the Young Players’: Jon Rahm’s PGA Tour Return Gets Strong Push From 2027 Cardholder",
+     "summary": "Eugenio Chacarra was one of the LIV defectors. But when his three-year contract with the rebel league ended, Sergio Garcia’s team didn’t retain him, and he didn’t try to return."
+    },
+    {
+     "date": "2026-11-15",
+     "category": "news",
+     "headline": "McIlroy wins Race to Dubai after thrilling final day",
+     "summary": "Rory McIlroy takes second place at golf's DP World Tour Championship, finishing ahead of Spain's Eugenio Chacarra to secure the Race to Dubai title for a record-equalling eighth time."
+    },
+    {
+     "date": "2026-10-18",
+     "category": "news",
+     "headline": "Eugenio Chacarra wins DP World India Championship, now No. 1 in Race to Dubai",
+     "summary": "Eugenio Chacarra won the DP World India Championship to maintain a late-season surge that has lifted the Spanish golfer atop the Race to Dubai standings."
+    },
+    {
+     "date": "2026-10-16",
+     "category": "news",
+     "headline": "Patrick Reed on India cut line; McIlroy, Chacarra rounds halted by darkness",
+     "summary": "Patrick Reed is sitting on the projected cut line at DP World India Championship after play was suspended due to darkness with half the field still to finish the second round."
+    }
+   ]
+  },
+  "frankiecapan": {
+   "name": "Frankie Capan III",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "gordonsargent": {
+   "name": "Gordon Sargent",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "greysonsigg": {
+   "name": "Greyson Sigg",
+   "status": "Recent Note",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Sigg, Hoey, Dumont de Chassart, Watkins, Ponder get PGA Tour cards at Q-school",
+     "summary": "Greyson Sigg, Rico Hoey, Adrien Dumont de Chassart, Matthew Watkins and Thomas Ponder secured the five PGA Tour spots available at Q-school on Sunday."
+    }
+   ]
+  },
+  "jacksonkoivun": {
+   "name": "Jackson Koivun",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tiger Woods returns, Jackson Koivun dazzles in TGL's Season 3 opener",
+     "summary": "The past, present and future were represented in the season-opening TGL doubleheader as Tiger Woods' return and Jackson Koivun's putter created the two biggest headlines."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Brooks Koepka, Motor City TGL debut becomes Jackson Koivun Show",
+     "summary": "Motor City made easy work of Rory McIlroy's Boston Common in the TGL opener. For Koepka, it was unlike anything he's experienced."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "most-read college stories of 2026: Charlie Woods, Jackson Koivun and more",
+     "summary": "reveals the five most popular college golf stories of 2026 based on reader interest and engagement."
+    },
+    {
+     "date": "2026-12-11",
+     "category": "news",
+     "headline": "Jackson Koivun-Kiara Romero team share Grant Thornton lead",
+     "summary": "Childhood friends Jackson Koivun and Kiara Romero share the lead in the Grant Thornton Invitational, an event that pairs PGA and LPGA pros in two-person teams."
+    }
+   ]
+  },
+  "jasonday": {
+   "name": "Jason Day",
+   "status": "Clear",
+   "latest_date": "2026-11-24",
+   "items": [
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Brooks Koepka's return helps 3 golfers improve 2027 status",
+     "summary": "Jason Day, Max McGreevy and Pontus Nyholm all moved up a spot in the final FedEx Cup standings because of Brooks Koepka's return, improving their tour status."
+    }
+   ]
+  },
+  "jeffreykang": {
+   "name": "Jeffrey Kang",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "jespersvensson": {
+   "name": "Jesper Svensson",
+   "status": "Clear",
+   "latest_date": "2026-11-19",
+   "items": [
+    {
+     "date": "2026-11-19",
+     "category": "news",
+     "headline": "Jesper Svensson, Michael Thorbjornsen among those to start fast at RSM Classic",
+     "summary": "Michael Thorbjornsen had a 6-under 64 at the tougher at the tougher Seaside course. Jesper Svensson carded an 8-under 64 at the Plantation course."
+    }
+   ]
+  },
+  "jjspaun": {
+   "name": "J.J. Spaun",
+   "status": "Clear",
+   "latest_date": "2026-09-20",
+   "items": [
+    {
+     "date": "2026-09-20",
+     "category": "news",
+     "headline": "Spaun wins PGA Championship after final round of 67",
+     "summary": "JJ Spaun hits a final round of 67 to win the PGA Championship and to become the second American in three years to do so."
+    }
+   ]
+  },
+  "joakimlagergren": {
+   "name": "Joakim Lagergren",
+   "status": "Clear",
+   "latest_date": "2026-09-17",
+   "items": [
+    {
+     "date": "2026-09-17",
+     "category": "news",
+     "headline": "Rai, Lagergren share BMW Championship lead as McIlroy falters late",
+     "summary": "PGA champion Aaron Rai and Joakim Lagergren of Sweden both shot 6-under 66 on Wednesday and share the lead after first-round play at the BMW Championship at Wentworth."
+    }
+   ]
+  },
+  "joaquinniemann": {
+   "name": "Joaquin Niemann",
+   "status": "Recent Note",
+   "latest_date": "2026-12-06",
+   "items": [
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "Joaquin Niemann holds off Ryo Hisatsune in playoff for 2nd Australian Open title",
+     "summary": "Joaquin Niemann won his second Australian Open title after sinking a clutch birdie on the first playoff hole against Ryo Hisatsune at Kingston Heath."
+    },
+    {
+     "date": "2026-12-05",
+     "category": "news",
+     "headline": "Joaquin Niemann stretches Australian Open lead; Rory McIlroy 9 back",
+     "summary": "Joaquin Niemann shot a 5-under 66 for a four-stroke lead in the Australian Open, while Rory McIlroy fell nine shots back heading into the final round."
+    },
+    {
+     "date": "2026-12-05",
+     "category": "news",
+     "headline": "McIlroy nine shots off lead at Australian Open",
+     "summary": "Rory McIlroy says he is unlikely to win the Australian Open after losing more ground to Joaquin Niemann."
+    },
+    {
+     "date": "2026-12-04",
+     "category": "news",
+     "headline": "McIlroy 6 strokes behind leader Niemann after 2 rounds at Australian Open",
+     "summary": "Former Australian Open champion Joaquín Niemann shot an early 3-under 68 on Friday at Kingston Heath Golf Club and set a two-round total which none of the afternoon players, including Rory McIlroy, could match in tougher conditions."
+    }
+   ]
+  },
+  "joedean": {
+   "name": "Joe Dean",
+   "status": "Clear",
+   "latest_date": "2026-11-16",
+   "items": [
+    {
+     "date": "2026-11-16",
+     "category": "news",
+     "headline": "Joe Dean, former grocery delivery driver from England, earns PGA Tour card",
+     "summary": "England's Joe Dean, who delivered groceries for years to help fund his golf career, earned his PGA Tour card Sunday."
+    }
+   ]
+  },
+  "jonrahm": {
+   "name": "Jon Rahm",
+   "status": "Clear",
+   "latest_date": "2026-11-03",
+   "items": [
+    {
+     "date": "2026-11-03",
+     "category": "news",
+     "headline": "I don't know what 2027 looks like for me - Rahm",
+     "summary": "Jon Rahm explains his reluctance to join LIV Golf 2.0, saying he \"wasn't willing to follow that path\" after agreeing to leave the series last month."
+    }
+   ]
+  },
+  "jordanspieth": {
+   "name": "Jordan Spieth",
+   "status": "Recent Note",
+   "latest_date": "2026-12-16",
+   "items": [
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Bryson DeChambeau, Jordan Spieth, Matt Fitzpatrick among superlative winners after wild 2026 season",
+     "summary": "hands out 10 superlatives that encapsulate the year that was -- inside and outside the ropes -- across professional golf"
+    }
+   ]
+  },
+  "justinrose": {
+   "name": "Justin Rose",
+   "status": "Recent Note",
+   "latest_date": "2026-12-06",
+   "items": [
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "David Puig wins Nedbank Challenge as ex-LIV players sweep European tour events",
+     "summary": "David Puig held off Justin Rose and closed with a 3-under 69 for a one-shot victory in the Nedbank Golf Challenge."
+    },
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "Puig pips Rose to win Nedbank Golf Challenge",
+     "summary": "Spain's David Puig pips Justin Rose to win the Nedbank Golf Challenge and finish one shot in front of the Briton."
+    }
+   ]
+  },
+  "justinthomas": {
+   "name": "Justin Thomas",
+   "status": "WD",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "injury",
+     "headline": "Justin Thomas & Wife Jill Near Major Personal Milestone Ahead of 2027",
+     "summary": "Justin Thomas and wife Jill are preparing for a major family milestone as the PGA Tour star recovers from a back injury."
+    },
+    {
+     "date": "2026-12-09",
+     "category": "wd",
+     "headline": "Justin Thomas withdraws from PNC Championship with back injury",
+     "summary": "Justin Thomas has pulled out of the PNC Championship because of a back injury that forced his early withdrawal from the Hero World Challenge last week."
+    }
+   ]
+  },
+  "kevinyu": {
+   "name": "Kevin Yu",
+   "status": "Clear",
+   "latest_date": "2026-11-14",
+   "items": [
+    {
+     "date": "2026-11-14",
+     "category": "news",
+     "headline": "Kevin Yu has clubhouse lead as play suspended again in Austin",
+     "summary": "Trace Crowe has his name atop the leaderboard at the Austin Championship at 13-under par with two holes to play in the second round. Kevin Yu managed to finish his round before darkness and is the clubhouse leader at 12 under."
+    }
+   ]
+  },
+  "louisoosthuizen": {
+   "name": "Louis Oosthuizen",
+   "status": "Clear",
+   "latest_date": "2026-10-21",
+   "items": [
+    {
+     "date": "2026-10-21",
+     "category": "news",
+     "headline": "Louis Oosthuizen leaving LIV Golf to return to European tour",
+     "summary": "Louis Oosthuizen, who had been a member of LIV Golf since its inception in 2022, says he is leaving the circuit and plans to return to the DP World Tour."
+    }
+   ]
+  },
+  "lukedonald": {
+   "name": "Luke Donald",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "The rankings which paint a slightly more concerning picture for Luke Donald ahead of the 2027 Ryder Cup",
+     "summary": "Europe will be heavy favourites going into the 2027 Ryder Cup at Adare Manor, with Team USA seeking their first win across the Atlantic in more than three decades. Bryson DeChambeau had only just been born the last time the American team returned across the pond with the Samuel Ryder Trophy."
+    }
+   ]
+  },
+  "marcopenge": {
+   "name": "Marco Penge",
+   "status": "Clear",
+   "latest_date": "2026-11-21",
+   "items": [
+    {
+     "date": "2026-11-21",
+     "category": "news",
+     "headline": "Rasmus Neergaard-Petersen shares lead at Sea Island; Horschel loses full cards",
+     "summary": "Rasmus Neergaard-Petersen, Marco Penge and Michael Thorbjornsen share the lead at the RSM Classic."
+    }
+   ]
+  },
+  "masonandersen": {
+   "name": "Mason Andersen",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "mattfitzpatrick": {
+   "name": "Matt Fitzpatrick",
+   "status": "Recent Note",
+   "latest_date": "2026-12-16",
+   "items": [
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Bryson DeChambeau, Jordan Spieth, Matt Fitzpatrick among superlative winners after wild 2026 season",
+     "summary": "hands out 10 superlatives that encapsulate the year that was -- inside and outside the ropes -- across professional golf"
+    },
+    {
+     "date": "2026-09-27",
+     "category": "news",
+     "headline": "Matt Fitzpatrick wins French Open for 4th title of season",
+     "summary": "Matt Fitzpatrick eased to victory at the French Open for his fourth title of the year."
+    }
+   ]
+  },
+  "matthewwatkins": {
+   "name": "Matthew Watkins",
+   "status": "Recent Note",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Sigg, Hoey, Dumont de Chassart, Watkins, Ponder get PGA Tour cards at Q-school",
+     "summary": "Greyson Sigg, Rico Hoey, Adrien Dumont de Chassart, Matthew Watkins and Thomas Ponder secured the five PGA Tour spots available at Q-school on Sunday."
+    }
+   ]
+  },
+  "maxmcgreevy": {
+   "name": "Max McGreevy",
+   "status": "Clear",
+   "latest_date": "2026-11-24",
+   "items": [
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Brooks Koepka's return helps 3 golfers improve 2027 status",
+     "summary": "Jason Day, Max McGreevy and Pontus Nyholm all moved up a spot in the final FedEx Cup standings because of Brooks Koepka's return, improving their tour status."
+    }
+   ]
+  },
+  "michaelbrennan": {
+   "name": "Michael Brennan",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Nelly Korda’s Father Warns PGA Tour Pro About Tennis Swing Shift",
+     "summary": "PGA Tour pro Michael Brennan shares a unique warning from Petr Korda about mixing tennis and golf. See why the swing mechanics clash and what it means for his game."
+    }
+   ]
+  },
+  "michaelthorbjornsen": {
+   "name": "Michael Thorbjornsen",
+   "status": "Clear",
+   "latest_date": "2026-11-23",
+   "items": [
+    {
+     "date": "2026-11-23",
+     "category": "news",
+     "headline": "Rasmus Højgaard, Michael Thorbjornsen share lead at RSM Classic",
+     "summary": "Rasmus Hojgaard made a 25-foot birdie putt on the last hole for a 5-under 65, giving him a share of the 54-hole lead at the rain-delayed RSM Classic."
+    },
+    {
+     "date": "2026-11-21",
+     "category": "news",
+     "headline": "Rasmus Neergaard-Petersen shares lead at Sea Island; Horschel loses full cards",
+     "summary": "Rasmus Neergaard-Petersen, Marco Penge and Michael Thorbjornsen share the lead at the RSM Classic."
+    },
+    {
+     "date": "2026-11-19",
+     "category": "news",
+     "headline": "Jesper Svensson, Michael Thorbjornsen among those to start fast at RSM Classic",
+     "summary": "Michael Thorbjornsen had a 6-under 64 at the tougher at the tougher Seaside course. Jesper Svensson carded an 8-under 64 at the Plantation course."
+    }
+   ]
+  },
+  "nealshipley": {
+   "name": "Neal Shipley",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "nicolaivondellingshausen": {
+   "name": "Nicolai Von Dellingshausen",
+   "status": "Recent Note",
+   "latest_date": "2026-11-29",
+   "items": [
+    {
+     "date": "2026-11-29",
+     "category": "news",
+     "headline": "Nicolai von Dellingshausen braves storms to capture Australian PGA title",
+     "summary": "Lightning delays and a large chasing pack were not enough to derail Nicolai von Dellingshausen's final round as the 33-year-old German claimed the Australian PGA golf tournament by two strokes for his second DP World Tour victory."
+    }
+   ]
+  },
+  "patrickreed": {
+   "name": "Patrick Reed",
+   "status": "Recent Note",
+   "latest_date": "2026-12-18",
+   "items": [
+    {
+     "date": "2026-12-18",
+     "category": "news",
+     "headline": "Patrick Reed to make PGA Tour return at The American Express",
+     "summary": "Patrick Reed's PGA Tour return will come at The American Express next month."
+    },
+    {
+     "date": "2026-10-16",
+     "category": "news",
+     "headline": "Patrick Reed on India cut line; McIlroy, Chacarra rounds halted by darkness",
+     "summary": "Patrick Reed is sitting on the projected cut line at DP World India Championship after play was suspended due to darkness with half the field still to finish the second round."
+    }
+   ]
+  },
+  "paulcasey": {
+   "name": "Paul Casey",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Paul Casey gave his $412,000 runner-up check to Crans-Montana fire victims; the New Year's Day blaze killed 41 and injured 115 in the Swiss town",
+     "summary": "The English golfer made the pledge after taking the lead during the Omega European Masters in Crans-Montana."
+    }
+   ]
+  },
+  "philmickelson": {
+   "name": "Phil Mickelson",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Phil Mickelson Plays Only One Tournament In 2026",
+     "summary": "Phil Mickelson played just one event in 2026 while facing misconduct claims and treatment. The six-time major champion faces a bumpy road back to the game."
+    }
+   ]
+  },
+  "pontusnyholm": {
+   "name": "Pontus Nyholm",
+   "status": "Clear",
+   "latest_date": "2026-11-24",
+   "items": [
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Brooks Koepka's return helps 3 golfers improve 2027 status",
+     "summary": "Jason Day, Max McGreevy and Pontus Nyholm all moved up a spot in the final FedEx Cup standings because of Brooks Koepka's return, improving their tour status."
+    }
+   ]
+  },
+  "quadecummins": {
+   "name": "Quade Cummins",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "rasmushojgaard": {
+   "name": "Rasmus Højgaard",
+   "status": "Clear",
+   "latest_date": "2026-11-23",
+   "items": [
+    {
+     "date": "2026-11-23",
+     "category": "news",
+     "headline": "Rasmus Højgaard, Michael Thorbjornsen share lead at RSM Classic",
+     "summary": "Rasmus Hojgaard made a 25-foot birdie putt on the last hole for a 5-under 65, giving him a share of the 54-hole lead at the rain-delayed RSM Classic."
+    }
+   ]
+  },
+  "rasmusneergaardpetersen": {
+   "name": "Rasmus Neergaard-Petersen",
+   "status": "Clear",
+   "latest_date": "2026-11-21",
+   "items": [
+    {
+     "date": "2026-11-21",
+     "category": "news",
+     "headline": "Rasmus Neergaard-Petersen shares lead at Sea Island; Horschel loses full cards",
+     "summary": "Rasmus Neergaard-Petersen, Marco Penge and Michael Thorbjornsen share the lead at the RSM Classic."
+    }
+   ]
+  },
+  "ricohoey": {
+   "name": "Rico Hoey",
+   "status": "Recent Note",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Sigg, Hoey, Dumont de Chassart, Watkins, Ponder get PGA Tour cards at Q-school",
+     "summary": "Greyson Sigg, Rico Hoey, Adrien Dumont de Chassart, Matthew Watkins and Thomas Ponder secured the five PGA Tour spots available at Q-school on Sunday."
+    }
+   ]
+  },
+  "rorymcilroy": {
+   "name": "Rory McIlroy",
+   "status": "Recent Note",
+   "latest_date": "2026-12-28",
+   "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Rory McIlroy Reveals Why Genesis Invitational Move Makes Sense",
+     "summary": "Rory McIlroy has shared his thoughts on the possibility of the Genesis Invitational moving from Riviera Country Club to PGA National in 2028. Riviera Country Club has been the tournament's long time home. But reports suggest the Genesis Invitational could move to PGA National following the 2027 edition. McIlroy…"
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
+     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy Reveals What He Knew About Brooks Koepka’s TGL Return",
+     "summary": "Rory McIlroy has revealed that he had some inside knowledge about Brooks Koepka's return to TGL, suggesting the move was not a surprise to him. Koepka is making his TGL debut this season after joining Motor City Golf Club, the league's first expansion team. McIlroy said he probably could have predicted the…"
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
+     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy & Wife Erica Stoll Face Major Personal Decision in 2027",
+     "summary": "Rory McIlroy and wife Erica Stoll face a family decision in 2027."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "TGL is back! How to watch Tiger Woods in Season 3 opener",
+     "summary": "TGL's Season 3 kicks off on Sunday with a double-header featuring Rory McIlroy, Brooks Koepka and Tiger Woods."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "‘AI Slop’: Rory McIlroy-Brooks Koepka’s Opening TGL Game Promo Draws Fan Criticism Over Suspected AI Use",
+     "summary": "AI has made its way into almost every industry. And TGL appears to be its latest target."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "TGL leaderboard, updates as Tiger Woods and Jupiter Links fall to Los Angeles",
+     "summary": "Tiger Woods and Rory McIlroy didn't face off Sunday but they both played with their teams in the TGL 2027 season-opening double header."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy Receives High Praise Before Brooks Koepka TGL Clash",
+     "summary": "The golf world turns its attention to TGL’s third season as competition returns on Sunday, December 27. The opening doubleheader features several major champions, including Rory McIlroy, Brooks Koepka and Tiger Woods.McIlroy’s Boston Common Golf will face the newly introduced Motor City Golf Club in the opening…"
+    },
+    {
+     "date": "2026-12-22",
+     "category": "news",
+     "headline": "McIlroy wins NI Sports Personality of the Year",
+     "summary": "Back-to-back Masters champion Rory McIlroy is the Northern Ireland Sports Personality of The Year for the second year in a row."
+    },
+    {
+     "date": "2026-12-17",
+     "category": "news",
+     "headline": "Rory McIlroy wows at Games with near hole-in-one via putter",
+     "summary": "At the Optum Games, Rory McIlroy delivered arguably one of his greatest shots, nearly holing a 150-yarder -- with a putter."
+    },
+    {
+     "date": "2026-12-17",
+     "category": "news",
+     "headline": "Rory McIlroy, somehow, using a putter, nearly holes out from 150 yards in one of golf's most insane shots",
+     "summary": "McIlroy's team may not have won, but it's his shot that people will remember from the evening"
+    },
+    {
+     "date": "2026-12-17",
+     "category": "news",
+     "headline": "McIlroy goes close to hole-in-one with putter",
+     "summary": "Rory McIlroy almost holes a wonder shot from 150 yards with a putter at the Optum Games in Jupiter, Florida."
+    },
+    {
+     "date": "2026-12-17",
+     "category": "news",
+     "headline": "McIlroy almost makes ace with putter as Scheffler wins Games",
+     "summary": "Scottie Scheffler's team defeated Rory McIlroy's side 8-2 to win the second Optum Games."
+    },
+    {
+     "date": "2026-12-17",
+     "category": "news",
+     "headline": "'REMARKABLE!' - Rory almost makes hole in one… with his putter off the tee!",
+     "summary": "Rory McIlroy nearly made a hole-in-one from 150 yards using a putter off the tee during the 14-Club Challenge."
+    }
+   ]
+  },
+  "ryohisatsune": {
+   "name": "Ryo Hisatsune",
+   "status": "Recent Note",
+   "latest_date": "2026-12-06",
+   "items": [
+    {
+     "date": "2026-12-06",
+     "category": "news",
+     "headline": "Joaquin Niemann holds off Ryo Hisatsune in playoff for 2nd Australian Open title",
+     "summary": "Joaquin Niemann won his second Australian Open title after sinking a clutch birdie on the first playoff hole against Ryo Hisatsune at Kingston Heath."
+    }
+   ]
+  },
+  "scottiescheffler": {
+   "name": "Scottie Scheffler",
+   "status": "Recent Note",
+   "latest_date": "2026-12-16",
+   "items": [
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "What Scottie Scheffler learned this season that he wants to take into next year",
+     "summary": ""
+    },
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Scheffler matches Woods with 5th straight PGA Tour Player of Year award",
+     "summary": "World No. 1 golfer Scottie Scheffler was voted the PGA Tour Player of the Year for the fifth consecutive season, tying Tiger Woods for the longest stretch in winning the Jack Nicklaus Award."
+    },
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Scottie Scheffler joins Tiger Woods with fifth straight PGA Tour Player of the Year award",
+     "summary": "Scheffler's five consecutive honors ties Woods for the longest streak all time"
+    },
+    {
+     "date": "2026-12-16",
+     "category": "news",
+     "headline": "Scheffler equals Woods record with fifth PGA Tour award",
+     "summary": "Scottie Scheffler is crowned the PGA Tour's player of the year, equalling Tiger Woods' record of five consecutive wins."
+    },
+    {
+     "date": "2026-12-07",
+     "category": "news",
+     "headline": "Scottie Scheffler once again wins in Bahamas, Tiger Woods' return and LIV alumni dominate DP World Tour",
+     "summary": "The Monday Tee Sheet goes around the world after a spread-out weekend in golf"
+    },
+    {
+     "date": "2026-12-07",
+     "category": "news",
+     "headline": "Scheffler wins Hero World Challenge",
+     "summary": "Scottie Scheffler wins the Hero World Challenge by two shots ahead of Cam Young, as Tiger Woods ends the event in last place on his return to golf."
+    },
+    {
+     "date": "2026-12-02",
+     "category": "news",
+     "headline": "2026 Hero World Challenge predictions, preview, picks: Tiger Woods, Scottie Scheffler headline Bahamas field",
+     "summary": "Woods welcomes 20 players to The Bahamas for his annual event in December"
+    },
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Scottie Scheffler, Cameron Young and Wyndham Clark headline PGA Tour Player of the Year award nominees",
+     "summary": "Scheffler can join Tiger Woods as the only player to win the award in five straight seasons"
+    }
+   ]
+  },
+  "synoh": {
+   "name": "S.Y. Noh",
+   "status": "WD",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "wd",
+     "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+     "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "taylormoore": {
+   "name": "Taylor Moore",
+   "status": "Clear",
+   "latest_date": "2026-11-19",
+   "items": [
+    {
+     "date": "2026-11-19",
+     "category": "news",
+     "headline": "Bubble watch: Taylor Moore, Davis Thompson among names near cutoff as FedEx Cup Fall enters final event",
+     "summary": "The reason for the season is securing a job for 2027"
+    }
+   ]
+  },
+  "thomasponder": {
+   "name": "Thomas Ponder",
+   "status": "Recent Note",
+   "latest_date": "2026-12-13",
+   "items": [
+    {
+     "date": "2026-12-13",
+     "category": "news",
+     "headline": "Sigg, Hoey, Dumont de Chassart, Watkins, Ponder get PGA Tour cards at Q-school",
+     "summary": "Greyson Sigg, Rico Hoey, Adrien Dumont de Chassart, Matthew Watkins and Thomas Ponder secured the five PGA Tour spots available at Q-school on Sunday."
+    }
+   ]
+  },
+  "tigerwoods": {
+   "name": "Tiger Woods",
+   "status": "Injury Watch",
+   "latest_date": "2026-12-28",
+   "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
+     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Tour Confidential: Tiger's intriguing 2027 announcement, golf resolutions",
+     "summary": "GOLF's editors discuss Tiger Woods' 2027 schedule announcement, the most intriguing parts of a Tiger return on a loaded major calendar, and their own resolutions."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "7 meaningful things Tiger Woods said and did during his 2027 TGL debut",
+     "summary": "Tiger Woods hinted at a broader 2027 playing schedule, and showcased the current state of his golf game during his TGL debut."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tom Kim suggests what he hates to admit about Tiger Woods after teaming with him for TGL",
+     "summary": "Tom Kim has admitted that he still pinches himself over getting the opportunity to spend time and team with Tiger Woods in TGL, as he also revealed how the 50-year-old treats him when they are at a tournament. Kim was born the same month Woods won the 2002 US Open at Bethpage Black."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tiger Woods evasive on Genesis Invitational moving to PGA National",
+     "summary": "Tiger Woods opted not to talk about the possibility of the Genesis Invitational leaving Riviera, or PGA National possibly landing the event."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tiger Woods returns, Jackson Koivun dazzles in TGL's Season 3 opener",
+     "summary": "The past, present and future were represented in the season-opening TGL doubleheader as Tiger Woods' return and Jackson Koivun's putter created the two biggest headlines."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Is Tiger Woods Married to Vanessa Trump? What to Know About Golfer’s Plans on a New Wife",
+     "summary": "Could Tiger Woods soon have a new wife in Vanessa Trump? Find out the latest rumors on Woods and his girlfriend."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Woods wants to play majors in 2027 after 'long journey'",
+     "summary": "Tiger Woods targets a return to golf's major championships next year as he reflects on embarking on his \"long journey\" back to the sport's elite level."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "‘Not Going To Say Anything Good’: Tiger Woods Fires Warning at Defending TGL Champs While Teasing 2027 Major Return",
+     "summary": "Everyone knows how competitive Tiger Woods can be, and he showed it in his interview ahead of his TGL Season 3 debut. With Jupiter Links Golf Club set to open the season against defending TGL champions Los Angeles Golf Club, Woods refused to offer his opponents any compliments."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "injury",
+     "headline": "Tiger Woods Shows True Grit With Family By His Side",
+     "summary": "Tiger Woods returns to US golf with his son and Vanessa Trump. See how his comeback journey unfolded after his long rehab stint and DUI arrest."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
+     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "injury",
+     "headline": "Tiger Woods opens up about health, TGL return",
+     "summary": "Tiger Woods discussed his return to golf and TGL."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tiger Woods hopeful for busy PGA Tour, majors season as he returns for TGL opener: 'I would like to play more'",
+     "summary": "Tiger Woods played with his Jupiter Links Golf Club team to open the new TGL season on Sunday afternoon in Florida."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "TGL is back! How to watch Tiger Woods in Season 3 opener",
+     "summary": "TGL's Season 3 kicks off on Sunday with a double-header featuring Rory McIlroy, Brooks Koepka and Tiger Woods."
+    },
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "TGL leaderboard, updates as Tiger Woods and Jupiter Links fall to Los Angeles",
+     "summary": "Tiger Woods and Rory McIlroy didn't face off Sunday but they both played with their teams in the TGL 2027 season-opening double header."
+    }
+   ]
+  },
+  "tomkim": {
+   "name": "Tom Kim",
+   "status": "Recent Note",
+   "latest_date": "2026-12-27",
+   "items": [
+    {
+     "date": "2026-12-27",
+     "category": "news",
+     "headline": "Tom Kim suggests what he hates to admit about Tiger Woods after teaming with him for TGL",
+     "summary": "Tom Kim has admitted that he still pinches himself over getting the opportunity to spend time and team with Tiger Woods in TGL, as he also revealed how the 50-year-old treats him when they are at a tournament. Kim was born the same month Woods won the 2002 US Open at Bethpage Black."
+    }
+   ]
+  },
+  "tracecrowe": {
+   "name": "Trace Crowe",
+   "status": "Clear",
+   "latest_date": "2026-11-15",
+   "items": [
+    {
+     "date": "2026-11-15",
+     "category": "news",
+     "headline": "Rain pushes Austin Championship to Monday finish with Trace Crowe ahead by 1",
+     "summary": "Heavy rain washed out the final round Sunday in the inaugural Austin Championship, leading to a Monday finish with Trace Crowe ahead by one shot and 13 players within three shots of the lead."
+    },
+    {
+     "date": "2026-11-15",
+     "category": "news",
+     "headline": "Trace Crowe closes with birdies to take 1-shot lead in Austin",
+     "summary": "Trace Crowe salvaged a wild day with two late birdies to lead the Austin Championship."
+    },
+    {
+     "date": "2026-11-14",
+     "category": "news",
+     "headline": "Kevin Yu has clubhouse lead as play suspended again in Austin",
+     "summary": "Trace Crowe has his name atop the leaderboard at the Austin Championship at 13-under par with two holes to play in the second round. Kevin Yu managed to finish his round before darkness and is the clubhouse leader at 12 under."
+    },
+    {
+     "date": "2026-11-13",
+     "category": "news",
+     "headline": "Trace Crowe leads, teen Blades Brown 3 back at PGA Tour's Austin Championship",
+     "summary": "Blades Brown had a 7-under 65 that quickly got him into the mix at the Austin Championship, three shots behind Trace Crowe and his career-best 62."
+    }
+   ]
+  },
+  "travistrace": {
+   "name": "Travis Trace",
+   "status": "Clear",
+   "latest_date": "2026-11-15",
+   "items": [
+    {
+     "date": "2026-11-15",
+     "category": "news",
+     "headline": "Trace Crowe closes with birdies to take 1-shot lead in Austin",
+     "summary": "Trace Crowe salvaged a wild day with two late birdies to lead the Austin Championship."
+    },
+    {
+     "date": "2026-11-13",
+     "category": "news",
+     "headline": "Trace Crowe leads, teen Blades Brown 3 back at PGA Tour's Austin Championship",
+     "summary": "Blades Brown had a 7-under 65 that quickly got him into the mix at the Austin Championship, three shots behind Trace Crowe and his career-best 62."
+    }
+   ]
+  },
+  "tyrrellhatton": {
+   "name": "Tyrrell Hatton",
+   "status": "Clear",
+   "latest_date": "2026-11-15",
+   "items": [
+    {
+     "date": "2026-11-15",
+     "category": "news",
+     "headline": "Rory McIlroy claims record eighth Race to Dubai crown despite Tyrrell Hatton taking DP World Tour Championship",
+     "summary": "It came down to the wire, but McIlroy emerged as the top man in Europe once again, this time to conclude the 2026 season"
+    }
+   ]
+  },
+  "wyndhamclark": {
+   "name": "Wyndham Clark",
+   "status": "Clear",
+   "latest_date": "2026-11-24",
+   "items": [
+    {
+     "date": "2026-11-24",
+     "category": "news",
+     "headline": "Scottie Scheffler, Cameron Young and Wyndham Clark headline PGA Tour Player of the Year award nominees",
+     "summary": "Scheffler can join Tiger Woods as the only player to win the award in five straight seasons"
+    }
+   ]
+  },
+  "yutokatsuragawa": {
+   "name": "Yuto Katsuragawa",
+   "status": "Clear",
+   "latest_date": "2026-10-25",
+   "items": [
+    {
+     "date": "2026-10-25",
+     "category": "news",
+     "headline": "Yuto Katsuragawa wins Genesis Championship for second DP World Tour title",
+     "summary": "Yuto Katsuragawa secured his second DP World Tour title with a two-shot victory at the Genesis Championship in South Korea."
+    },
+    {
+     "date": "2026-10-25",
+     "category": "news",
+     "headline": "Yuto Katsuragawa ties course record, leads Genesis Championship",
+     "summary": "Yuto Katsuragawa will take a two-stroke lead into the final day of the Genesis Championship after the Japanese golfer tied the course record during the third round."
+    }
+   ]
+  }
+ },
+ "recent_alerts": [
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2026-12-27",
+   "category": "injury",
+   "headline": "Tiger Woods Shows True Grit With Family By His Side",
+   "summary": "Tiger Woods returns to US golf with his son and Vanessa Trump. See how his comeback journey unfolded after his long rehab stint and DUI arrest."
+  },
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2026-12-27",
+   "category": "injury",
+   "headline": "Tiger Woods opens up about health, TGL return",
+   "summary": "Tiger Woods discussed his return to golf and TGL."
+  },
+  {
+   "player": "Justin Thomas",
+   "key": "justinthomas",
+   "date": "2026-12-27",
+   "category": "injury",
+   "headline": "Justin Thomas & Wife Jill Near Major Personal Milestone Ahead of 2027",
+   "summary": "Justin Thomas and wife Jill are preparing for a major family milestone as the PGA Tour star recovers from a back injury."
+  },
+  {
+   "player": "Chris Kirk",
+   "key": "chriskirk",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Aaron Wise",
+   "key": "aaronwise",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Neal Shipley",
+   "key": "nealshipley",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Jeffrey Kang",
+   "key": "jeffreykang",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Mason Andersen",
+   "key": "masonandersen",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Cam Davis",
+   "key": "camdavis",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Chez Reavie",
+   "key": "chezreavie",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Gordon Sargent",
+   "key": "gordonsargent",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "S.Y. Noh",
+   "key": "synoh",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Quade Cummins",
+   "key": "quadecummins",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Frankie Capan III",
+   "key": "frankiecapan",
+   "date": "2026-12-13",
+   "category": "wd",
+   "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
+   "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+  },
+  {
+   "player": "Justin Thomas",
+   "key": "justinthomas",
+   "date": "2026-12-09",
+   "category": "wd",
+   "headline": "Justin Thomas withdraws from PNC Championship with back injury",
+   "summary": "Justin Thomas has pulled out of the PNC Championship because of a back injury that forced his early withdrawal from the Hero World Challenge last week."
+  }
+ ]
+}
