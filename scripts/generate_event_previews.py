@@ -885,6 +885,492 @@ def pre_tournament_probs(data_dir: Path, ev: dict) -> dict:
     return out
 
 
+# --------------------------------------------------------------------------- likely field projection
+# Projects the golfers most likely to play each upcoming event / Major from the
+# season logs (recent attendance, past champions, tour activity) and the rankings.
+MAJOR_NAME_RE = re.compile(
+    r"^((the )?masters( tournament)?|pga championship|u\.?s\.? open|(the )?open championship)( #\d+)?$", re.I)
+SCOTTISH_RE = re.compile(r"scottish open", re.I)
+
+EVENT_ALIAS_GROUPS = [
+    {"wm phoenix open", "waste management phoenix open"},
+    {"cj cup byron nelson", "byron nelson", "at t byron nelson"},
+    {"sentry", "sentry tournament of champions"},
+    {"rocket classic", "rocket mortgage classic"},
+    {"texas children s houston open", "houston open", "shell houston open", "vivint houston open",
+     "cadence bank houston open", "hewlett packard enterprise houston open"},
+]
+
+SIGNATURE_RE = re.compile(
+    r"sentry|pebble beach|genesis invitational|arnold palmer|players championship|rbc heritage|"
+    r"truist|memorial tournament|travelers|cadillac championship|genesis scottish open", re.I)
+PLAYOFF_LIMITED_RE = re.compile(
+    r"fedex st\.? jude championship|bmw championship|tour championship|hero world challenge", re.I)
+OPPOSITE_RE = re.compile(
+    r"puerto rico|myrtle beach|barracuda|corales|isco championship|opposite", re.I)
+TEAM_RE = re.compile(r"zurich classic|presidents cup|ryder cup", re.I)
+
+FIELD_NOTES = {
+    "confirmed": "Confirmed field published for this event.",
+    "standard": "Projected likely field based on recent event attendance, active PGA Tour status and 925 rankings.",
+    "signature": "Projected likely field for a Signature / limited-field event: top active PGA Tour players, past champions and recent starters.",
+    "opposite": "Projected likely field for an opposite-field event: recent starters and active PGA Tour players outside the top tier, who usually play the opposite event.",
+    "limited": "Projected likely field for a limited-field event based on recent starters, past champions and 925 rankings.",
+    "team": "Projected likely field based on recent event attendance, active PGA Tour status and 925 rankings.",
+    "masters": "Projected likely Masters field based on past champions, recent Masters appearances, top-50 925 rankings and recent form.",
+    "pga": "Projected likely PGA Championship field based on past champions, recent appearances, top 925 rankings and active PGA Tour winners.",
+    "us_open": "Projected likely U.S. Open field based on past champions, recent appearances, top 925 rankings and active tour form.",
+    "open": "Projected likely Open Championship field based on past champions, recent appearances, top 925 rankings and leading international players.",
+}
+
+
+def is_major_name(name) -> bool:
+    return bool(MAJOR_NAME_RE.match(str(name or "").strip()))
+
+
+def major_key_for(name) -> str | None:
+    s = str(name or "").strip()
+    for m in MAJORS:
+        if m["event_re"].match(s):
+            return m["key"]
+    return None
+
+
+def same_event_family(a, b) -> bool:
+    ka, kb = event_key(a), event_key(b)
+    if not ka or not kb:
+        return False
+    # "Genesis Scottish Open" is a different event from "The Genesis Invitational" / "Genesis Open".
+    if ("scottish" in ka.split()) != ("scottish" in kb.split()):
+        return False
+    if events_match(a, b):
+        return True
+    for grp in EVENT_ALIAS_GROUPS:
+        if ka in grp and kb in grp:
+            return True
+    if is_major_name(a) or is_major_name(b):
+        return is_major_name(a) and is_major_name(b) and major_key_for(a) is not None \
+            and major_key_for(a) == major_key_for(b)
+    return False
+
+
+def classify_event(name: str, opposite_week: bool = False) -> str:
+    s = str(name or "")
+    if major_key_for(s) and is_major_name(s):
+        return "major"
+    if OPPOSITE_RE.search(s):
+        return "opposite"
+    if PLAYOFF_LIMITED_RE.search(s):
+        return "limited"
+    if SIGNATURE_RE.search(s):
+        return "signature"
+    if opposite_week:
+        return "opposite"
+    if TEAM_RE.search(s):
+        return "team"
+    return "standard"
+
+
+def confirmed_field(data_dir: Path, ev: dict) -> tuple[list[dict], str]:
+    """Return (rows, field_event_name) for a published field of >= 15 players, else ([], "").
+    rows: dicts with dg_id / player_name."""
+    ev_id = num(ev.get("event_id"))
+    for fname in ("upcoming_field.csv", "dg_field.csv", "dg_field_updates.csv"):
+        df = read_csv(data_dir / fname)
+        if df.empty or "event_name" not in df.columns:
+            continue
+        if "tour" in df.columns:
+            df = df[df["tour"].astype(str).str.lower().isin(["pga", "nan", ""])]
+        for en, g in df.groupby("event_name"):
+            id_match = False
+            if ev_id is not None and "event_id" in g.columns:
+                ids = pd.to_numeric(g["event_id"], errors="coerce").dropna()
+                id_match = bool(len(ids)) and int(ids.iloc[0]) == int(ev_id)
+            if not id_match and not events_match(en, ev["event_name"]) and not same_event_family(en, ev["event_name"]):
+                continue
+            ds = to_date(g.iloc[0].get("date_start")) if "date_start" in g.columns else None
+            ev_start = to_date(ev.get("start_date"))
+            if ds and ev_start and abs((ds - ev_start).days) > 10:
+                continue
+            rows = []
+            for _, r in g.iterrows():
+                did = num(r.get("dg_id"))
+                rows.append({"dg_id": int(did) if did is not None else None,
+                             "player_name": str(r.get("player_name") or "")})
+            uniq = {(x["dg_id"], name_key(x["player_name"])) for x in rows}
+            if len(uniq) >= 15:
+                return rows, str(en)
+    return [], ""
+
+
+class FieldContext:
+    """Pre-computed attendance / activity signals shared by every projection."""
+
+    def __init__(self, players: pd.DataFrame, ev_logs: pd.DataFrame, base: dict):
+        self.base = base
+        self.ev = ev_logs
+        self.tour: dict[str, str] = {}
+        self.rank: dict[str, int] = {}
+        self.owgr: dict[str, int] = {}
+        if not players.empty:
+            for _, r in players.iterrows():
+                k = r["pkey"]
+                if not k:
+                    continue
+                self.tour[k] = str(r.get("primary_tour") or "").upper()
+                rk = num(r.get("datagolf_rank"))
+                self.rank[k] = int(rk) if rk is not None else 9999
+                ow = num(r.get("owgr_rank"))
+                if ow is not None:
+                    self.owgr[k] = int(ow)
+        self.keys = [k for k in base]
+        self.max_season = int(ev_logs["season"].max()) if not ev_logs.empty and ev_logs["season"].notna().any() else None
+        self._event_cache: dict = {}
+        self._activity: dict = {}
+        # active-PGA rank: position by 925 ranking among active PGA Tour players
+        self.active_rank: dict[str, int] = {}
+
+    # ---- helpers
+    def recent_seasons(self, target_season: int | None, n: int = 2) -> list[int]:
+        if self.max_season is None:
+            return []
+        last = self.max_season if target_season is None else min(self.max_season, int(target_season) - 1)
+        return [last - i for i in range(n)]
+
+    def event_rows(self, name: str) -> pd.DataFrame:
+        if name in self._event_cache:
+            return self._event_cache[name]
+        if self.ev.empty:
+            out = self.ev
+        else:
+            names = self.ev["event_name"].fillna("").unique()
+            matched = {u for u in names if same_event_family(u, name)}
+            out = self.ev[self.ev["event_name"].fillna("").isin(matched)]
+        self._event_cache[name] = out
+        return out
+
+    def activity(self, target_season: int | None) -> dict:
+        """pkey -> dict(regular, any, major) start counts over the last 2 seasons."""
+        key = target_season
+        if key in self._activity:
+            return self._activity[key]
+        seasons = set(self.recent_seasons(target_season, 2))
+        out: dict = {}
+        if not self.ev.empty and seasons:
+            sub = self.ev[self.ev["season"].isin(seasons)]
+            for k, g in sub.groupby("pkey"):
+                names = g["event_name"].fillna("").astype(str)
+                major = names.map(is_major_name)
+                sco = names.map(lambda s: bool(SCOTTISH_RE.search(s)))
+                out[k] = {
+                    "any": int(len(g)),
+                    "major": int(major.sum()),
+                    "regular": int((~major & ~sco).sum()),
+                    "scottish": int(sco.sum()),
+                }
+        self._activity[key] = out
+        return out
+
+    def is_active_pga(self, k: str, target_season: int | None) -> bool:
+        act = self.activity(target_season).get(k) or {}
+        if self.tour.get(k) == "PGA" and act.get("regular", 0) >= 3:
+            return True
+        return act.get("regular", 0) >= 4
+
+    def active_pga_rank(self, target_season: int | None) -> dict:
+        cache_key = ("ar", target_season)
+        if cache_key in self._activity:
+            return self._activity[cache_key]
+        act = [k for k in self.keys if self.is_active_pga(k, target_season)]
+        act.sort(key=lambda k: self.rank.get(k, 9999))
+        res = {k: i + 1 for i, k in enumerate(act)}
+        self._activity[cache_key] = res
+        return res
+
+    def edition_sizes(self, name: str, target_season: int | None, n: int = 3) -> list[int]:
+        rows = self.event_rows(name)
+        if rows.empty:
+            return []
+        sizes = rows.groupby("season")["pkey"].nunique().sort_index()
+        if target_season is not None:
+            sizes = sizes[sizes.index < target_season]
+        # ignore tiny partial editions
+        sizes = sizes[sizes >= 10]
+        return [int(x) for x in sizes.tail(n).tolist()]
+
+
+def _median(vals: list[int]) -> float | None:
+    if not vals:
+        return None
+    s = sorted(vals)
+    m = len(s) // 2
+    return float(s[m]) if len(s) % 2 else (s[m - 1] + s[m]) / 2.0
+
+
+def _attendance(ctx: FieldContext, name: str, target_season: int | None) -> dict:
+    """pkey -> dict(seasons_ago set, wins, top10, best)."""
+    rows = ctx.event_rows(name)
+    out: dict = {}
+    if rows.empty:
+        return out
+    recent = ctx.recent_seasons(target_season, 6)
+    if not recent:
+        return out
+    last = recent[0]
+    for _, r in rows.iterrows():
+        s = num(r.get("season"))
+        if s is None:
+            continue
+        s = int(s)
+        if target_season is not None and s >= target_season:
+            continue
+        ago = last - s + 1
+        k = r["pkey"]
+        d = out.setdefault(k, {"ago": set(), "wins": 0, "top10": 0, "best": None})
+        if 1 <= ago <= 6:
+            d["ago"].add(ago)
+        fin = r.get("fin_num")
+        if fin is not None and not pd.isna(fin):
+            fin = int(fin)
+            if fin == 1:
+                d["wins"] += 1
+            if fin <= 10 and 1 <= ago <= 4:
+                d["top10"] += 1
+            d["best"] = fin if d["best"] is None else min(d["best"], fin)
+    return out
+
+
+def _years_tag(ago: set) -> str:
+    n3 = len([a for a in ago if a <= 3])
+    if n3 >= 2:
+        return f"{n3}/3 yrs"
+    if 1 in ago:
+        return "Played Last Year"
+    if ago:
+        return "Past Starter"
+    return ""
+
+
+def project_event_field(ctx: FieldContext, ev: dict, opposite_week: bool = False) -> dict:
+    """Likely field for a regular / Signature / opposite / limited PGA Tour event."""
+    name = ev["event_name"]
+    season = ev.get("season")
+    etype = classify_event(name, opposite_week)
+    scottish = bool(SCOTTISH_RE.search(name))
+    sizes = ctx.edition_sizes(name, season)
+    med = _median(sizes)
+    defaults = {"standard": 132, "signature": 72, "opposite": 132, "limited": 50, "team": 80}
+    target = int(round(med)) if med else defaults.get(etype, 132)
+    if etype == "signature" and med is None:
+        target = 72
+    target = max(20, min(target, 160))
+
+    att = _attendance(ctx, name, season)
+    act = ctx.activity(season)
+    arank = ctx.active_pga_rank(season)
+    scored = []
+    for k in ctx.keys:
+        a = att.get(k) or {"ago": set(), "wins": 0, "top10": 0}
+        ago = a["ago"]
+        ac = act.get(k) or {}
+        active = ctx.is_active_pga(k, season)
+        recent_here = bool(ago & {1, 2})
+        # Eligibility: active PGA Tour players, recent starters at this event, or
+        # (Scottish Open only) players who recently played it / are major regulars.
+        if not active and not recent_here:
+            if scottish and (ago or ac.get("major", 0) >= 2) and ctx.rank.get(k, 9999) <= 150:
+                pass
+            else:
+                continue
+        if not active and ctx.tour.get(k) in ("LIV",) and not recent_here:
+            continue
+        score = 0.0
+        w = {1: 40, 2: 30, 3: 17, 4: 9, 5: 4, 6: 2}
+        for x in ago:
+            score += w.get(x, 0)
+        if {1, 2} <= ago:
+            score += 18
+        if {1, 2, 3} <= ago:
+            score += 8
+        if a["wins"]:
+            score += 22
+        score += min(a["top10"], 3) * 5
+        if active:
+            score += 14
+        rk = ctx.rank.get(k, 9999)
+        ar = arank.get(k)
+        if etype in ("signature", "limited"):
+            if ar is not None:
+                if ar <= 50:
+                    score += 45
+                elif ar <= 70:
+                    score += 32
+                elif ar <= 90:
+                    score += 14
+                else:
+                    score += max(0, 8 - (ar - 90) * 0.1)
+            else:
+                score += max(0, 20 - rk * 0.1)
+        elif etype == "opposite":
+            if ar is not None and ar <= 60 and 1 not in ago:
+                score -= 35
+            elif ar is not None and ar <= 60:
+                score -= 10
+            if ar is not None and ar > 60:
+                score += 14
+            score += max(0, 10 - abs(rk - 140) * 0.05)
+        else:
+            score += max(0.0, 30.0 - rk * 0.12)
+            if ar is not None and ar <= 30:
+                score += 6
+        scored.append((score, rk, k, ago, a, active, ar))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    chosen = scored[:target]
+    top = chosen[0][0] if chosen else 1.0
+    out = {}
+    order = []
+    for score, rk, k, ago, a, active, ar in chosen:
+        if a["wins"]:
+            reason = "Past Champ"
+        else:
+            tag = _years_tag(ago)
+            if tag:
+                reason = tag
+            elif etype in ("signature", "limited") and ar is not None and ar <= 70:
+                reason = "Top Active Player"
+            elif rk <= 50:
+                reason = "Top 50 Ranked"
+            else:
+                reason = "Likely Starter"
+        like = round(max(1.0, min(99.0, 100.0 * score / top)), 1) if top > 0 else 50.0
+        out[k] = {"field_likelihood": like, "field_reason": reason}
+        order.append(k)
+    return {"type": etype, "target": target, "order": order, "players": out,
+            "note": FIELD_NOTES.get(etype, FIELD_NOTES["standard"]), "history_sizes": sizes}
+
+
+def project_major_field(ctx: FieldContext, major_key: str, season: int | None) -> dict:
+    m = next(x for x in MAJORS if x["key"] == major_key)
+    name = "Masters Tournament" if major_key == "masters" else m["name"]
+    sizes = ctx.edition_sizes(name, season)
+    med = _median(sizes)
+    if major_key == "masters":
+        target = int(round(med)) if med else 91
+        target = max(85, min(target, 96))
+    else:
+        target = int(round(med)) if med else 156
+        target = max(140, min(target, 156))
+    att = _attendance(ctx, name, season)
+    # all majors
+    all_major_rows = ctx.ev[ctx.ev["event_name"].fillna("").map(is_major_name)] if not ctx.ev.empty else ctx.ev
+    recent = ctx.recent_seasons(season, 5)
+    last = recent[0] if recent else None
+    major_wins_recent: dict = {}
+    major_starts_recent: dict = {}
+    if last is not None and not all_major_rows.empty:
+        for _, r in all_major_rows.iterrows():
+            s = num(r.get("season"))
+            if s is None or (season is not None and s >= season):
+                continue
+            ago = last - int(s) + 1
+            if not 1 <= ago <= 5:
+                continue
+            k = r["pkey"]
+            major_starts_recent[k] = major_starts_recent.get(k, 0) + 1
+            fin = r.get("fin_num")
+            if fin is not None and not pd.isna(fin) and int(fin) == 1:
+                major_wins_recent[k] = major_wins_recent.get(k, 0) + 1
+    # PGA Tour wins in last 2 seasons (active PGA Tour winners)
+    tour_wins: dict = {}
+    seasons2 = set(ctx.recent_seasons(season, 2))
+    if not ctx.ev.empty:
+        w = ctx.ev[(ctx.ev["fin_num"] == 1) & ctx.ev["season"].isin(seasons2)]
+        for k in w["pkey"]:
+            tour_wins[k] = tour_wins.get(k, 0) + 1
+    act = ctx.activity(season)
+
+    rank_cut = {"masters": 50, "pga": 100, "us_open": 70, "open": 60}[major_key]
+    scored = []
+    for k in ctx.keys:
+        a = att.get(k) or {"ago": set(), "wins": 0, "top10": 0, "best": None}
+        ago = a["ago"]
+        rk = ctx.rank.get(k, 9999)
+        ow = ctx.owgr.get(k)
+        ac = act.get(k) or {}
+        past_champ = a["wins"] > 0
+        recent_major_champ = major_wins_recent.get(k, 0) > 0
+        ms = major_starts_recent.get(k, 0)
+        active_any = ac.get("any", 0) >= 1
+        top_rank = rk <= rank_cut or (ow is not None and ow <= rank_cut)
+        if major_key == "masters":
+            eligible = (
+                (past_champ and (active_any or rk <= 300))
+                or recent_major_champ
+                or bool(ago & {1, 2})
+                or (top_rank and (active_any or ms > 0 or rk <= 50))
+                or (ms >= 3 and rk <= 80)
+            )
+        else:
+            eligible = (
+                (past_champ and (active_any or rk <= 300))
+                or recent_major_champ
+                or bool(ago & {1, 2, 3})
+                or (top_rank and (active_any or ms > 0))
+                or (tour_wins.get(k, 0) > 0 and ctx.is_active_pga(k, season))
+                or (ms >= 2 and rk <= 150)
+            )
+            if major_key == "open" and ctx.tour.get(k) == "EURO" and rk <= 110 and ac.get("any", 0) >= 1:
+                eligible = True
+        if not eligible:
+            continue
+        score = 0.0
+        if past_champ:
+            score += 60 if major_key == "masters" else 45
+        if recent_major_champ:
+            score += 30
+        wts = {1: 38, 2: 26, 3: 12, 4: 6, 5: 3, 6: 2}
+        for x in ago:
+            score += wts.get(x, 0)
+        if {1, 2} <= ago:
+            score += 12
+        if a.get("best") is not None and a["best"] <= 12 and (ago & {1, 2, 3}):
+            score += 10
+        score += min(ms, 8) * 2.5
+        score += min(tour_wins.get(k, 0), 3) * 4
+        score += max(0.0, 40.0 - rk * (0.5 if major_key == "masters" else 0.25))
+        if ow is not None:
+            score += max(0.0, 15.0 - ow * 0.15)
+        if major_key == "open" and ctx.tour.get(k) == "EURO":
+            score += 6
+        if not active_any and ms == 0:
+            score -= 20
+        scored.append((score, rk, k, ago, a, past_champ, recent_major_champ, top_rank))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    chosen = scored[:target]
+    top = chosen[0][0] if chosen else 1.0
+    out, order = {}, []
+    for score, rk, k, ago, a, past_champ, rmc, top_rank in chosen:
+        if past_champ:
+            reason = "Past Champ"
+        elif rmc:
+            reason = "Recent Major Champ"
+        elif len([x for x in ago if x <= 3]) >= 2:
+            reason = f"{len([x for x in ago if x <= 3])}x Recent Starter"
+        elif 1 in ago:
+            reason = "Played Last Year"
+        elif top_rank:
+            reason = f"Top {rank_cut} Qualifier"
+        elif ago:
+            reason = "Past Starter"
+        else:
+            reason = "Likely Starter"
+        like = round(max(1.0, min(99.0, 100.0 * score / top)), 1) if top > 0 else 50.0
+        out[k] = {"field_likelihood": like, "field_reason": reason}
+        order.append(k)
+    return {"type": "major", "target": target, "order": order, "players": out,
+            "note": FIELD_NOTES[major_key], "history_sizes": sizes}
+
+
 # --------------------------------------------------------------------------- build
 def course_history_for(ev_logs: pd.DataFrame, course: str, event_name: str) -> pd.DataFrame:
     if ev_logs.empty:
@@ -970,6 +1456,7 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
     meta = read_csv(data_dir / "course_metadata.csv")
 
     base = build_golfer_base(players, book)
+    fctx = FieldContext(players, ev_logs, base)
     ranked = [k for k in players["pkey"].tolist() if k] if "pkey" in players.columns else []
     dgid_to_key = {base[k]["dg_id"]: k for k in base if base[k]["dg_id"] is not None}
 
@@ -997,6 +1484,7 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
 
     # ---------------- upcoming events
     events, sched_source = schedule_events(data_dir, today)
+    all_events = list(events)
     events = events[:max_events]
     print(f"Upcoming events: {len(events)} (source={sched_source})")
     up_events = []
@@ -1011,15 +1499,50 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
         prof = course_profile(prow, mrow)
         labels = key_stat_labels(prow, mrow)
         weights = upcoming_weights(labels, prof)
-        status, field_ids, field_event = field_for_event(data_dir, ev)
-        if status == "official":
-            pool = [dgid_to_key[i] for i in field_ids if i in dgid_to_key]
-            # include field players missing from rankings via logs? skip; rankings cover nearly all
-            pool = sorted(set(pool), key=lambda k: base[k]["dg_rank"] or 9999)
+        field_rows, field_event = confirmed_field(data_dir, ev)
+        field_meta: dict = {}
+        proj_size = None
+        if field_rows:
+            status = "official"
+            pool = []
+            for fr in field_rows:
+                k = dgid_to_key.get(fr["dg_id"]) if fr["dg_id"] is not None else None
+                if k is None:
+                    k = name_key(fr["player_name"])
+                if k in base and k not in pool:
+                    pool.append(k)
+            pool = sorted(pool, key=lambda k: base[k]["dg_rank"] or 9999)
+            for k in pool:
+                field_meta[k] = {"field_likelihood": 100.0, "field_reason": "Confirmed"}
+            proj_size = len(pool)
+            ftype = "confirmed"
+            fnote = FIELD_NOTES["confirmed"]
         else:
-            pool = ranked[:top_n]
+            status = "projected"
+        if status == "projected" or not pool:
+            status = "projected"
+            mk = major_key_for(ev["event_name"]) if is_major_name(ev["event_name"]) else None
+            if mk:
+                proj = project_major_field(fctx, mk, ev.get("season"))
+            else:
+                sd = to_date(ev["start_date"])
+                opp = False
+                for other in all_events:
+                    if other is ev or other.get("start_date") != ev["start_date"]:
+                        continue
+                    if classify_event(other["event_name"]) in ("major", "signature", "limited"):  
+                        opp = True
+                proj = project_event_field(fctx, ev, opp)
+            order = proj["order"]
+            cap = max(top_n, 0)
+            pool = order[:cap] if cap else order
+            field_meta = proj["players"]
+            proj_size = len(order)
+            ftype = proj["type"]
+            fnote = proj["note"]
         if not pool:
             pool = ranked[:top_n]
+            proj_size = len(pool)
         probs = pre_tournament_probs(data_dir, ev) if status == "official" else {}
 
         ch_logs = course_history_for(ev_logs, course, ev["event_name"])
@@ -1049,6 +1572,8 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
             g.update(b["sg"])
             if b["dg_id"] in probs:
                 g.update(probs[b["dg_id"]])
+            if k in field_meta:
+                g.update(field_meta[k])
             golfers.append(g)
         golfers.sort(key=lambda g: (-g["fit_score"], g["dg_rank"] or 9999))
 
@@ -1063,8 +1588,12 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
             "course_profile": prof,
             "key_stats": [{"label": w["label"], "metric": w["metric"], "weight": round(w["w"], 3)} for w in weights],
             "field_status": status,
+            "field_status_label": "Confirmed Field" if status == "official" else "Likely Field",
+            "field_type": ftype,
+            "field_note": fnote,
             "field_event_name": field_event or None,
             "field_size": len(pool),
+            "projected_field_size": proj_size,
             "has_probs": bool(probs),
             "golfers": golfers,
         })
@@ -1077,7 +1606,8 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
         "fit_weights": UPCOMING_FIT_WEIGHTS,
         "notes": {
             "fit_score": "0-100 Cheat Sheet-style blend of 925 Model skill, course key-stat fit, course history and last-7-start form.",
-            "field_status": "official = official field published for this event; projected = top 925 Model ranked golfers.",
+            "field_status": "official = confirmed field published for this event; projected = 925 likely-field projection.",
+            "likely_field": "Likely fields are projected from recent attendance at the event, past champions, active PGA Tour status and 925 rankings; Signature, opposite-field and limited-field events are calibrated separately.",
         },
         "events": up_events,
     }
@@ -1136,11 +1666,36 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
 
         ev_stub = {"event_name": m["name"] if m["key"] != "masters" else "Masters Tournament",
                    "start_date": start_date or today.isoformat()}
-        status, field_ids, field_event = field_for_event(data_dir, ev_stub)
-        if status == "official":
-            pool = sorted({dgid_to_key[i] for i in field_ids if i in dgid_to_key}, key=lambda k: base[k]["dg_rank"] or 9999)
+        field_rows, field_event = confirmed_field(data_dir, ev_stub)
+        field_meta = {}
+        if field_rows:
+            status = "official"
+            pool = []
+            for fr in field_rows:
+                k = dgid_to_key.get(fr["dg_id"]) if fr["dg_id"] is not None else None
+                if k is None:
+                    k = name_key(fr["player_name"])
+                if k in base and k not in pool:
+                    pool.append(k)
+            pool = sorted(pool, key=lambda k: base[k]["dg_rank"] or 9999)
+            for k in pool:
+                field_meta[k] = {"field_likelihood": 100.0, "field_reason": "Confirmed"}
+            proj_size = len(pool)
+            fnote = FIELD_NOTES["confirmed"]
         else:
+            status = "projected"
+            pool = []
+        if not pool:
+            status = "projected"
+            proj = project_major_field(fctx, m["key"], season_year)
+            pool = list(proj["order"])
+            field_meta = proj["players"]
+            proj_size = len(pool)
+            fnote = proj["note"]
+        if not pool:
             pool = ranked[:major_top_n]
+            proj_size = len(pool)
+            fnote = FIELD_NOTES[m["key"]]
         probs = pre_tournament_probs(data_dir, ev_stub) if status == "official" else {}
 
         mlogs = ev_logs[major_mask_cache.get(m["key"], pd.Series(False, index=ev_logs.index))] if not ev_logs.empty else ev_logs
@@ -1181,6 +1736,8 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
             g.update(b["sg"])
             if b["dg_id"] in probs:
                 g.update(probs[b["dg_id"]])
+            if k in field_meta:
+                g.update(field_meta[k])
             golfers.append(g)
         golfers.sort(key=lambda g: (-g["fit_score"], g["dg_rank"] or 9999))
         for i, g in enumerate(golfers, 1):
@@ -1205,8 +1762,12 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
                           for metric, w in m["weights"].items()],
             "cheat_sheet_key_stats": sheet_labels,
             "field_status": status,
+            "field_status_label": "Confirmed Field" if status == "official" else "Likely Field",
+            "field_type": "major",
+            "field_note": fnote,
             "field_event_name": field_event or None,
             "field_size": len(pool),
+            "projected_field_size": proj_size,
             "has_probs": bool(probs),
             "past_editions": editions[:10],
             "golfers": golfers,
