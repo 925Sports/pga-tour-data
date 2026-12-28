@@ -1076,8 +1076,8 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
         "schedule_source": sched_source,
         "fit_weights": UPCOMING_FIT_WEIGHTS,
         "notes": {
-            "fit_score": "0-100 Cheat Sheet-style blend of DG skill, course key-stat fit, course history and last-7-start form.",
-            "field_status": "official = Data Golf field published for this event; projected = top Data Golf ranked golfers.",
+            "fit_score": "0-100 Cheat Sheet-style blend of 925 Model skill, course key-stat fit, course history and last-7-start form.",
+            "field_status": "official = official field published for this event; projected = top 925 Model ranked golfers.",
         },
         "events": up_events,
     }
@@ -1218,7 +1218,7 @@ def build(data_dir: Path, today: date, max_events: int, top_n: int, major_top_n:
         "as_of": today.isoformat(),
         "fit_weights": MAJORS_FIT_WEIGHTS,
         "notes": {
-            "fit_score": "0-100 blend of DG skill, Major key-stat fit, history at this Major, history across all Majors and last-7-start form.",
+            "fit_score": "0-100 blend of 925 Model skill, Major key-stat fit, history at this Major, history across all Majors and last-7-start form.",
             "major_course_history": "Player's record in this Major (all venues).",
             "venue_history": "Player's record at the upcoming venue of this Major.",
         },
