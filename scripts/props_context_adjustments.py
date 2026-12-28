@@ -787,6 +787,8 @@ def event_info(data_dir: Path, event: str, course: str) -> dict:
                 info["tees"][pk] = tees
     if info["date_start"] is None:
         for r in _read_csv_rows(data_dir / "dg_schedule.csv"):
+            if str(r.get("tour") or "pga").strip().lower() in ("euro", "kft"):
+                continue
             if event and _norm(r.get("event_name", "")) == _norm(event):
                 d = _to_date(r.get("start_date"))
                 if d:

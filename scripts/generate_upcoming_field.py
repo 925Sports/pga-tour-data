@@ -288,7 +288,7 @@ def generate(
         if rows:
             print(f"  using data/dg_field.csv ({len(rows)} rows)")
 
-    built = build_rows(rows, read_csv(data_dir / "dg_schedule.csv"), read_csv(data_dir / "dg_rankings.csv"))
+    built = build_rows(rows, [s for s in read_csv(data_dir / "dg_schedule.csv") if str(s.get("tour") or "pga").strip().lower() not in ("euro", "kft")], read_csv(data_dir / "dg_rankings.csv"))
     pga_built = [r for r in built if _is_pga(r["tour"])]
 
     if not pga_built:

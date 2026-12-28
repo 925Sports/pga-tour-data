@@ -159,7 +159,7 @@ def _extract_list(payload: Any, keys: Sequence[str]) -> Tuple[List[Dict[str, Any
 # Per-endpoint sync helpers
 # ------------------------------------------------------------------
 
-def sync_schedule(client: DataGolfClient, data_dir: Path, tour: str, season: int) -> List[Dict[str, Any]]:
+def sync_schedule(client: DataGolfClient, data_dir: Path, tour: str, season: int, write: bool = True) -> List[Dict[str, Any]]:
     payload = client.get_schedule(tour=tour, season=season, upcoming_only="no")
     rows, meta = _extract_list(payload, ("schedule", "events"))
     synced = _utc_now_iso()
@@ -170,7 +170,8 @@ def sync_schedule(client: DataGolfClient, data_dir: Path, tour: str, season: int
         item.setdefault("season", meta.get("current_season", season))
         item["synced_at"] = synced
         out.append(item)
-    _write_rows_csv(data_dir / "dg_schedule.csv", out)
+    if write:
+        _write_rows_csv(data_dir / "dg_schedule.csv", out)
     return out
 
 
@@ -310,6 +311,7 @@ def sync_outrights(
     data_dir: Path,
     tour: str,
     markets: Sequence[str] = OUTRIGHT_MARKETS,
+    write: bool = True,
 ) -> List[Dict[str, Any]]:
     synced = _utc_now_iso()
     out: List[Dict[str, Any]] = []
@@ -335,7 +337,8 @@ def sync_outrights(
                     item[k] = v
             item["synced_at"] = synced
             out.append(item)
-    _write_rows_csv(data_dir / "dg_outrights.csv", out)
+    if write:
+        _write_rows_csv(data_dir / "dg_outrights.csv", out)
     return out
 
 
@@ -344,6 +347,7 @@ def sync_matchups(
     data_dir: Path,
     tour: str,
     markets: Sequence[str] = MATCHUP_MARKETS,
+    write: bool = True,
 ) -> List[Dict[str, Any]]:
     synced = _utc_now_iso()
     out: List[Dict[str, Any]] = []
@@ -373,7 +377,8 @@ def sync_matchups(
                     item[k] = v
             item["synced_at"] = synced
             out.append(item)
-    _write_rows_csv(data_dir / "dg_matchups.csv", out)
+    if write:
+        _write_rows_csv(data_dir / "dg_matchups.csv", out)
     return out
 
 
@@ -441,9 +446,13 @@ def enrich_betting_odds(data_dir: Path, outrights_rows: Optional[Sequence[Dict[s
     if not outrights_rows:
         return 0
 
-    # Index by (market, normalized_player_name) -> baseline odds
+    # Index by (market, normalized_player_name) -> baseline odds.
+    # betting_odds.csv holds PGA / opposite-field rows, so DP World / Korn Ferry
+    # outright rows (same golfer can appear on another tour) never override them.
     lookup: Dict[Tuple[str, str], str] = {}
     for r in outrights_rows:
+        if str(r.get("tour") or "pga").strip().lower() in ("euro", "kft"):
+            continue
         mkt = str(r.get("market") or "").strip().lower()
         name_key = _norm_player_key(r.get("player_name", ""))
         baseline = str(r.get("dg_baseline_history_fit") or r.get("dg_baseline") or "").strip()
@@ -587,6 +596,122 @@ def sync_upcoming_field_from_dg(
     return _write_rows_csv(data_dir / "upcoming_field.csv", out, fieldnames=UPCOMING_FIELD_COLUMNS)
 
 
+
+# ------------------------------------------------------------------
+# Additional tours (DP World Tour = euro, Korn Ferry Tour = kft)
+# ------------------------------------------------------------------
+
+EXTRA_TOUR_FILES = {
+    "schedule": "dg_schedule.csv",
+    "outrights": "dg_outrights.csv",
+    "matchups": "dg_matchups.csv",
+}
+
+
+def _read_csv_rows(path: Path) -> List[Dict[str, Any]]:
+    if not path.exists():
+        return []
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+    except Exception:
+        return []
+
+
+def _row_tour(r: Dict[str, Any], default: str = "pga") -> str:
+    return str(r.get("tour") or default).strip().lower()
+
+
+def sync_extra_tours(
+    client: DataGolfClient,
+    data_dir: Path,
+    primary_tour: str,
+    extra_tours: Sequence[str],
+    season: int,
+    endpoints: Optional[Sequence[str]] = None,
+    primary_rows: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+) -> Dict[str, Any]:
+    """Append DP World Tour / Korn Ferry Tour rows to schedule, outrights and matchups.
+
+    Runs only after the primary (PGA) sync. Every extra-tour request is isolated:
+    an error, 404, or empty off-season response is logged and the rows already on
+    disk for that tour are kept, so the PGA data is never affected.
+    """
+    primary_rows = primary_rows or {}
+    selected = set(endpoints) if endpoints else set(EXTRA_TOUR_FILES)
+    summary: Dict[str, Any] = {}
+    primary = str(primary_tour or "pga").strip().lower()
+    tours = [t.strip().lower() for t in extra_tours if t and t.strip() and t.strip().lower() != primary]
+    if not tours:
+        return summary
+
+    for ep, fname in EXTRA_TOUR_FILES.items():
+        if ep not in selected:
+            continue
+        path = data_dir / fname
+        existing = _read_csv_rows(path)
+        base = primary_rows.get(ep)
+        if base:
+            base_rows = [dict(r) for r in base]
+        else:
+            # Primary sync produced nothing new (kept old file): keep its primary-tour rows.
+            base_rows = [r for r in existing if _row_tour(r) == primary or _row_tour(r) not in tours]
+            base_rows = [r for r in base_rows if _row_tour(r) not in tours]
+        if not base_rows:
+            print(f"  [skip] {fname}: no {primary} rows available; not adding other tours")
+            continue
+
+        extra_rows: List[Dict[str, Any]] = []
+        for t in tours:
+            fetched: List[Dict[str, Any]] = []
+            failed = False
+            try:
+                if ep == "schedule":
+                    # DP World / Korn Ferry seasons span calendar years; include next season too.
+                    seen = set()
+                    for yr in (season, season + 1):
+                        try:
+                            rows = sync_schedule(client, data_dir, t, yr, write=False)
+                        except DataGolfAuthError:
+                            raise
+                        except Exception as exc:
+                            print(f"  [info] {ep} tour={t} season={yr} unavailable: {exc}")
+                            failed = True
+                            continue
+                        for r in rows:
+                            r = dict(r)
+                            r["tour"] = t
+                            key = (str(r.get("event_id") or ""), str(r.get("event_name") or ""), str(r.get("season") or yr))
+                            if key in seen:
+                                continue
+                            seen.add(key)
+                            fetched.append(r)
+                elif ep == "outrights":
+                    fetched = [dict(r, tour=t) for r in sync_outrights(client, data_dir, t, write=False)]
+                else:
+                    fetched = [dict(r, tour=t) for r in sync_matchups(client, data_dir, t, write=False)]
+            except DataGolfAuthError:
+                raise
+            except Exception as exc:
+                print(f"  [info] {ep} tour={t} unavailable: {exc}")
+                failed = True
+            if fetched:
+                print(f"  [ok]   {fname}: tour={t} {len(fetched)} rows")
+                extra_rows.extend(fetched)
+                summary[f"{ep}:{t}"] = len(fetched)
+            else:
+                kept = [r for r in existing if _row_tour(r) == t]
+                if kept:
+                    print(f"  [keep] {fname}: tour={t} returned no rows{' (error)' if failed else ''}; keeping {len(kept)} existing rows")
+                else:
+                    print(f"  [info] {fname}: tour={t} returned no rows{' (error)' if failed else ' (between events / off-season)'}")
+                extra_rows.extend(kept)
+                summary[f"{ep}:{t}"] = 0
+
+        if extra_rows:
+            _write_rows_csv(path, base_rows + extra_rows)
+    return summary
+
 # ------------------------------------------------------------------
 # Main orchestrator
 # ------------------------------------------------------------------
@@ -599,6 +724,7 @@ def run_sync(
     endpoints: Optional[Sequence[str]] = None,
     do_sync_upcoming_field: bool = False,
     do_enrich_betting_odds: bool = True,
+    extra_tours: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     """Run requested Data Golf endpoint syncs with per-endpoint error isolation."""
     season = int(season or datetime.now(timezone.utc).year)
@@ -609,6 +735,7 @@ def run_sync(
     field_rows: List[Dict[str, Any]] = []
     rankings_rows: List[Dict[str, Any]] = []
     outrights_rows: List[Dict[str, Any]] = []
+    matchups_rows: List[Dict[str, Any]] = []
 
     handlers = {
         "schedule": lambda: sync_schedule(client, data_dir, tour, season),
@@ -639,6 +766,8 @@ def run_sync(
                 rankings_rows = rows
             elif ep == "outrights":
                 outrights_rows = rows
+            elif ep == "matchups":
+                matchups_rows = rows
             if rows:
                 results["ok"].append(ep)
             else:
@@ -651,6 +780,24 @@ def run_sync(
         except Exception as exc:
             print(f"  [err]  {ep}: {exc}")
             results["failed"][ep] = str(exc)
+
+    if extra_tours:
+        try:
+            results["extra_tours"] = sync_extra_tours(
+                client,
+                data_dir,
+                primary_tour=tour,
+                extra_tours=extra_tours,
+                season=season,
+                endpoints=selected,
+                primary_rows={"schedule": schedule_rows, "outrights": outrights_rows, "matchups": matchups_rows},
+            )
+        except DataGolfAuthError as exc:
+            print(f"  [auth] extra tours: {exc}")
+            results["failed"]["extra_tours"] = str(exc)
+        except Exception as exc:
+            print(f"  [err]  extra tours: {exc}")
+            results["failed"]["extra_tours"] = str(exc)
 
     if do_enrich_betting_odds:
         try:
@@ -677,6 +824,12 @@ def run_sync(
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Sync Data Golf API data into data/ CSVs.")
     p.add_argument("--tour", default="pga", help="Tour code (default: pga)")
+    p.add_argument(
+        "--extra-tours",
+        default=None,
+        help="Comma-separated additional tours to append to schedule/outrights/matchups "
+             "(default: euro,kft when --tour pga, otherwise none; pass '' to disable)",
+    )
     p.add_argument("--season", type=int, default=None, help="Season year (default: current UTC year)")
     p.add_argument(
         "--endpoints",
@@ -713,6 +866,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     endpoints = [e.strip() for e in args.endpoints.split(",") if e.strip()] if args.endpoints else None
     print(f"Starting Data Golf sync (tour={args.tour}, endpoints={endpoints or 'all'})...")
+    if args.extra_tours is None:
+        extra_tours = ["euro", "kft"] if str(args.tour).strip().lower() == "pga" else []
+    else:
+        extra_tours = [t.strip() for t in args.extra_tours.split(",") if t.strip()]
     summary = run_sync(
         client=client,
         data_dir=Path(args.data_dir),
@@ -721,6 +878,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         endpoints=endpoints,
         do_sync_upcoming_field=args.sync_upcoming_field,
         do_enrich_betting_odds=not args.no_enrich_betting_odds,
+        extra_tours=extra_tours,
     )
     print(
         f"Data Golf sync complete: ok={len(summary['ok'])} "

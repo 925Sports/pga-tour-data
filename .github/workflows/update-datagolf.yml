@@ -89,6 +89,8 @@ jobs:
             data/upcoming_field.csv
             data/freshness.json
             data/upcoming_event_previews.json
+            data/upcoming_event_previews_euro.json
+            data/upcoming_event_previews_kft.json
             data/majors_previews.json
           )
           TO_PUSH=()

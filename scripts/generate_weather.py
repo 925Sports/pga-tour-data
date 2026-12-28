@@ -254,6 +254,9 @@ def _pick_event_from_dg_schedule(data_dir: Path, today: datetime) -> Optional[Di
     today_str = today.strftime("%Y-%m-%d")
     parsed: List[Tuple[str, Dict[str, Any]]] = []
     for r in rows:
+        # dg_schedule.csv can also carry DP World / Korn Ferry events; weather is PGA only.
+        if str(r.get("tour") or "pga").strip().lower() not in ("pga", "opp", ""):
+            continue
         sd = str(r.get("start_date") or "").strip()[:10]
         if sd:
             parsed.append((sd, r))

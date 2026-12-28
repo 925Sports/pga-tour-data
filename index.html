@@ -2785,6 +2785,8 @@
                         <select id="bet-tour" class="border border-slate-200 rounded-lg px-2 py-1.5 text-sm" onchange="renderBettingTab()">
                             <option value="PGA">PGA</option>
                             <option value="OPP">OPP</option>
+                            <option value="DP WORLD">DP World</option>
+                            <option value="KFT">KFT</option>
                             <option value="ALL">All</option>
                         </select>
                         <select id="bet-value-src" class="border border-slate-200 rounded-lg px-2 py-1.5 text-sm" onchange="renderBettingTab()" title="Projection source for value edge">
@@ -31129,8 +31131,15 @@ function propEdgeForSide(row, sideKey) {
             return m === marketNorm || m.includes(marketNorm) || marketNorm.includes(m);
         });
         if (tour !== "ALL") {
-            const filtered = rows.filter(r => String(r.tour || "").toUpperCase() === tour);
-            rows = filtered.length ? filtered : rows;
+            const normTour = (t) => {
+                const u = String(t || "").toUpperCase().trim();
+                if (u === "EURO" || u === "EUR" || u === "DP WORLD TOUR") return "DP WORLD";
+                if (u === "KORN FERRY" || u === "KORN FERRY TOUR") return "KFT";
+                return u;
+            };
+            const filtered = rows.filter(r => normTour(r.tour) === normTour(tour));
+            // DP World / KFT never fall back to other tours' prices; show a clear empty state instead.
+            rows = (filtered.length || tour === "DP WORLD" || tour === "KFT") ? filtered : rows;
         }
         if (!rows.length) {
             const markets = [...new Set((bettingOdds || []).map(r => r.market).filter(Boolean))].slice(0, 12).join(", ");
@@ -34615,6 +34624,10 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   .pv-fit { display: inline-block; min-width: 44px; padding: 2px 7px; border-radius: 8px; font-weight: 800; text-align: center; }
   .pv-pos { color: #34d399; } .pv-neg { color: #f87171; }
   .pv-muted { color: #64748b; }
+  .pv-tour-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 12px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(197,160,89,0.45); max-width: 100%; overflow-x: auto; }
+  .pv-tour-btn { border: 0; background: transparent; color: #cbd5e1; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; min-height: 36px; }
+  .pv-tour-btn.on { background: linear-gradient(135deg, #1d5a5a, #237374); color: #F6E7C1; box-shadow: inset 0 0 0 1px rgba(197,160,89,0.6); }
+  .pv-tour-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #F6E7C1; border: 1px solid rgba(197,160,89,0.6); border-radius: 999px; padding: 2px 10px; vertical-align: middle; margin-left: 6px; }
   .pv-msg { padding: 30px; text-align: center; color: #94a3b8; font-size: 13px; }
   .pv-note { font-size: 11.5px; color: #64748b; margin-top: 10px; line-height: 1.5; }
   .pv-major-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -34680,11 +34693,13 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
 <script id="pga-preview-script">
 (function () {
   "use strict";
-  var FILES = { upcoming: "upcoming_event_previews.json", majors: "majors_previews.json" };
+  var FILES = { upcoming: "upcoming_event_previews.json", majors: "majors_previews.json",
+    upcoming_euro: "upcoming_event_previews_euro.json", upcoming_kft: "upcoming_event_previews_kft.json" };
+  var TOUR_LABELS = { pga: "PGA Tour", euro: "DP World Tour", kft: "Korn Ferry Tour" };
   var cache = {};      // kind -> promise
   var data = {};       // kind -> parsed json
   var state = {
-    upcoming: { idx: 0, q: "", sort: "fit_score", dir: "desc" },
+    upcoming: { idx: 0, q: "", sort: "fit_score", dir: "desc", tour: "pga", idxByTour: { pga: 0, euro: 0, kft: 0 } },
     majors: { key: "masters", q: "", sort: "fit_score", dir: "desc" }
   };
   var SECTION = { upcoming: "main-section-preview", majors: "main-section-majors" };
@@ -34905,16 +34920,58 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       default: return g[key];
     }
   }
+  function tourSwitchHtml(tour) {
+    return '<div class="pv-tour-switch" id="pv-tour-switch" role="tablist" aria-label="Tour">' +
+      ["pga", "euro", "kft"].map(function (t) {
+        return '<button type="button" role="tab" class="pv-tour-btn' + (t === tour ? " on" : "") + '" aria-selected="' + (t === tour ? "true" : "false") + '" data-pv-tour="' + t + '">' + TOUR_LABELS[t] + "</button>";
+      }).join("") + "</div>";
+  }
+  function bindTourSwitch(body) {
+    body.querySelectorAll("[data-pv-tour]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-pv-tour");
+        var st = state.upcoming;
+        if (t === st.tour) return;
+        st.idxByTour[st.tour] = st.idx;
+        st.tour = t;
+        st.idx = st.idxByTour[t] || 0;
+        st.q = "";
+        renderUpcoming();
+      });
+    });
+  }
+  function upcomingKey(tour) { return tour === "pga" ? "upcoming" : "upcoming_" + tour; }
+
   function renderUpcoming() {
-    var d = data.upcoming, body = document.getElementById("pv-upcoming-body");
-    if (!body) return;
-    var evs = (d && d.events) || [];
-    if (!evs.length) { body.innerHTML = '<div class="pv-msg">No upcoming PGA Tour events found in the schedule yet.</div>'; return; }
     var st = state.upcoming;
+    var tour = st.tour || "pga";
+    var key = upcomingKey(tour);
+    var body = document.getElementById("pv-upcoming-body");
+    if (!body) return;
+    if (!data[key]) {
+      body.innerHTML = tourSwitchHtml(tour) + '<div class="pv-msg">Loading ' + esc(TOUR_LABELS[tour]) + ' previews…</div>';
+      bindTourSwitch(body);
+      load(key).then(function () { if ((state.upcoming.tour || "pga") === tour) renderUpcoming(); }).catch(function () {
+        if ((state.upcoming.tour || "pga") !== tour) return;
+        body.innerHTML = tourSwitchHtml(tour) + '<div class="pv-msg">No upcoming ' + esc(TOUR_LABELS[tour]) + ' events are scheduled right now. Previews appear automatically when the next ' + esc(TOUR_LABELS[tour]) + ' schedule is published.</div>';
+        bindTourSwitch(body);
+      });
+      return;
+    }
+    var d = data[key];
+    var evs = (d && d.events) || [];
+    if (!evs.length) {
+      var msg = tour === "pga" ? "No upcoming PGA Tour events found in the schedule yet."
+        : ((d.notes && d.notes.empty) || ("No upcoming " + TOUR_LABELS[tour] + " events are scheduled right now. Previews appear automatically when the next " + TOUR_LABELS[tour] + " schedule is published."));
+      body.innerHTML = tourSwitchHtml(tour) + '<div class="pv-msg">' + esc(msg) + "</div>";
+      bindTourSwitch(body);
+      return;
+    }
     if (st.idx >= evs.length) st.idx = 0;
     var ev = evs[st.idx];
     var html = "";
-    html += '<div class="pv-head"><div><div class="pv-title">Upcoming Event <span>Preview</span></div><div class="pv-sub">Pick an upcoming event to see which golfers fit the course best, using the 925 Cheat Sheet ingredients: course key stats, course history and recent form.' +
+    html += tourSwitchHtml(tour);
+    html += '<div class="pv-head"><div><div class="pv-title">Upcoming Event <span>Preview</span>' + (tour !== "pga" ? ' <span class="pv-tour-tag">' + esc(TOUR_LABELS[tour]) + '</span>' : '') + '</div><div class="pv-sub">Pick an upcoming event to see which golfers fit the course best, using the 925 Cheat Sheet ingredients: course key stats, course history and recent form.' +
       (d.schedule_source === "pre_tournament_preview" ? " Off-season: events come from the 925 pre-tournament preview schedule until the official next-season schedule is published." : "") + "</div></div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="pv-select" id="pv-event-select" aria-label="Upcoming event">' +
       evs.map(function (e, i) { return '<option value="' + i + '"' + (i === st.idx ? " selected" : "") + ">" + esc(e.event_name) + " · " + esc(fmtDate(e.start_date)) + "</option>"; }).join("") +
@@ -34963,6 +35020,7 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     html += '<div class="pv-note">925 Fit Score blends 925 Model skill (' + Math.round((d.fit_weights || {}).skill * 100 || 35) + "%), course key-stat fit, course history and recent form (last 7 starts), each scored as a percentile. CH = course history. Updated " + esc(fmtDate(String(d.generated_at || "").slice(0, 10))) + ".</div>";
     body.innerHTML = html;
     bindCommon("upcoming", body);
+    bindTourSwitch(body);
     var sel = document.getElementById("pv-event-select");
     if (sel) sel.addEventListener("change", function () { st.idx = Number(sel.value) || 0; renderUpcoming(); });
     body.querySelectorAll("[data-pv-event]").forEach(function (b) {
@@ -35102,9 +35160,10 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   const state = {
     outrights: null, matchups: null, loading: null,
     bestOnly: false, sortEdge: false,
+    bookScope: "us", oddsBook: "",
     mu: {
-      h2h: { kind: "all_h2h", q: "", book: "", bestOnly: false, sort: "ev" },
-      ball: { kind: "3_balls", q: "", book: "", bestOnly: false, sort: "ev" }
+      h2h: { kind: "all_h2h", q: "", book: "", bestOnly: false, sort: "ev", tour: "PGA" },
+      ball: { kind: "3_balls", q: "", book: "", bestOnly: false, sort: "ev", tour: "PGA" }
     },
     expanded: new Set()
   };
@@ -35136,6 +35195,46 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   function tier(ev) { if (ev == null) return ""; if (ev >= BB_BEST) return "best"; if (ev >= BB_PLUS) return "plus"; return ""; }
   function fmtEv(ev) { return ev == null || !isFinite(ev) ? "—" : (ev >= 0 ? "+" : "") + ev.toFixed(1) + "%"; }
   function fmtProb(p) { return p == null || !isFinite(p) ? "—" : (p * 100).toFixed(1) + "%"; }
+  // Major US-legal sportsbooks (Best Bets default). Offshore / sharp / international
+  // books are only line-shopped when "All Books" is selected.
+  const BB_US_BOOKS = ["draftkings", "fanduel", "betmgm", "caesars", "bet365", "betrivers"];
+  const BB_SCOPE_KEY = "hub_bb_book_scope";
+  try {
+    const savedScope = localStorage.getItem(BB_SCOPE_KEY);
+    if (savedScope === "all" || savedScope === "us") state.bookScope = savedScope;
+  } catch (e) {}
+  function isUsBook(b) { return BB_US_BOOKS.includes(String(b || "").toLowerCase()); }
+  function inScope(b, specific) {
+    const k = String(b || "").toLowerCase();
+    if (specific) return k === String(specific).toLowerCase();
+    return state.bookScope === "all" || isUsBook(k);
+  }
+  function scopeLabel(specific) {
+    if (specific) return bookLabel(specific) + " only";
+    return state.bookScope === "all" ? "All Books" : "US Books";
+  }
+  function setScope(v) {
+    state.bookScope = v === "all" ? "all" : "us";
+    try { localStorage.setItem(BB_SCOPE_KEY, state.bookScope); } catch (e) {}
+    if (state.oddsBook && state.bookScope === "us" && !isUsBook(state.oddsBook)) state.oddsBook = "";
+    ["h2h", "ball"].forEach(v => { const st = state.mu[v]; if (st.book && state.bookScope === "us" && !isUsBook(st.book)) st.book = ""; });
+  }
+  function scopeToggleHtml(attr) {
+    return '<div class="bb-seg bb-scope" role="group" aria-label="Sportsbook scope" title="US Books line-shops DraftKings, FanDuel, BetMGM, Caesars, Bet365 and BetRivers. All Books also includes offshore, sharp and international books.">'
+      + '<button type="button" data-' + attr + '="us" class="' + (state.bookScope === "us" ? "active" : "") + '">US Books</button>'
+      + '<button type="button" data-' + attr + '="all" class="' + (state.bookScope === "all" ? "active" : "") + '">All Books</button></div>';
+  }
+  function syncScopeToggles() {
+    document.querySelectorAll("[data-bb-scope]").forEach(b => b.classList.toggle("active", b.getAttribute("data-bb-scope") === state.bookScope));
+  }
+  function normTourLabel(t) {
+    const u = String(t || "").toUpperCase().trim();
+    if (u === "EURO" || u === "EUR" || u === "DP WORLD TOUR") return "DP WORLD";
+    if (u === "KORN FERRY" || u === "KORN FERRY TOUR") return "KFT";
+    return u;
+  }
+  const TOUR_NAMES = { "DP WORLD": "DP World Tour", "KFT": "Korn Ferry Tour" };
+
   function isBook(col) { const c = String(col).toLowerCase(); return !BB_NON_BOOK.test(c) && Object.prototype.hasOwnProperty.call(BB_BOOKS, c); }
   function bookLabel(c) { return BB_BOOKS[String(c).toLowerCase()] || String(c); }
   function bookPrices(obj) {
@@ -35189,36 +35288,49 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   function buildBoard() {
     const odds = (typeof bettingOdds !== "undefined" && Array.isArray(bettingOdds)) ? bettingOdds : [];
     const multi = new Map();
-    (state.outrights || []).forEach(r => multi.set(normMarket(r.market) + "|" + nkey(r.player_name), r));
+    const multiAny = new Map();
+    (state.outrights || []).forEach(r => {
+      const k = normMarket(r.market) + "|" + nkey(r.player_name);
+      multi.set(k + "|" + normTourLabel(r.tour), r);
+      if (!multiAny.has(k)) multiAny.set(k, r);
+    });
     const board = [];
     const seen = new Set();
+    const seenTour = new Set();
     function score(market, name, tour, prices, fair) {
-      const books = bookPrices(prices);
+      const allBooks = bookPrices(prices);
+      const books = allBooks.filter(b => inScope(b.book, state.oddsBook));
       const best = books[0] || null;
       const mp = fair != null ? amToImp(fair) : null;
       const ev = best && mp != null ? evPct(mp, best.am) : null;
-      return { market, name, tour, books, best, fair, implied: best ? 1 / best.dec : null, modelProb: mp, ev, tier: tier(ev) };
+      return { market, name, tour, books, allBooks, best, fair, implied: best ? 1 / best.dec : null, modelProb: mp, ev, tier: tier(ev) };
     }
     odds.forEach(r => {
       const market = normMarket(r.market);
       const key = market + "|" + nkey(r.player_name);
       seen.add(key);
+      const rt = normTourLabel(r.tour);
+      seenTour.add(key + "|" + rt);
       const prices = {};
       Object.keys(r).forEach(c => { if (c.startsWith("odds_") && isBook(c.slice(5))) prices[c.slice(5)] = r[c]; });
       let fair = parseAm(r.odds_datagolf_baseline);
-      const m = multi.get(key);
+      const m = multi.get(key + "|" + rt) || ((rt === "PGA" || rt === "OPP" || rt === "") ? multiAny.get(key) : null);
       if (m) {
         Object.keys(m).forEach(c => { if (isBook(c) && parseAm(m[c]) != null) prices[c] = m[c]; });
         if (fair == null) fair = parseAm(m.dg_baseline) ?? parseAm(m.dg_baseline_history_fit);
       }
-      board.push(score(market, r.player_name, String(r.tour || "").toUpperCase(), prices, fair));
+      board.push(score(market, r.player_name, rt, prices, fair));
     });
-    multi.forEach((m, key) => {
-      if (seen.has(key)) return;
-      const market = key.split("|")[0];
+    multi.forEach((m, tkey) => {
+      const parts = tkey.split("|");
+      const key = parts[0] + "|" + parts[1];
+      const mt = parts[2] || "";
+      if (seenTour.has(tkey)) return;
+      if ((mt === "PGA" || mt === "OPP" || mt === "") && seen.has(key)) return;
+      const market = parts[0];
       const prices = {};
       Object.keys(m).forEach(c => { if (isBook(c)) prices[c] = m[c]; });
-      board.push(score(market, m.player_name, String(m.tour || "").toUpperCase(), prices, parseAm(m.dg_baseline) ?? parseAm(m.dg_baseline_history_fit)));
+      board.push(score(market, m.player_name, mt, prices, parseAm(m.dg_baseline) ?? parseAm(m.dg_baseline_history_fit)));
     });
     return board;
   }
@@ -35239,6 +35351,21 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     sub.insertBefore(strip, card);
 
     const controls = sub.querySelector("#bet-search")?.parentElement;
+    if (controls && !document.getElementById("bb-scope-odds")) {
+      const wrap = document.createElement("span");
+      wrap.id = "bb-scope-odds";
+      wrap.className = "bb-scope-wrap";
+      wrap.innerHTML = scopeToggleHtml("bb-scope")
+        + '<select class="bb-input" id="bb-odds-book" aria-label="Sportsbook"><option value="">Best price in scope</option></select>';
+      controls.insertBefore(wrap, controls.firstChild);
+      wrap.querySelectorAll("[data-bb-scope]").forEach(b => b.addEventListener("click", () => {
+        setScope(b.getAttribute("data-bb-scope"));
+        syncScopeToggles();
+        renderBettingTab();
+        ["h2h", "ball"].forEach(v => { if (document.getElementById(v === "ball" ? "bb-mu-ball" : "bb-mu-h2h")?.dataset.built) renderMatchups(v); });
+      }));
+      wrap.querySelector("#bb-odds-book").addEventListener("change", (e) => { state.oddsBook = e.target.value; renderBettingTab(); });
+    }
     if (controls && !document.getElementById("bb-best-only")) {
       const lab = document.createElement("label");
       lab.className = "bb-toggle";
@@ -35282,15 +35409,39 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     board.forEach(b => idx.set(b.market + "|" + nkey(b.name) + "|" + b.tour, b));
     const find = (name, mk, tr) => idx.get(mk + "|" + nkey(name) + "|" + tr) || board.find(b => b.market === mk && nkey(b.name) === nkey(name));
 
-    const pool = board.filter(b => tour === "ALL" || b.tour === tour || !b.tour);
+    const tourSel = document.getElementById("bet-tour");
+    if (tourSel && !tourSel.querySelector('option[value="DP WORLD"]')) {
+      const opp = tourSel.querySelector('option[value="OPP"]');
+      [["DP WORLD", "DP World"], ["KFT", "KFT"]].forEach(([v, t]) => {
+        const o = document.createElement("option"); o.value = v; o.textContent = t;
+        const all = tourSel.querySelector('option[value="ALL"]');
+        if (all) tourSel.insertBefore(o, all); else tourSel.appendChild(o);
+      });
+      void opp;
+    }
+    const bookSelOdds = document.getElementById("bb-odds-book");
+    if (bookSelOdds) {
+      const present = new Set();
+      board.forEach(b => (b.allBooks || []).forEach(x => { if (state.bookScope === "all" || isUsBook(x.book)) present.add(x.book); }));
+      const o = '<option value="">' + (state.bookScope === "all" ? "Best price: All Books" : "Best price: US Books") + "</option>"
+        + [...present].sort((a, b) => bookLabel(a).localeCompare(bookLabel(b))).map(b => '<option value="' + b + '">' + esc(bookLabel(b)) + " only</option>").join("");
+      if (bookSelOdds.dataset.opts !== o) { bookSelOdds.innerHTML = o; bookSelOdds.dataset.opts = o; }
+      if (state.oddsBook && ![...bookSelOdds.options].some(x => x.value === state.oddsBook)) state.oddsBook = "";
+      bookSelOdds.value = state.oddsBook;
+    }
+    syncScopeToggles();
+    const tourN = normTourLabel(tour);
+    const pool = board.filter(b => tourN === "ALL" || b.tour === tourN || (!b.tour && tourN === "PGA"));
     const withFair = pool.filter(b => b.fair != null).length;
     const plays = pool.filter(b => b.ev != null && b.ev >= BB_PLUS).sort((a, b) => b.ev - a.ev).slice(0, 6);
     const cards = document.getElementById("bb-spot-cards");
     const meta = document.getElementById("bb-spot-meta");
     const evName = (state.outrights || []).map(r => r.event_name).find(Boolean) || "";
-    if (meta) meta.textContent = (evName && tour !== "OPP" ? evName + " · " : "") + pool.length + " prices · " + withFair + " with 925 Fair Odds";
+    if (meta) meta.textContent = (TOUR_NAMES[tourN] ? TOUR_NAMES[tourN] + " · " : (evName && tourN !== "OPP" ? evName + " · " : "")) + pool.length + " prices · " + withFair + " with 925 Fair Odds · " + scopeLabel(state.oddsBook);
     if (cards) {
-      if (!pool.length) {
+      if (!pool.length && TOUR_NAMES[tourN]) {
+        cards.innerHTML = '<div class="bb-empty">No ' + TOUR_NAMES[tourN] + ' odds posted right now — lines populate automatically once tournament markets open.</div>';
+      } else if (!pool.length) {
         cards.innerHTML = '<div class="bb-empty">Betting odds will appear here automatically once sportsbook prices for the next event are posted.</div>';
       } else if (!plays.length) {
         cards.innerHTML = '<div class="bb-empty">' + (withFair ? "No +EV best bets right now — every posted price is within 2% of the 925 Fair Odds. Check back as lines move." : "925 Fair Odds are not posted for this slate yet, so Best Bet edges will appear automatically once they are.") + "</div>";
@@ -35322,7 +35473,10 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     rows.forEach(tr => {
       const tds = tr.children;
       if (tds.length < 3 || tr.querySelector("td[colspan]")) {
-        if (tds.length === 1) tds[0].setAttribute("colspan", "20");
+        if (tds.length === 1) {
+          tds[0].setAttribute("colspan", "20");
+          if (TOUR_NAMES[tourN] && !pool.length) tds[0].textContent = "No " + TOUR_NAMES[tourN] + " odds posted right now — lines populate automatically once tournament markets open.";
+        }
         return;
       }
       const nameHost = tds[0].querySelector(".font-medium") || tds[0];
@@ -35399,17 +35553,18 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       if (tieOffered && fairTie != null) total += amToImp(fairTie) || 0;
       const complete = imp.every(p => p != null) && total > 0;
       const sides = slots.map((s, i) => {
-        const books = bookPrices(slotPrices(row, s));
+        const allBooks = bookPrices(slotPrices(row, s));
+        const books = allBooks.filter(b => inScope(b.book, null));
         const best = books[0] || null;
         const mp = complete ? imp[i] / total : null;
         const ev = best && mp != null ? evPct(mp, best.am) : null;
-        return { slot: s, name: names[i], books, best, fair: fair[i], modelProb: mp, ev, tier: tier(ev) };
+        return { slot: s, name: names[i], books, allBooks, best, fair: fair[i], modelProb: mp, ev, tier: tier(ev) };
       });
       let bestSide = null;
       sides.forEach((sd, i) => { if (sd.ev != null && (bestSide == null || sd.ev > sides[bestSide].ev)) bestSide = i; });
       if (bestSide != null && sides[bestSide].ev < BB_PLUS) bestSide = null;
       const tieBooks = tieOffered ? bookPrices(Object.fromEntries(Object.keys(BB_BOOKS).map(b => [b, row[b + "_tie"]]))) : [];
-      out.push({ id: "m" + ix, kind, event: row.event_name || "", ties, tieOffered, tieBooks, fairTie, sides, bestSide,
+      out.push({ id: "m" + ix, kind, event: row.event_name || "", tour: normTourLabel(row.tour), ties, tieOffered, tieBooks, fairTie, sides, bestSide,
         maxEv: Math.max(...sides.map(s => s.ev == null ? -1e9 : s.ev)) });
     });
     return out;
@@ -35474,7 +35629,9 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       + '<div class="bb-mu-controls">'
       + (kinds.length ? '<div class="bb-seg" role="tablist">' + kinds.map(k => '<button type="button" data-kind="' + k[0] + '">' + k[1] + ' <span class="bb-count" data-count="' + k[0] + '"></span></button>').join("") + "</div>" : "")
       + '<input type="search" class="bb-input" data-mu-q placeholder="Search golfer…" aria-label="Search golfer">'
-      + '<select class="bb-input" data-mu-book aria-label="Sportsbook filter"><option value="">All sportsbooks</option></select>'
+      + scopeToggleHtml("bb-scope")
+      + '<select class="bb-input" data-mu-book aria-label="Sportsbook filter"><option value="">Best price in scope</option></select>'
+      + '<select class="bb-input" data-mu-tour aria-label="Tour filter"><option value="PGA">PGA Tour</option><option value="DP WORLD">DP World Tour</option><option value="KFT">Korn Ferry Tour</option><option value="ALL">All Tours</option></select>'
       + '<select class="bb-input" data-mu-sort aria-label="Sort matchups"><option value="ev">Sort: Highest Edge %</option><option value="name">Sort: Golfer</option></select>'
       + '<label class="bb-toggle"><input type="checkbox" data-mu-best> <span>Best Bets Only (+EV)</span></label>'
       + "</div>"
@@ -35484,13 +35641,20 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     host.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => { st.kind = b.dataset.kind; renderMatchups(view); }));
     host.querySelector("[data-mu-q]").addEventListener("input", (e) => { st.q = e.target.value; renderMatchups(view); });
     host.querySelector("[data-mu-book]").addEventListener("change", (e) => { st.book = e.target.value; renderMatchups(view); });
+    host.querySelector("[data-mu-tour]").addEventListener("change", (e) => { st.tour = e.target.value; renderMatchups(view); });
+    host.querySelectorAll("[data-bb-scope]").forEach(b => b.addEventListener("click", () => {
+      setScope(b.getAttribute("data-bb-scope"));
+      syncScopeToggles();
+      ["h2h", "ball"].forEach(v => { if (document.getElementById(v === "ball" ? "bb-mu-ball" : "bb-mu-h2h")?.dataset.built) renderMatchups(v); });
+      if (typeof renderBettingTab === "function" && document.getElementById("bb-spotlight")) { try { enhanceOdds(); } catch (e) {} }
+    }));
     host.querySelector("[data-mu-sort]").addEventListener("change", (e) => { st.sort = e.target.value; renderMatchups(view); });
     host.querySelector("[data-mu-best]").addEventListener("change", (e) => { st.bestOnly = e.target.checked; renderMatchups(view); });
   }
 
   function sideForBook(side, book) {
     if (!book) return { price: side.best ? side.best.am : null, label: side.best ? side.best.label : "", ev: side.ev };
-    const b = side.books.find(x => x.book === book);
+    const b = (side.allBooks || side.books).find(x => x.book === book);
     if (!b) return { price: null, label: "", ev: null };
     return { price: b.am, label: b.label, ev: side.modelProb != null ? evPct(side.modelProb, b.am) : null };
   }
@@ -35507,7 +35671,18 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
       return;
     }
     const all = parseMatchups(state.matchups);
-    const inView = all.filter(m => view === "ball" ? m.kind === "3_balls" : m.kind !== "3_balls");
+    const tourSel = host.querySelector("[data-mu-tour]");
+    if (tourSel) {
+      // Only offer tours that have matchups posted (plus PGA, always).
+      const toursPresent = new Set(all.map(m => m.tour || "PGA"));
+      [...tourSel.options].forEach(o => { if (o.value !== "PGA" && o.value !== "ALL") o.hidden = !toursPresent.has(o.value) && st.tour !== o.value; });
+      tourSel.hidden = ![...toursPresent].some(t => t && t !== "PGA") && st.tour === "PGA";
+      tourSel.value = st.tour || "PGA";
+    }
+    syncScopeToggles();
+    const tourWanted = st.tour || "PGA";
+    const inView = all.filter(m => (view === "ball" ? m.kind === "3_balls" : m.kind !== "3_balls")
+      && (tourWanted === "ALL" || (m.tour || "PGA") === tourWanted || (!(m.tour) && tourWanted === "PGA")));
     host.querySelectorAll("[data-kind]").forEach(b => {
       const k = b.dataset.kind;
       b.classList.toggle("active", st.kind === k);
@@ -35516,19 +35691,20 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     });
     const bookSel = host.querySelector("[data-mu-book]");
     const booksPresent = new Set();
-    inView.forEach(m => m.sides.forEach(s => s.books.forEach(b => booksPresent.add(b.book))));
-    const opts = '<option value="">All sportsbooks</option>' + [...booksPresent].sort((a, b) => bookLabel(a).localeCompare(bookLabel(b))).map(b => '<option value="' + b + '">' + esc(bookLabel(b)) + "</option>").join("");
+    inView.forEach(m => m.sides.forEach(sd => (sd.allBooks || []).forEach(b => { if (state.bookScope === "all" || isUsBook(b.book)) booksPresent.add(b.book); })));
+    const opts = '<option value="">' + (state.bookScope === "all" ? "Best price: All Books" : "Best price: US Books") + "</option>" + [...booksPresent].sort((a, b) => bookLabel(a).localeCompare(bookLabel(b))).map(b => '<option value="' + b + '">' + esc(bookLabel(b)) + " only</option>").join("");
     if (bookSel.dataset.opts !== opts) { bookSel.innerHTML = opts; bookSel.dataset.opts = opts; }
+    if (st.book && !booksPresent.has(st.book)) st.book = "";
     bookSel.value = st.book;
 
     let list = inView.filter(m => st.kind === "all_h2h" || m.kind === st.kind);
     const meta = host.querySelector("[data-mu-meta]");
     const evName = inView.map(m => m.event).find(Boolean) || "";
-    if (meta) meta.textContent = (evName ? evName + " · " : "") + list.length + (view === "ball" ? " 3-ball groups" : " matchups");
+    if (meta) meta.textContent = (TOUR_NAMES[tourWanted] ? TOUR_NAMES[tourWanted] + " · " : "") + (evName ? evName + " · " : "") + list.length + (view === "ball" ? " 3-ball groups" : " matchups") + " · " + scopeLabel(st.book);
 
     const q = st.q.trim().toLowerCase();
     if (q) list = list.filter(m => m.sides.some(s => disp(s.name).toLowerCase().includes(q) || String(s.name).toLowerCase().includes(q)));
-    if (st.book) list = list.filter(m => m.sides.some(s => s.books.some(b => b.book === st.book)));
+    if (st.book) list = list.filter(m => m.sides.some(s => (s.allBooks || s.books).some(b => b.book === st.book)));
 
     const evald = list.map(m => {
       const sides = m.sides.map(s => Object.assign({}, s, { shown: sideForBook(s, st.book) }));
@@ -35566,8 +35742,9 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     if (!inView.length || kindEmpty) {
       const label = view === "ball" ? "3-ball" : (st.kind === "tournament_matchups" ? "tournament head-to-head" : (st.kind === "round_matchups" ? "round head-to-head" : "head-to-head matchup"));
       const Label = label.charAt(0).toUpperCase() + label.slice(1);
-      listHost.innerHTML = '<div class="bb-empty bb-empty-lg"><div class="bb-empty-title">No ' + label + ' lines posted right now</div>'
-        + "<div>" + Label + " bets populate automatically once tournament tee times and sportsbook lines open.</div></div>";
+      const tourPrefix = TOUR_NAMES[tourWanted] ? TOUR_NAMES[tourWanted] + " " : "";
+      listHost.innerHTML = '<div class="bb-empty bb-empty-lg"><div class="bb-empty-title">No ' + tourPrefix + label + ' lines posted right now</div>'
+        + "<div>" + (tourPrefix ? tourPrefix : "") + Label + " bets populate automatically once tournament tee times and sportsbook lines open.</div></div>";
       return;
     }
     if (!shown.length) {
@@ -35603,12 +35780,12 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     let compare = "";
     if (open) {
       const bookSet = [];
-      m.sides.forEach(s => s.books.forEach(b => { if (!bookSet.includes(b.book)) bookSet.push(b.book); }));
+      m.sides.forEach(s => (s.allBooks || s.books).forEach(b => { if (!bookSet.includes(b.book)) bookSet.push(b.book); }));
       bookSet.sort((a, b) => bookLabel(a).localeCompare(bookLabel(b)));
       compare = '<div class="bb-compare"><table><thead><tr><th>Sportsbook</th>' + m.sides.map(s => "<th>" + esc(disp(s.name)) + "</th>").join("") + (m.tieOffered && n === 2 ? "<th>Tie</th>" : "") + "</tr></thead><tbody>"
         + '<tr class="bb-compare-fair"><td>925 Fair Odds</td>' + m.sides.map(s => "<td>" + fmtAm(s.fair) + "</td>").join("") + (m.tieOffered && n === 2 ? "<td>" + fmtAm(m.fairTie) + "</td>" : "") + "</tr>"
         + bookSet.map(bk => "<tr><td>" + esc(bookLabel(bk)) + "</td>" + m.sides.map(s => {
-          const b = s.books.find(x => x.book === bk);
+          const b = (s.allBooks || s.books).find(x => x.book === bk);
           const best = b && s.best && s.best.book === bk;
           return '<td class="' + (best ? "bb-compare-best" : "") + '">' + (b ? fmtAm(b.am) : "—") + "</td>";
         }).join("") + (m.tieOffered && n === 2 ? "<td>" + fmtAm((m.tieBooks.find(x => x.book === bk) || {}).am) + "</td>" : "") + "</tr>").join("")
@@ -35759,6 +35936,11 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   .bb-compare th:first-child,.bb-compare td:first-child{text-align:left;font-weight:600;color:#334155}
   .bb-compare-fair td{background:#f7f3e8;font-weight:700;color:#5b4a1f}
   .bb-compare-best{font-weight:800;color:#0f6b3f;background:#eaf7ef}
+  .bb-scope-wrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .bb-scope{border:1px solid #d9bd7a;background:#fbf8f0}
+  .bb-scope button,.bb-seg button{border:0;background:transparent;font-size:12px;font-weight:700;color:#475569;padding:5px 11px;border-radius:8px;cursor:pointer}
+  .bb-scope button.active{background:#174d4d;color:#f8f5ec}
+  .bb-seg button.active{background:#174d4d;color:#fff}
   .bb-compare-details{margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
   .bb-compare-details>summary{cursor:pointer;padding:14px 20px;font-weight:700;color:#0f2f2f;list-style:none}
   .bb-compare-details>summary span{font-weight:400;color:#64748b;font-size:12px;margin-left:8px}
