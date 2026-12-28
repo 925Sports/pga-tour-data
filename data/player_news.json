@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-28T02:39:09Z",
+ "updated_at": "2026-12-28T12:52:52Z",
  "summary": {
   "golfers_with_news": 69,
-  "items": 142,
+  "items": 149,
   "wd_alerts": 12,
   "injury_watch": 1,
   "active_alerts": 13,
-  "recent_items_matched": 172,
+  "recent_items_matched": 179,
   "feed_items_seen": 244
  },
  "players": {
@@ -70,9 +70,15 @@
   },
   "benjames": {
    "name": "Ben James",
-   "status": "Clear",
-   "latest_date": "2026-11-09",
+   "status": "Recent Note",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Rory McIlroy Hits the Longest Drive in TGL History and Loses the Hole",
+     "summary": "Rory McIlroy hit a record 424.7-yard drive in Boston’s 9-3 loss to Motor City. Ben James sank the putt that sealed a 7-5 win for L.A. over Jupiter Links."
+    },
     {
      "date": "2026-11-09",
      "category": "news",
@@ -147,8 +153,20 @@
   "brookskoepka": {
    "name": "Brooks Koepka",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Rory McIlroy Makes Surprising Brooks Koepka Admission After TGL Loss",
+     "summary": "Rory McIlroy revealed what he already knew about Brooks Koepka months before the five-time major champion left LIV Golf."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
+     "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -190,8 +208,14 @@
   "brysondechambeau": {
    "name": "Bryson DeChambeau",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Bryson DeChambeau Confirms First Tournament of 2027 After LIV Golf Collapse",
+     "summary": "Bryson DeChambeau has confirmed his first tournament of 2027, with the American set to return to the Hero Dubai Desert Classic from January 21-24. The two-time US Open champion will compete at Emirates Golf Club for the first time since 2020 after taking up DP World Tour membership for the 2027 season. DeChambeau…"
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -245,9 +269,15 @@
   },
   "cameronyoung": {
    "name": "Cameron Young",
-   "status": "Clear",
-   "latest_date": "2026-11-24",
+   "status": "Recent Note",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Cut Scottie Scheffler’s World Ranking Average in Half. He’d Still Be No. 1",
+     "summary": "Rory McIlroy and Cameron Young have 607.95 world ranking points between them. Scheffler has 614.53 all by himself."
+    },
     {
      "date": "2026-11-24",
      "category": "news",
@@ -681,8 +711,14 @@
   "lukedonald": {
    "name": "Luke Donald",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "What can we expect from Adare Manor and the Ryder Cup in 2027?",
+     "summary": "The Ryder Cup heads to Adare Manor in the Republic of Ireland next year as Europe and Luke Donald aim for three-consecutive victories. ' Jamie Weir has been to the venue to look ahead to one of the great sporting occasions."
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -944,6 +980,30 @@
     {
      "date": "2026-12-28",
      "category": "news",
+     "headline": "Rory McIlroy Makes Surprising Brooks Koepka Admission After TGL Loss",
+     "summary": "Rory McIlroy revealed what he already knew about Brooks Koepka months before the five-time major champion left LIV Golf."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Cut Scottie Scheffler’s World Ranking Average in Half. He’d Still Be No. 1",
+     "summary": "Rory McIlroy and Cameron Young have 607.95 world ranking points between them. Scheffler has 614.53 all by himself."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Rory McIlroy Hits the Longest Drive in TGL History and Loses the Hole",
+     "summary": "Rory McIlroy hit a record 424.7-yard drive in Boston’s 9-3 loss to Motor City. Ben James sank the putt that sealed a 7-5 win for L.A. over Jupiter Links."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
+     "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
      "headline": "Rory McIlroy Reveals Why Genesis Invitational Move Makes Sense",
      "summary": "Rory McIlroy has shared his thoughts on the possibility of the Genesis Invitational moving from Riviera Country Club to PGA National in 2028. Riviera Country Club has been the tournament's long time home. But reports suggest the Genesis Invitational could move to PGA National following the 2027 edition. McIlroy…"
     },
@@ -1006,30 +1066,6 @@
      "category": "news",
      "headline": "Rory McIlroy wows at Games with near hole-in-one via putter",
      "summary": "At the Optum Games, Rory McIlroy delivered arguably one of his greatest shots, nearly holing a 150-yarder -- with a putter."
-    },
-    {
-     "date": "2026-12-17",
-     "category": "news",
-     "headline": "Rory McIlroy, somehow, using a putter, nearly holes out from 150 yards in one of golf's most insane shots",
-     "summary": "McIlroy's team may not have won, but it's his shot that people will remember from the evening"
-    },
-    {
-     "date": "2026-12-17",
-     "category": "news",
-     "headline": "McIlroy goes close to hole-in-one with putter",
-     "summary": "Rory McIlroy almost holes a wonder shot from 150 yards with a putter at the Optum Games in Jupiter, Florida."
-    },
-    {
-     "date": "2026-12-17",
-     "category": "news",
-     "headline": "McIlroy almost makes ace with putter as Scheffler wins Games",
-     "summary": "Scottie Scheffler's team defeated Rory McIlroy's side 8-2 to win the second Optum Games."
-    },
-    {
-     "date": "2026-12-17",
-     "category": "news",
-     "headline": "'REMARKABLE!' - Rory almost makes hole in one… with his putter off the tee!",
-     "summary": "Rory McIlroy nearly made a hole-in-one from 150 yards using a putter off the tee during the 14-Club Challenge."
     }
    ]
   },
@@ -1148,8 +1184,8 @@
     {
      "date": "2026-12-28",
      "category": "news",
-     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
-     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
+     "headline": "Tiger Woods has noticed one thing that has ‘really changed’ about PGA Tour players in the game today",
+     "summary": "Tiger Woods returned to action earlier this month at the Hero World Challenge, and he continued his comeback on Sunday at the SoFi Center. Woods competed for Jupiter Links Golf Club against Los Angeles Golf Club on the opening night of the new TGL season."
     },
     {
      "date": "2026-12-28",
@@ -1162,6 +1198,48 @@
      "category": "news",
      "headline": "7 meaningful things Tiger Woods said and did during his 2027 TGL debut",
      "summary": "Tiger Woods hinted at a broader 2027 playing schedule, and showcased the current state of his golf game during his TGL debut."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "injury",
+     "headline": "Tiger Woods makes TGL return with Vanessa, Kai Trump supporting him",
+     "summary": "Tiger Woods was back playing in his TGL league and had his biggest supporters on hand."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "injury",
+     "headline": "Tiger Woods Reveals Major Comeback Goal Ahead of 51st Birthday",
+     "summary": "Just days before his 51st birthday, Tiger Woods revealed what he still hopes to accomplish after a lengthy injury layoff."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "What Sahith Theegala’s Dad Taught Him About the Fans",
+     "summary": "After winning both singles holes against Tiger Woods, Theegala explained how much a simple nod can mean to a kid in the crowd."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Genesis headed from SoCal to SoFla? Host Tiger Woods dodges question",
+     "summary": "When it comes to the prospect of the PGA Tour’s Genesis Invitational moving from Los Angeles to South Florida, tournament host Tiger Woods provided no confirmation following Sunday night’s TGL opener."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Tom Kim Still Has to Pinch Himself Around Tiger Woods",
+     "summary": "The Jupiter Links teammates got together for a putting contest Saturday. A day later, Kim explained why he can still feel like a 10-year-old around Woods."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
+     "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
+     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
     },
     {
      "date": "2026-12-27",
@@ -1192,56 +1270,20 @@
      "category": "news",
      "headline": "Woods wants to play majors in 2027 after 'long journey'",
      "summary": "Tiger Woods targets a return to golf's major championships next year as he reflects on embarking on his \"long journey\" back to the sport's elite level."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "‘Not Going To Say Anything Good’: Tiger Woods Fires Warning at Defending TGL Champs While Teasing 2027 Major Return",
-     "summary": "Everyone knows how competitive Tiger Woods can be, and he showed it in his interview ahead of his TGL Season 3 debut. With Jupiter Links Golf Club set to open the season against defending TGL champions Los Angeles Golf Club, Woods refused to offer his opponents any compliments."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "injury",
-     "headline": "Tiger Woods Shows True Grit With Family By His Side",
-     "summary": "Tiger Woods returns to US golf with his son and Vanessa Trump. See how his comeback journey unfolded after his long rehab stint and DUI arrest."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
-     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "injury",
-     "headline": "Tiger Woods opens up about health, TGL return",
-     "summary": "Tiger Woods discussed his return to golf and TGL."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Tiger Woods hopeful for busy PGA Tour, majors season as he returns for TGL opener: 'I would like to play more'",
-     "summary": "Tiger Woods played with his Jupiter Links Golf Club team to open the new TGL season on Sunday afternoon in Florida."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "TGL is back! How to watch Tiger Woods in Season 3 opener",
-     "summary": "TGL's Season 3 kicks off on Sunday with a double-header featuring Rory McIlroy, Brooks Koepka and Tiger Woods."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "TGL leaderboard, updates as Tiger Woods and Jupiter Links fall to Los Angeles",
-     "summary": "Tiger Woods and Rory McIlroy didn't face off Sunday but they both played with their teams in the TGL 2027 season-opening double header."
     }
    ]
   },
   "tomkim": {
    "name": "Tom Kim",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2026-12-28",
    "items": [
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Tom Kim Still Has to Pinch Himself Around Tiger Woods",
+     "summary": "The Jupiter Links teammates got together for a putting contest Saturday. A day later, Kim explained why he can still feel like a 10-year-old around Woods."
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -1350,18 +1392,18 @@
   {
    "player": "Tiger Woods",
    "key": "tigerwoods",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "category": "injury",
-   "headline": "Tiger Woods Shows True Grit With Family By His Side",
-   "summary": "Tiger Woods returns to US golf with his son and Vanessa Trump. See how his comeback journey unfolded after his long rehab stint and DUI arrest."
+   "headline": "Tiger Woods makes TGL return with Vanessa, Kai Trump supporting him",
+   "summary": "Tiger Woods was back playing in his TGL league and had his biggest supporters on hand."
   },
   {
    "player": "Tiger Woods",
    "key": "tigerwoods",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "category": "injury",
-   "headline": "Tiger Woods opens up about health, TGL return",
-   "summary": "Tiger Woods discussed his return to golf and TGL."
+   "headline": "Tiger Woods Reveals Major Comeback Goal Ahead of 51st Birthday",
+   "summary": "Just days before his 51st birthday, Tiger Woods revealed what he still hopes to accomplish after a lengthy injury layoff."
   },
   {
    "player": "Justin Thomas",
