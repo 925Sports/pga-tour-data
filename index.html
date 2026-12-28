@@ -2624,14 +2624,14 @@
             <div class="mobile-sub-select-wrap">
                 <select id="mobile-betting-sub" onchange="switchBettingSubTab(Number(this.value))" aria-label="Betting section">
                     <option value="0" selected>Props</option>
-                    <option value="1">Betting Board</option>
+                    <option value="1">Betting Odds</option>
                     <option value="2">+EV</option>
                     <option value="3">Head-to-Head</option>
                 </select>
             </div>
             <div class="flex gap-1 py-2 overflow-x-auto bet-sub-desktop-row">
                 <button onclick="switchBettingSubTab(0)" class="bet-sub-nav active px-4 py-1.5 rounded-lg text-sm bg-blue-600 text-white">Props</button>
-                <button onclick="switchBettingSubTab(1)" class="bet-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Betting Board</button>
+                <button onclick="switchBettingSubTab(1)" class="bet-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Betting Odds</button>
                 <button onclick="switchBettingSubTab(2)" class="bet-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">+EV</button>
                 <button onclick="switchBettingSubTab(3)" class="bet-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">Head-to-Head</button>
             </div>
@@ -35085,5 +35085,716 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
 })();
 </script>
 
+<script>
+/* ===== 925 Best Bets + H2H / 3-Ball matchups (additive; does not alter protected tabs) ===== */
+(function () {
+  "use strict";
+  const BB_BEST = 5, BB_PLUS = 2;
+  const BB_BOOKS = {
+    draftkings: "DraftKings", fanduel: "FanDuel", bet365: "Bet365", betmgm: "BetMGM", caesars: "Caesars",
+    pinnacle: "Pinnacle", bovada: "Bovada", pointsbet: "PointsBet", unibet: "Unibet", betway: "Betway",
+    betonline: "BetOnline", skybet: "Sky Bet", williamhill: "William Hill", betcris: "BetCRIS", betrivers: "BetRivers"
+  };
+  const BB_NON_BOOK = /^(dg|datagolf|baseline|model|consensus|average|avg)/;
+  const BB_MARKETS = { win: "Win", top_5: "Top 5", top_10: "Top 10", top_20: "Top 20", make_cut: "Make Cut" };
+  const BB_KINDS = { tournament_matchups: "Tournament H2H", round_matchups: "Round H2H", "3_balls": "3-Balls" };
+
+  const state = {
+    outrights: null, matchups: null, loading: null,
+    bestOnly: false, sortEdge: false,
+    mu: {
+      h2h: { kind: "all_h2h", q: "", book: "", bestOnly: false, sort: "ev" },
+      ball: { kind: "3_balls", q: "", book: "", bestOnly: false, sort: "ev" }
+    },
+    expanded: new Set()
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function disp(n) {
+    if (typeof formatPlayerDisplayName === "function") return formatPlayerDisplayName(n);
+    const s = String(n || "").trim();
+    if (s.includes(",")) { const p = s.split(",").map(x => x.trim()); return (p.slice(1).join(" ") + " " + p[0]).trim(); }
+    return s;
+  }
+  function parseAm(v) {
+    if (v == null) return null;
+    let s = String(v).trim().replace(/,/g, "");
+    if (!s || /^(n\/a|na|-|—|none|null|nan)$/i.test(s)) return null;
+    if (s[0] === "+") s = s.slice(1);
+    let n = Number(s);
+    if (!isFinite(n)) { const m = s.match(/-?\d+(?:\.\d+)?/); if (!m) return null; n = Number(m[0]); }
+    if (!n || !isFinite(n)) return null;
+    if (n > -100 && n < 100) return null;
+    return n;
+  }
+  function amToDec(v) { const n = parseAm(v); if (n == null) return null; return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n); }
+  function amToImp(v) { const d = amToDec(v); return d == null ? null : 1 / d; }
+  function fmtAm(v) { const n = parseAm(v); if (n == null) return "—"; const r = Math.round(n); return r > 0 ? "+" + r : String(r); }
+  function evPct(p, price) { const d = amToDec(price); if (p == null || d == null) return null; return (p * d - 1) * 100; }
+  function tier(ev) { if (ev == null) return ""; if (ev >= BB_BEST) return "best"; if (ev >= BB_PLUS) return "plus"; return ""; }
+  function fmtEv(ev) { return ev == null || !isFinite(ev) ? "—" : (ev >= 0 ? "+" : "") + ev.toFixed(1) + "%"; }
+  function fmtProb(p) { return p == null || !isFinite(p) ? "—" : (p * 100).toFixed(1) + "%"; }
+  function isBook(col) { const c = String(col).toLowerCase(); return !BB_NON_BOOK.test(c) && Object.prototype.hasOwnProperty.call(BB_BOOKS, c); }
+  function bookLabel(c) { return BB_BOOKS[String(c).toLowerCase()] || String(c); }
+  function bookPrices(obj) {
+    const out = [];
+    Object.keys(obj || {}).forEach(c => {
+      if (!isBook(c)) return;
+      const d = amToDec(obj[c]);
+      if (d == null) return;
+      out.push({ book: c.toLowerCase(), label: bookLabel(c), am: parseAm(obj[c]), dec: d });
+    });
+    out.sort((a, b) => b.dec - a.dec);
+    return out;
+  }
+  function nkey(name) {
+    let s = String(name || "").trim();
+    if (s.includes(",")) { const i = s.indexOf(","); s = s.slice(i + 1).trim() + " " + s.slice(0, i).trim(); }
+    s = s.toLowerCase().replace(/-/g, " ").replace(/[^a-z ]+/g, "");
+    return s.split(/\s+/).filter(Boolean).sort().join(" ");
+  }
+  function normMarket(m) {
+    const s = String(m || "").trim().toLowerCase().replace(/[-\s]+/g, "_");
+    return ({ top5: "top_5", top10: "top_10", top20: "top_20", winner: "win", outright: "win", made_cut: "make_cut" })[s] || s;
+  }
+  function tierPill(t, ev) {
+    if (t === "best") return '<span class="bb-pill bb-pill-best" title="925 Model Edge ' + fmtEv(ev) + ' at the best available price">Best Bet</span>';
+    if (t === "plus") return '<span class="bb-pill bb-pill-plus" title="925 Model Edge ' + fmtEv(ev) + ' at the best available price">+EV</span>';
+    return "";
+  }
+  function evCls(ev) { return ev == null ? "bb-muted" : ev >= BB_BEST ? "bb-ev-best" : ev >= BB_PLUS ? "bb-ev-plus" : ev >= 0 ? "bb-ev-flat" : "bb-ev-neg"; }
+
+  function base() {
+    try { if (typeof DATA_BASE !== "undefined") return DATA_BASE; } catch (e) {}
+    return "https://raw.githubusercontent.com/925Sports/pga-tour-data/main/data";
+  }
+  function fetchCsv(name) {
+    const url = base() + "/" + name + "?v=" + new Date().toISOString().slice(0, 13).replace(/-/g, "");
+    return fetch(url).then(r => r.ok ? r.text() : "").then(t => {
+      if (!t || typeof Papa === "undefined") return [];
+      return Papa.parse(t.trim(), { header: true, skipEmptyLines: true }).data || [];
+    }).catch(() => []);
+  }
+  function ensureData() {
+    if (state.outrights && state.matchups) return Promise.resolve();
+    if (state.loading) return state.loading;
+    state.loading = Promise.all([fetchCsv("dg_outrights.csv"), fetchCsv("dg_matchups.csv")]).then(([o, m]) => {
+      state.outrights = o; state.matchups = m;
+    });
+    return state.loading;
+  }
+
+  function buildBoard() {
+    const odds = (typeof bettingOdds !== "undefined" && Array.isArray(bettingOdds)) ? bettingOdds : [];
+    const multi = new Map();
+    (state.outrights || []).forEach(r => multi.set(normMarket(r.market) + "|" + nkey(r.player_name), r));
+    const board = [];
+    const seen = new Set();
+    function score(market, name, tour, prices, fair) {
+      const books = bookPrices(prices);
+      const best = books[0] || null;
+      const mp = fair != null ? amToImp(fair) : null;
+      const ev = best && mp != null ? evPct(mp, best.am) : null;
+      return { market, name, tour, books, best, fair, implied: best ? 1 / best.dec : null, modelProb: mp, ev, tier: tier(ev) };
+    }
+    odds.forEach(r => {
+      const market = normMarket(r.market);
+      const key = market + "|" + nkey(r.player_name);
+      seen.add(key);
+      const prices = {};
+      Object.keys(r).forEach(c => { if (c.startsWith("odds_") && isBook(c.slice(5))) prices[c.slice(5)] = r[c]; });
+      let fair = parseAm(r.odds_datagolf_baseline);
+      const m = multi.get(key);
+      if (m) {
+        Object.keys(m).forEach(c => { if (isBook(c) && parseAm(m[c]) != null) prices[c] = m[c]; });
+        if (fair == null) fair = parseAm(m.dg_baseline) ?? parseAm(m.dg_baseline_history_fit);
+      }
+      board.push(score(market, r.player_name, String(r.tour || "").toUpperCase(), prices, fair));
+    });
+    multi.forEach((m, key) => {
+      if (seen.has(key)) return;
+      const market = key.split("|")[0];
+      const prices = {};
+      Object.keys(m).forEach(c => { if (isBook(c)) prices[c] = m[c]; });
+      board.push(score(market, m.player_name, String(m.tour || "").toUpperCase(), prices, parseAm(m.dg_baseline) ?? parseAm(m.dg_baseline_history_fit)));
+    });
+    return board;
+  }
+  window.bbBuildBoard = buildBoard;
+
+  function booksTip(books) { return books.map(b => b.label + " " + fmtAm(b.am)).join(" · "); }
+
+  function ensureOddsUi() {
+    const sub = document.getElementById("betting-sub-1");
+    if (!sub || document.getElementById("bb-spotlight")) return;
+    const card = sub.firstElementChild;
+    const strip = document.createElement("div");
+    strip.id = "bb-spotlight";
+    strip.className = "bb-spotlight";
+    strip.innerHTML = '<div class="bb-spot-head"><div><div class="bb-kicker">925 Best Bets</div><div class="bb-spot-title">Top Best Bets</div>'
+      + '<div class="bb-spot-sub">Highest 925 Model Edge across Win, Top 5, Top 10, Top 20 and Make Cut — best available price vs 925 Fair Odds.</div></div>'
+      + '<div id="bb-spot-meta" class="bb-spot-meta"></div></div><div id="bb-spot-cards" class="bb-spot-cards"></div>';
+    sub.insertBefore(strip, card);
+
+    const controls = sub.querySelector("#bet-search")?.parentElement;
+    if (controls && !document.getElementById("bb-best-only")) {
+      const lab = document.createElement("label");
+      lab.className = "bb-toggle";
+      lab.title = "Show only golfers with a 925 Model Edge of +2% or better at the best available price";
+      lab.innerHTML = '<input type="checkbox" id="bb-best-only"> <span>Best Bets Only (+EV)</span>';
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "bb-sort-edge";
+      btn.className = "bb-sort-btn";
+      btn.textContent = "Sort by Edge %";
+      controls.insertBefore(lab, controls.firstChild);
+      controls.insertBefore(btn, lab.nextSibling);
+      lab.querySelector("input").addEventListener("change", (e) => { state.bestOnly = e.target.checked; renderBettingTab(); });
+      btn.addEventListener("click", () => { state.sortEdge = !state.sortEdge; renderBettingTab(); });
+    }
+    const thead = sub.querySelector("table thead tr");
+    if (thead && !thead.querySelector(".bb-col")) {
+      const cols = [
+        ["Best Price", "Best available price across all sportsbooks"],
+        ["Best Book", "Sportsbook offering the best price"],
+        ["925 Fair Odds", "925 fair price for this golfer and market"],
+        ["925 Model Prob", "Finish probability implied by the 925 Fair Odds"],
+        ["Edge %", "Expected value: 925 Model Prob × best decimal price − 1"]
+      ];
+      const html = cols.map(c => '<th class="px-3 py-3 text-center bb-col" title="' + c[1] + '">' + c[0] + "</th>").join("");
+      const anchor = thead.children[0];
+      if (anchor) anchor.insertAdjacentHTML("afterend", html); else thead.insertAdjacentHTML("beforeend", html);
+    }
+    const h2 = card && card.querySelector("h2");
+    if (h2 && h2.textContent.trim() === "Betting Board") h2.textContent = "Betting Odds";
+  }
+
+  function enhanceOdds() {
+    ensureOddsUi();
+    const tbody = document.getElementById("betting-table");
+    if (!tbody) return;
+    const market = normMarket(document.getElementById("bet-market")?.value || "win");
+    const tour = String(document.getElementById("bet-tour")?.value || "PGA").toUpperCase();
+    const board = buildBoard();
+    const idx = new Map();
+    board.forEach(b => idx.set(b.market + "|" + nkey(b.name) + "|" + b.tour, b));
+    const find = (name, mk, tr) => idx.get(mk + "|" + nkey(name) + "|" + tr) || board.find(b => b.market === mk && nkey(b.name) === nkey(name));
+
+    const pool = board.filter(b => tour === "ALL" || b.tour === tour || !b.tour);
+    const withFair = pool.filter(b => b.fair != null).length;
+    const plays = pool.filter(b => b.ev != null && b.ev >= BB_PLUS).sort((a, b) => b.ev - a.ev).slice(0, 6);
+    const cards = document.getElementById("bb-spot-cards");
+    const meta = document.getElementById("bb-spot-meta");
+    const evName = (state.outrights || []).map(r => r.event_name).find(Boolean) || "";
+    if (meta) meta.textContent = (evName && tour !== "OPP" ? evName + " · " : "") + pool.length + " prices · " + withFair + " with 925 Fair Odds";
+    if (cards) {
+      if (!pool.length) {
+        cards.innerHTML = '<div class="bb-empty">Betting odds will appear here automatically once sportsbook prices for the next event are posted.</div>';
+      } else if (!plays.length) {
+        cards.innerHTML = '<div class="bb-empty">' + (withFair ? "No +EV best bets right now — every posted price is within 2% of the 925 Fair Odds. Check back as lines move." : "925 Fair Odds are not posted for this slate yet, so Best Bet edges will appear automatically once they are.") + "</div>";
+      } else {
+        cards.innerHTML = plays.map((b, i) => '<button type="button" class="bb-spot-card" data-market="' + esc(b.market) + '" data-name="' + esc(disp(b.name)) + '" data-tour="' + esc(b.tour) + '">'
+          + '<div class="bb-spot-rank">#' + (i + 1) + " " + tierPill(b.tier, b.ev) + "</div>"
+          + '<div class="bb-spot-player">' + esc(disp(b.name)) + "</div>"
+          + '<div class="bb-spot-market">' + esc(BB_MARKETS[b.market] || b.market) + "</div>"
+          + '<div class="bb-spot-price"><span class="bb-price">' + fmtAm(b.best.am) + '</span> <span class="bb-book">' + esc(b.best.label) + "</span></div>"
+          + '<div class="bb-spot-fair">925 Fair Odds <b>' + fmtAm(b.fair) + "</b></div>"
+          + '<div class="bb-spot-ev ' + evCls(b.ev) + '">' + fmtEv(b.ev) + " EV</div>"
+          + "</button>").join("");
+        cards.querySelectorAll(".bb-spot-card").forEach(btn => btn.addEventListener("click", () => {
+          const ms = document.getElementById("bet-market");
+          if (ms) { const o = [...ms.options].find(o => normMarket(o.value) === btn.dataset.market); if (o) ms.value = o.value; }
+          const ts = document.getElementById("bet-tour");
+          if (ts && btn.dataset.tour && [...ts.options].some(o => o.value === btn.dataset.tour)) ts.value = btn.dataset.tour;
+          const q = document.getElementById("bet-search");
+          if (q) q.value = btn.dataset.name;
+          renderBettingTab();
+          document.getElementById("betting-table")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }));
+      }
+    }
+
+    tbody.querySelectorAll("tr.bb-none-row").forEach(r => r.remove());
+    const rows = [...tbody.querySelectorAll("tr")];
+    const scored = [];
+    rows.forEach(tr => {
+      const tds = tr.children;
+      if (tds.length < 3 || tr.querySelector("td[colspan]")) {
+        if (tds.length === 1) tds[0].setAttribute("colspan", "20");
+        return;
+      }
+      const nameHost = tds[0].querySelector(".font-medium") || tds[0];
+      const name = (nameHost.textContent || "").replace(/Best Bet|\+EV/g, "").trim();
+      const trTour = (tds[1].textContent || "").trim().toUpperCase();
+      const b = find(name, market, trTour);
+      tr.querySelectorAll(".bb-cell").forEach(c => c.remove());
+      tr.querySelectorAll(".bb-pill").forEach(c => c.remove());
+      tr.classList.remove("bb-row-best", "bb-row-plus");
+      let html;
+      if (!b) {
+        html = '<td class="bb-cell bb-muted" colspan="5">—</td>';
+      } else {
+        const tip = b.books.length ? ' title="' + esc(booksTip(b.books)) + '"' : "";
+        html = '<td class="bb-cell bb-best-price"' + tip + ">" + (b.best ? fmtAm(b.best.am) : "—") + "</td>"
+          + '<td class="bb-cell"' + tip + ">" + (b.best ? '<span class="bb-book">' + esc(b.best.label) + "</span>" : "—") + "</td>"
+          + '<td class="bb-cell">' + fmtAm(b.fair) + "</td>"
+          + '<td class="bb-cell">' + fmtProb(b.modelProb) + "</td>"
+          + '<td class="bb-cell ' + evCls(b.ev) + '">' + fmtEv(b.ev) + "</td>";
+        if (b.tier) {
+          tr.classList.add(b.tier === "best" ? "bb-row-best" : "bb-row-plus");
+          const host = tds[0].querySelector(".flex") || tds[0];
+          host.insertAdjacentHTML("beforeend", tierPill(b.tier, b.ev));
+        }
+      }
+      const anchorTd = tds[0];
+      if (anchorTd) anchorTd.insertAdjacentHTML("afterend", html); else tr.insertAdjacentHTML("beforeend", html);
+      scored.push({ tr, ev: b ? b.ev : null, tier: b ? b.tier : "" });
+    });
+    scored.forEach(s => { s.tr.style.display = (state.bestOnly && !s.tier) ? "none" : ""; });
+    if (state.bestOnly && scored.length && !scored.some(s => s.tier)) {
+      const tr = document.createElement("tr");
+      tr.className = "bb-none-row";
+      tr.innerHTML = '<td colspan="20" class="px-4 py-6 text-center text-slate-500">No Best Bets (+EV) in this market right now.</td>';
+      tbody.appendChild(tr);
+    }
+    if (state.sortEdge) {
+      scored.sort((a, b) => (b.ev == null ? -1e9 : b.ev) - (a.ev == null ? -1e9 : a.ev)).forEach(s => tbody.appendChild(s.tr));
+    }
+    const sb = document.getElementById("bb-sort-edge");
+    if (sb) sb.classList.toggle("active", state.sortEdge);
+  }
+
+  function slotPrices(row, slot) {
+    const out = {};
+    const suf = "_" + slot;
+    Object.keys(row).forEach(c => { if (c.endsWith(suf)) out[c.slice(0, -suf.length)] = row[c]; });
+    return out;
+  }
+  function kindOf(row) {
+    const m = normMarket(row.market);
+    if (String(row.p3_player_name || "").trim()) return "3_balls";
+    if (m.includes("3") && m.includes("ball")) return "3_balls";
+    if (m.includes("tournament")) return "tournament_matchups";
+    return "round_matchups";
+  }
+  function parseMatchups(rows) {
+    const out = [];
+    (rows || []).forEach((row, ix) => {
+      const kind = kindOf(row);
+      const slots = kind === "3_balls" ? ["p1", "p2", "p3"] : ["p1", "p2"];
+      const names = slots.map(s => String(row[s + "_player_name"] || "").trim());
+      if (names.filter(Boolean).length < 2) return;
+      const ties = String(row.ties || "").trim().toLowerCase();
+      const p1 = slotPrices(row, "p1");
+      const fairCols = Object.keys(p1).filter(c => BB_NON_BOOK.test(c.toLowerCase()));
+      const fairOf = (slot) => { for (const c of fairCols) { const n = parseAm(row[c + "_" + slot]); if (n != null) return n; } return null; };
+      const fairTie = fairOf("tie");
+      const hasTiePrice = fairTie != null || Object.keys(BB_BOOKS).some(b => parseAm(row[b + "_tie"]) != null);
+      const tieOffered = ties.includes("separate") || (hasTiePrice && !/void|dead/.test(ties));
+      const fair = slots.map(fairOf);
+      const imp = fair.map(amToImp);
+      let total = imp.reduce((a, p) => a + (p || 0), 0);
+      if (tieOffered && fairTie != null) total += amToImp(fairTie) || 0;
+      const complete = imp.every(p => p != null) && total > 0;
+      const sides = slots.map((s, i) => {
+        const books = bookPrices(slotPrices(row, s));
+        const best = books[0] || null;
+        const mp = complete ? imp[i] / total : null;
+        const ev = best && mp != null ? evPct(mp, best.am) : null;
+        return { slot: s, name: names[i], books, best, fair: fair[i], modelProb: mp, ev, tier: tier(ev) };
+      });
+      let bestSide = null;
+      sides.forEach((sd, i) => { if (sd.ev != null && (bestSide == null || sd.ev > sides[bestSide].ev)) bestSide = i; });
+      if (bestSide != null && sides[bestSide].ev < BB_PLUS) bestSide = null;
+      const tieBooks = tieOffered ? bookPrices(Object.fromEntries(Object.keys(BB_BOOKS).map(b => [b, row[b + "_tie"]]))) : [];
+      out.push({ id: "m" + ix, kind, event: row.event_name || "", ties, tieOffered, tieBooks, fairTie, sides, bestSide,
+        maxEv: Math.max(...sides.map(s => s.ev == null ? -1e9 : s.ev)) });
+    });
+    return out;
+  }
+  window.bbParseMatchups = parseMatchups;
+  window.bbSetMatchups = function (rows) { state.matchups = rows || []; state.outrights = state.outrights || []; };
+
+  function ensureMatchupUi() {
+    const h2h = document.getElementById("betting-sub-3");
+    if (h2h && !document.getElementById("bb-mu-h2h")) {
+      const panel = document.createElement("div");
+      panel.id = "bb-mu-h2h";
+      panel.className = "bb-mu-panel";
+      h2h.insertBefore(panel, h2h.firstChild);
+      const existing = h2h.querySelector(":scope > .bg-white");
+      if (existing) {
+        const det = document.createElement("details");
+        det.className = "bb-compare-details";
+        det.innerHTML = '<summary>Golfer Comparison Tool <span>Compare any two golfers on salary, form, course fit and ownership</span></summary>';
+        existing.parentNode.insertBefore(det, existing);
+        det.appendChild(existing);
+      }
+    }
+    const deskRow = document.querySelector("#main-section-1 .bet-sub-desktop-row");
+    if (deskRow && !deskRow.querySelector('[data-bb-sub="4"]')) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "bet-sub-nav px-4 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100";
+      b.setAttribute("data-bb-sub", "4");
+      b.textContent = "3-Ball";
+      b.addEventListener("click", () => switchBettingSubTab(4));
+      deskRow.appendChild(b);
+    }
+    const mob = document.getElementById("mobile-betting-sub");
+    if (mob && !mob.querySelector('option[value="4"]')) {
+      const o = document.createElement("option");
+      o.value = "4"; o.textContent = "3-Ball";
+      mob.appendChild(o);
+    }
+    if (!document.getElementById("betting-sub-4")) {
+      const h2hEl = document.getElementById("betting-sub-3");
+      if (h2hEl) {
+        const d = document.createElement("div");
+        d.id = "betting-sub-4";
+        d.className = "hidden p-4 sm:p-6";
+        d.innerHTML = '<div id="bb-mu-ball" class="bb-mu-panel"></div>';
+        h2hEl.parentNode.insertBefore(d, h2hEl.nextSibling);
+      }
+    }
+  }
+
+  function panelShell(host, view) {
+    if (host.dataset.built) return;
+    host.dataset.built = "1";
+    const isBall = view === "ball";
+    const kinds = isBall ? [] : [["all_h2h", "All H2H"], ["tournament_matchups", "Tournament H2H"], ["round_matchups", "Round H2H"]];
+    host.innerHTML = '<div class="bb-card">'
+      + '<div class="bb-card-head"><div><h2 class="bb-h2">' + (isBall ? "3-Ball Betting" : "Head-to-Head Matchups") + "</h2>"
+      + '<p class="bb-sub">' + (isBall ? "Three-golfer group bets with the best available price, 925 Fair Odds and 925 Model Edge for every side." : "Tournament and round matchup bets with the best available price, 925 Fair Odds and 925 Model Edge for both golfers.") + "</p>"
+      + '<p class="bb-meta" data-mu-meta></p></div></div>'
+      + '<div class="bb-mu-summary" data-mu-summary></div>'
+      + '<div class="bb-mu-controls">'
+      + (kinds.length ? '<div class="bb-seg" role="tablist">' + kinds.map(k => '<button type="button" data-kind="' + k[0] + '">' + k[1] + ' <span class="bb-count" data-count="' + k[0] + '"></span></button>').join("") + "</div>" : "")
+      + '<input type="search" class="bb-input" data-mu-q placeholder="Search golfer…" aria-label="Search golfer">'
+      + '<select class="bb-input" data-mu-book aria-label="Sportsbook filter"><option value="">All sportsbooks</option></select>'
+      + '<select class="bb-input" data-mu-sort aria-label="Sort matchups"><option value="ev">Sort: Highest Edge %</option><option value="name">Sort: Golfer</option></select>'
+      + '<label class="bb-toggle"><input type="checkbox" data-mu-best> <span>Best Bets Only (+EV)</span></label>'
+      + "</div>"
+      + '<div class="bb-mu-list" data-mu-list></div>'
+      + "</div>";
+    const st = state.mu[view];
+    host.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => { st.kind = b.dataset.kind; renderMatchups(view); }));
+    host.querySelector("[data-mu-q]").addEventListener("input", (e) => { st.q = e.target.value; renderMatchups(view); });
+    host.querySelector("[data-mu-book]").addEventListener("change", (e) => { st.book = e.target.value; renderMatchups(view); });
+    host.querySelector("[data-mu-sort]").addEventListener("change", (e) => { st.sort = e.target.value; renderMatchups(view); });
+    host.querySelector("[data-mu-best]").addEventListener("change", (e) => { st.bestOnly = e.target.checked; renderMatchups(view); });
+  }
+
+  function sideForBook(side, book) {
+    if (!book) return { price: side.best ? side.best.am : null, label: side.best ? side.best.label : "", ev: side.ev };
+    const b = side.books.find(x => x.book === book);
+    if (!b) return { price: null, label: "", ev: null };
+    return { price: b.am, label: b.label, ev: side.modelProb != null ? evPct(side.modelProb, b.am) : null };
+  }
+
+  function renderMatchups(view) {
+    ensureMatchupUi();
+    const host = document.getElementById(view === "ball" ? "bb-mu-ball" : "bb-mu-h2h");
+    if (!host) return;
+    panelShell(host, view);
+    const st = state.mu[view];
+    if (!state.matchups) {
+      host.querySelector("[data-mu-list]").innerHTML = '<div class="bb-empty">Loading matchups…</div>';
+      ensureData().then(() => renderMatchups(view));
+      return;
+    }
+    const all = parseMatchups(state.matchups);
+    const inView = all.filter(m => view === "ball" ? m.kind === "3_balls" : m.kind !== "3_balls");
+    host.querySelectorAll("[data-kind]").forEach(b => {
+      const k = b.dataset.kind;
+      b.classList.toggle("active", st.kind === k);
+      const c = b.querySelector("[data-count]");
+      if (c) c.textContent = k === "all_h2h" ? inView.length : inView.filter(m => m.kind === k).length;
+    });
+    const bookSel = host.querySelector("[data-mu-book]");
+    const booksPresent = new Set();
+    inView.forEach(m => m.sides.forEach(s => s.books.forEach(b => booksPresent.add(b.book))));
+    const opts = '<option value="">All sportsbooks</option>' + [...booksPresent].sort((a, b) => bookLabel(a).localeCompare(bookLabel(b))).map(b => '<option value="' + b + '">' + esc(bookLabel(b)) + "</option>").join("");
+    if (bookSel.dataset.opts !== opts) { bookSel.innerHTML = opts; bookSel.dataset.opts = opts; }
+    bookSel.value = st.book;
+
+    let list = inView.filter(m => st.kind === "all_h2h" || m.kind === st.kind);
+    const meta = host.querySelector("[data-mu-meta]");
+    const evName = inView.map(m => m.event).find(Boolean) || "";
+    if (meta) meta.textContent = (evName ? evName + " · " : "") + list.length + (view === "ball" ? " 3-ball groups" : " matchups");
+
+    const q = st.q.trim().toLowerCase();
+    if (q) list = list.filter(m => m.sides.some(s => disp(s.name).toLowerCase().includes(q) || String(s.name).toLowerCase().includes(q)));
+    if (st.book) list = list.filter(m => m.sides.some(s => s.books.some(b => b.book === st.book)));
+
+    const evald = list.map(m => {
+      const sides = m.sides.map(s => Object.assign({}, s, { shown: sideForBook(s, st.book) }));
+      let bs = null;
+      sides.forEach((s, i) => { if (s.shown.ev != null && (bs == null || s.shown.ev > sides[bs].shown.ev)) bs = i; });
+      if (bs != null && sides[bs].shown.ev < BB_PLUS) bs = null;
+      const maxEv = Math.max(...sides.map(s => s.shown.ev == null ? -1e9 : s.shown.ev));
+      return Object.assign({}, m, { sides, bestSide: bs, maxEv });
+    });
+    let shown = st.bestOnly ? evald.filter(m => m.bestSide != null) : evald;
+    if (st.sort === "ev") shown.sort((a, b) => b.maxEv - a.maxEv);
+    else shown.sort((a, b) => disp(a.sides[0].name).localeCompare(disp(b.sides[0].name)));
+
+    const sumHost = host.querySelector("[data-mu-summary]");
+    const plays = [];
+    evald.forEach(m => { if (m.bestSide != null) plays.push({ m, s: m.sides[m.bestSide] }); });
+    plays.sort((a, b) => b.s.shown.ev - a.s.shown.ev);
+    const sumTitle = view === "ball" ? "Best 3-Ball Plays" : "Best H2H Plays";
+    if (!inView.length) sumHost.innerHTML = "";
+    else if (!plays.length) sumHost.innerHTML = '<div class="bb-sum-head">' + sumTitle + '</div><div class="bb-empty sm">No +EV sides in the current view — prices are in line with the 925 Fair Odds.</div>';
+    else sumHost.innerHTML = '<div class="bb-sum-head">' + sumTitle + ' <span class="bb-count">' + plays.length + "</span></div>"
+      + '<div class="bb-sum-cards">' + plays.slice(0, 5).map(p => '<button type="button" class="bb-sum-card" data-goto="' + p.m.id + '">'
+        + tierPill(tier(p.s.shown.ev), p.s.shown.ev)
+        + '<span class="bb-sum-name">' + esc(disp(p.s.name)) + "</span>"
+        + '<span class="bb-sum-vs">vs ' + esc(p.m.sides.filter(x => x !== p.s).map(x => disp(x.name)).join(" / ")) + "</span>"
+        + '<span><span class="bb-price">' + fmtAm(p.s.shown.price) + '</span> <span class="bb-book">' + esc(p.s.shown.label) + "</span></span>"
+        + '<span class="' + evCls(p.s.shown.ev) + '">' + fmtEv(p.s.shown.ev) + "</span></button>").join("") + "</div>";
+    sumHost.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => {
+      const el = host.querySelector('[data-mu-id="' + b.dataset.goto + '"]');
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("bb-flash"); setTimeout(() => el.classList.remove("bb-flash"), 1600); }
+    }));
+
+    const listHost = host.querySelector("[data-mu-list]");
+    const kindEmpty = st.kind !== "all_h2h" && !inView.some(m => m.kind === st.kind);
+    if (!inView.length || kindEmpty) {
+      const label = view === "ball" ? "3-ball" : (st.kind === "tournament_matchups" ? "tournament head-to-head" : (st.kind === "round_matchups" ? "round head-to-head" : "head-to-head matchup"));
+      const Label = label.charAt(0).toUpperCase() + label.slice(1);
+      listHost.innerHTML = '<div class="bb-empty bb-empty-lg"><div class="bb-empty-title">No ' + label + ' lines posted right now</div>'
+        + "<div>" + Label + " bets populate automatically once tournament tee times and sportsbook lines open.</div></div>";
+      return;
+    }
+    if (!shown.length) {
+      listHost.innerHTML = '<div class="bb-empty bb-empty-lg">No matchups match these filters' + (st.bestOnly ? " with a +EV Best Bet" : "") + "</div>";
+      return;
+    }
+    listHost.innerHTML = shown.map(m => cardHtml(m)).join("");
+    listHost.querySelectorAll("[data-expand]").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.expand;
+      if (state.expanded.has(id)) state.expanded.delete(id); else state.expanded.add(id);
+      renderMatchups(view);
+    }));
+  }
+
+  function cardHtml(m) {
+    const open = state.expanded.has(m.id);
+    const n = m.sides.length;
+    const tieNote = n === 3 ? "Lowest score in the group" : (m.tieOffered ? "Tie is a separate bet" : "Ties void");
+    const sides = m.sides.map((s, i) => {
+      const isBest = m.bestSide === i;
+      const t = tier(s.shown.ev);
+      const shot = (typeof headshotHtml === "function") ? headshotHtml(disp(s.name), 34) : "";
+      return '<div class="bb-side' + (isBest ? " bb-side-best" : "") + '">'
+        + '<div class="bb-side-top">' + shot + '<div class="bb-side-name">' + esc(disp(s.name)) + "</div>" + (isBest ? (tierPill(t, s.shown.ev) || '<span class="bb-pill bb-pill-plus">+EV</span>') : "") + "</div>"
+        + '<div class="bb-side-grid">'
+        + '<div><span class="bb-lbl">Best Price</span><span><span class="bb-price">' + fmtAm(s.shown.price) + "</span>" + (s.shown.label ? ' <span class="bb-book">' + esc(s.shown.label) + "</span>" : "") + "</span></div>"
+        + '<div><span class="bb-lbl">925 Fair Odds</span><span class="bb-fair">' + fmtAm(s.fair) + "</span></div>"
+        + '<div><span class="bb-lbl">Model Prob</span><span>' + fmtProb(s.modelProb) + "</span></div>"
+        + '<div><span class="bb-lbl">Edge %</span><span class="' + evCls(s.shown.ev) + '">' + fmtEv(s.shown.ev) + "</span></div>"
+        + "</div></div>";
+    }).join('<div class="bb-vs">vs</div>');
+
+    let compare = "";
+    if (open) {
+      const bookSet = [];
+      m.sides.forEach(s => s.books.forEach(b => { if (!bookSet.includes(b.book)) bookSet.push(b.book); }));
+      bookSet.sort((a, b) => bookLabel(a).localeCompare(bookLabel(b)));
+      compare = '<div class="bb-compare"><table><thead><tr><th>Sportsbook</th>' + m.sides.map(s => "<th>" + esc(disp(s.name)) + "</th>").join("") + (m.tieOffered && n === 2 ? "<th>Tie</th>" : "") + "</tr></thead><tbody>"
+        + '<tr class="bb-compare-fair"><td>925 Fair Odds</td>' + m.sides.map(s => "<td>" + fmtAm(s.fair) + "</td>").join("") + (m.tieOffered && n === 2 ? "<td>" + fmtAm(m.fairTie) + "</td>" : "") + "</tr>"
+        + bookSet.map(bk => "<tr><td>" + esc(bookLabel(bk)) + "</td>" + m.sides.map(s => {
+          const b = s.books.find(x => x.book === bk);
+          const best = b && s.best && s.best.book === bk;
+          return '<td class="' + (best ? "bb-compare-best" : "") + '">' + (b ? fmtAm(b.am) : "—") + "</td>";
+        }).join("") + (m.tieOffered && n === 2 ? "<td>" + fmtAm((m.tieBooks.find(x => x.book === bk) || {}).am) + "</td>" : "") + "</tr>").join("")
+        + "</tbody></table></div>";
+    }
+    return '<div class="bb-mu-card' + (m.bestSide != null ? " has-best" : "") + '" data-mu-id="' + m.id + '">'
+      + '<div class="bb-mu-card-head"><span class="bb-kind">' + esc(BB_KINDS[m.kind] || m.kind) + '</span><span class="bb-tie">' + tieNote + "</span>"
+      + (m.bestSide != null ? '<span class="bb-callout">' + (m.sides[m.bestSide].shown.ev >= BB_BEST ? "Best Bet: " : "+EV: ") + esc(disp(m.sides[m.bestSide].name)) + " " + fmtEv(m.sides[m.bestSide].shown.ev) + "</span>" : "")
+      + '<button type="button" class="bb-expand" data-expand="' + m.id + '">' + (open ? "Hide all books" : "Compare all books") + "</button></div>"
+      + '<div class="bb-sides bb-sides-' + n + '">' + sides + "</div>"
+      + compare + "</div>";
+  }
+
+  function wrap() {
+    if (typeof renderBettingTab === "function" && !renderBettingTab.__bb) {
+      const orig = renderBettingTab;
+      const wrapped = function () {
+        const r = orig.apply(this, arguments);
+        try { enhanceOdds(); } catch (e) { console.warn("best bets", e); }
+        if (!state.outrights) ensureData().then(() => { try { enhanceOdds(); } catch (e) {} });
+        return r;
+      };
+      wrapped.__bb = true;
+      window.renderBettingTab = wrapped;
+      try { renderBettingTab = wrapped; } catch (e) {}
+    }
+    if (typeof switchBettingSubTab === "function" && !switchBettingSubTab.__bb) {
+      const origSw = switchBettingSubTab;
+      const wrappedSw = function (sub) {
+        sub = Number(sub);
+        const r = origSw.apply(this, arguments);
+        try {
+          ensureMatchupUi();
+          if (sub === 4) {
+            document.querySelectorAll("[id^=betting-sub-]").forEach(el => el.classList.add("hidden"));
+            document.getElementById("betting-sub-4")?.classList.remove("hidden");
+            document.querySelectorAll("#main-section-1 .bet-sub-nav").forEach((btn) => {
+              const on = btn.getAttribute("data-bb-sub") === "4";
+              btn.classList.toggle("active", on);
+              btn.classList.toggle("bg-blue-600", on);
+              btn.classList.toggle("text-white", on);
+              btn.classList.toggle("text-slate-600", !on);
+            });
+            const sel = document.getElementById("mobile-betting-sub");
+            if (sel) sel.value = "4";
+            renderMatchups("ball");
+          }
+          if (sub === 3) renderMatchups("h2h");
+          if (sub === 1) ensureData().then(() => { try { enhanceOdds(); } catch (e) {} });
+        } catch (e) { console.warn("matchups", e); }
+        return r;
+      };
+      wrappedSw.__bb = true;
+      window.switchBettingSubTab = wrappedSw;
+      try { switchBettingSubTab = wrappedSw; } catch (e) {}
+    }
+  }
+
+  const css = `
+  .bb-spotlight{background:linear-gradient(135deg,#0f2f2f 0%,#174d4d 60%,#1f5f5a 100%);color:#f8f5ec;border-radius:18px;padding:18px 18px 16px;margin-bottom:16px;border:1px solid rgba(197,160,89,.45);box-shadow:0 8px 24px rgba(12,38,39,.18)}
+  .bb-spot-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+  .bb-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d9bd7a;font-weight:700}
+  .bb-spot-title{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;line-height:1.2}
+  .bb-spot-sub{font-size:12px;color:#d6e2df;margin-top:2px}
+  .bb-spot-meta{font-size:11px;color:#d9bd7a}
+  .bb-spot-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .bb-spot-card{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(217,189,122,.35);border-radius:14px;padding:10px 12px;color:#f8f5ec;cursor:pointer;transition:transform .15s ease,background .15s ease;min-width:0}
+  .bb-spot-card:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+  .bb-spot-rank{display:flex;align-items:center;gap:6px;font-size:11px;color:#d9bd7a;font-weight:700}
+  .bb-spot-player{font-weight:700;font-size:14px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bb-spot-market{font-size:11px;color:#d6e2df}
+  .bb-spot-price{margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .bb-spot-fair{font-size:11px;color:#d6e2df;margin-top:3px}
+  .bb-spot-ev{font-weight:800;font-size:14px;margin-top:4px}
+  .bb-spotlight .bb-ev-best,.bb-spotlight .bb-ev-plus{color:#8ff0bf}
+  .bb-spotlight .bb-empty{color:#e6ece9;background:rgba(255,255,255,.06);grid-column:1/-1}
+  .bb-price{font-weight:800;font-variant-numeric:tabular-nums}
+  .bb-book{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f4ead2;color:#6b4f16;border:1px solid #d9bd7a;white-space:nowrap}
+  .bb-pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:4px;vertical-align:middle}
+  .bb-pill-best{background:#146c43;color:#fff;border:1px solid #c5a059;box-shadow:0 0 0 1px rgba(197,160,89,.35)}
+  .bb-pill-plus{background:#e3f5ea;color:#146c43;border:1px solid #9fd8b8}
+  .bb-row-best>td{background:#eaf7ef}
+  .bb-row-best>td:first-child{box-shadow:inset 3px 0 0 #146c43}
+  .bb-row-plus>td{background:#f6fbf7}
+  .bb-row-plus>td:first-child{box-shadow:inset 3px 0 0 #c5a059}
+  .bb-cell{padding:8px 10px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+  .bb-best-price{font-weight:800}
+  th.bb-col{background:#f7f3e8 !important;color:#5b4a1f !important}
+  .bb-ev-best{color:#0f6b3f;font-weight:800}
+  .bb-ev-plus{color:#147a4b;font-weight:700}
+  .bb-ev-flat{color:#334155;font-weight:600}
+  .bb-ev-neg{color:#b42318}
+  .bb-muted{color:#94a3b8}
+  .bb-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#334155;cursor:pointer;user-select:none;padding:6px 10px;border-radius:10px;border:1px solid #d9bd7a;background:#fbf8f0;min-height:36px}
+  .bb-sort-btn{font-size:12px;font-weight:600;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;min-height:36px}
+  .bb-sort-btn.active{background:#174d4d;color:#fff;border-color:#174d4d}
+  .bb-empty{padding:14px;border-radius:12px;background:#f8fafc;color:#64748b;font-size:13px;text-align:center}
+  .bb-empty.sm{padding:8px;font-size:12px}
+  .bb-empty-lg{padding:34px 18px}
+  .bb-empty-title{font-weight:700;color:#334155;margin-bottom:4px;font-size:15px}
+  .bb-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.05);overflow:hidden}
+  .bb-card-head{padding:18px 20px 8px}
+  .bb-h2{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;color:#0f2f2f}
+  .bb-sub{font-size:13px;color:#64748b;margin-top:3px}
+  .bb-meta{font-size:11px;color:#8a6d2b;margin-top:4px;font-weight:600}
+  .bb-mu-summary{margin:6px 20px 0;padding:12px;border-radius:14px;background:linear-gradient(135deg,#0f2f2f,#174d4d);color:#f8f5ec}
+  .bb-mu-summary:empty{display:none}
+  .bb-sum-head{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d9bd7a;margin-bottom:8px}
+  .bb-sum-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .bb-sum-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(217,189,122,.35);border-radius:12px;padding:8px 10px;color:#f8f5ec;min-width:0;cursor:pointer}
+  .bb-sum-card .bb-pill{margin-left:0}
+  .bb-sum-name{font-weight:700;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bb-sum-vs{font-size:11px;color:#d6e2df;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bb-mu-summary .bb-ev-best,.bb-mu-summary .bb-ev-plus{color:#8ff0bf;font-weight:800}
+  .bb-mu-summary .bb-empty{background:rgba(255,255,255,.06);color:#e6ece9}
+  .bb-mu-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid #f1f5f9}
+  .bb-seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+  .bb-seg button{font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;color:#475569;white-space:nowrap;min-height:34px}
+  .bb-seg button.active{background:#174d4d;color:#fff}
+  .bb-count{font-size:10px;opacity:.8;margin-left:2px}
+  .bb-input{font-size:13px;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;background:#fff;min-height:36px;min-width:0}
+  .bb-mu-list{padding:14px 20px 20px;display:grid;gap:12px}
+  .bb-mu-card{border:1px solid #e2e8f0;border-radius:14px;background:#fff;overflow:hidden}
+  .bb-mu-card.has-best{border-color:#b9dcc6}
+  .bb-mu-card.bb-flash{box-shadow:0 0 0 3px rgba(197,160,89,.6)}
+  .bb-mu-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#faf8f3;border-bottom:1px solid #f1f5f9;font-size:11px}
+  .bb-kind{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#174d4d}
+  .bb-tie{color:#64748b}
+  .bb-callout{font-weight:800;color:#0f6b3f;background:#e3f5ea;border:1px solid #c5a059;border-radius:999px;padding:1px 8px}
+  .bb-expand{margin-left:auto;font-size:11px;font-weight:600;color:#174d4d;border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;background:#fff;min-height:30px}
+  .bb-sides{display:grid;align-items:stretch;gap:0;padding:10px}
+  .bb-sides-2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .bb-sides-3{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+  .bb-vs{align-self:center;font-size:11px;font-weight:800;color:#94a3b8;padding:0 8px;letter-spacing:.1em}
+  .bb-side{border:1px solid #eef2f6;border-radius:12px;padding:10px;min-width:0;background:#fff}
+  .bb-side-best{border-color:#c5a059;background:#f3faf5;box-shadow:inset 0 0 0 1px rgba(20,108,67,.15)}
+  .bb-side-top{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:8px}
+  .bb-side-top img{flex:none}
+  .bb-side-name{font-weight:700;font-size:14px;color:#0f172a;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bb-side-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:12px}
+  .bb-side-grid>div{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .bb-lbl{display:block;width:100%;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;font-weight:700}
+  .bb-fair{font-weight:700;color:#174d4d}
+  .bb-compare{padding:0 12px 12px;overflow-x:auto}
+  .bb-compare table{max-width:760px;margin:0 auto}
+  .bb-compare table{width:100%;font-size:12px;border-collapse:collapse}
+  .bb-compare th,.bb-compare td{padding:5px 8px;text-align:center;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+  .bb-compare th:first-child,.bb-compare td:first-child{text-align:left;font-weight:600;color:#334155}
+  .bb-compare-fair td{background:#f7f3e8;font-weight:700;color:#5b4a1f}
+  .bb-compare-best{font-weight:800;color:#0f6b3f;background:#eaf7ef}
+  .bb-compare-details{margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+  .bb-compare-details>summary{cursor:pointer;padding:14px 20px;font-weight:700;color:#0f2f2f;list-style:none}
+  .bb-compare-details>summary span{font-weight:400;color:#64748b;font-size:12px;margin-left:8px}
+  .bb-compare-details>div{border-top:1px solid #f1f5f9;border-radius:0!important;box-shadow:none!important}
+  @media (max-width:1100px){.bb-spot-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.bb-sum-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:640px){
+    #betting-sub-1,#betting-sub-3,#betting-sub-4{padding-left:10px!important;padding-right:10px!important}
+    .bb-spotlight{padding:14px 12px}
+    .bb-spot-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .bb-spot-card{flex:0 0 68%;scroll-snap-align:start}
+    .bb-sum-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
+    .bb-sum-card{flex:0 0 62%;scroll-snap-align:start}
+    .bb-mu-summary{margin:6px 10px 0}
+    .bb-mu-controls{padding:10px}
+    .bb-mu-controls .bb-input{flex:1 1 44%}
+    .bb-mu-list{padding:10px}
+    .bb-sides-2,.bb-sides-3{grid-template-columns:minmax(0,1fr);gap:6px}
+    .bb-vs{padding:0;text-align:center}
+    .bb-side-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+    .bb-card-head{padding:14px 12px 6px}
+    .bb-expand{margin-left:0}
+    .bb-toggle,.bb-sort-btn{min-height:44px}
+    .bb-seg button{min-height:40px}
+  }`;
+
+  function boot() {
+    const st = document.createElement("style");
+    st.id = "bb-styles";
+    st.textContent = css;
+    document.head.appendChild(st);
+    wrap();
+    ensureMatchupUi();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+
+</script>
 </body>
 </html>
