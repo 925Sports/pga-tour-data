@@ -787,6 +787,12 @@
       const idx = want.map((w) => t.headers.findIndex((h) => h.replace(/[▲▼]/g, "").trim() === w)).filter((i) => i >= 0);
       return { title: "Upcoming Event Preview", subtitle: [ev, meta].filter(Boolean).join(" · "), headers: idx.map((i) => t.headers[i].replace(/[▲▼]/g, "").trim()), rows: previewRows(body, idx) };
     }
+    if (kind === "oad-week" && window.__hxOadExport && window.__hxOadExport.week) {
+      return window.__hxOadExport.week;
+    }
+    if (kind === "oad-season" && window.__hxOadExport && window.__hxOadExport.season) {
+      return window.__hxOadExport.season;
+    }
     return { title: BRAND, subtitle: "", headers: [], rows: [] };
   }
 
