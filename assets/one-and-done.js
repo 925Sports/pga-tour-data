@@ -20,6 +20,7 @@
     plan: null,
     loading: false,
     error: null,
+    plannerMode: "oad", // "oad" | "fantasy"
     subTab: "week", // "week" | "season" | "picks"
     search: "",
     tagFilter: "all", // "all" | "Use Now" | "Consider" | "Save"
@@ -91,6 +92,10 @@
     st.textContent = [
       "#main-section-oad{background:#F6F4EE;min-height:70vh;padding:18px 16px 84px;font-family:Inter,system-ui,-apple-system,sans-serif;color:#142828;max-width:100vw;overflow-x:hidden;box-sizing:border-box}",
       ".oad-wrap{max-width:1320px;margin:0 auto;width:100%;box-sizing:border-box}",
+      ".oad-mode-bar{display:inline-flex;gap:4px;background:#e8e3d5;border:1px solid rgba(197,160,89,.45);border-radius:999px;padding:4px;margin-bottom:14px}",
+      ".oad-mode-btn{border:none;background:transparent;color:#174D4D;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px;cursor:pointer;transition:all .15s}",
+      ".oad-mode-btn.active{background:#174D4D;color:#FDFBF7;box-shadow:0 2px 8px rgba(23,77,77,.2)}",
+      ".oad-mode-btn:hover:not(.active){background:rgba(253,251,247,.7)}",
       ".oad-hero{background:linear-gradient(135deg,#123f3f 0%,#174D4D 58%,#1f5f5a 100%);color:#FDFBF7;border-radius:16px;padding:20px 22px;border-bottom:4px solid #C5A059;box-shadow:0 8px 24px rgba(18,63,63,.12);margin-bottom:16px}",
       ".oad-hero-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px}",
       ".oad-kicker{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#DFC487;margin-bottom:4px}",
@@ -627,11 +632,54 @@
     );
   }
 
+
+  var fsScriptsLoaded = false;
+  var fsScriptsLoading = false;
+  function ensureFantasyScripts(cb) {
+    if (fsScriptsLoaded && window.HubFantasySeason) { cb(); return; }
+    if (fsScriptsLoading) return;
+    fsScriptsLoading = true;
+    function loadJs(src, done) {
+      var s = document.createElement("script");
+      s.src = src; s.async = false;
+      s.onload = done;
+      s.onerror = function () { fsScriptsLoading = false; };
+      document.body.appendChild(s);
+    }
+    loadJs("assets/fantasy-season-core.js", function () {
+      loadJs("assets/fantasy-season.js", function () {
+        fsScriptsLoaded = true;
+        fsScriptsLoading = false;
+        cb();
+      });
+    });
+  }
+
+  function renderModeBar() {
+    return (
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">' +
+        '<div class="oad-mode-bar" role="tablist" aria-label="Season Planner Mode">' +
+          '<button type="button" role="tab" aria-selected="' + (state.plannerMode === "oad" ? "true" : "false") + '" class="oad-mode-btn ' + (state.plannerMode === "oad" ? "active" : "") + '" data-oad-mode="oad">One &amp; Done</button>' +
+          '<button type="button" role="tab" aria-selected="' + (state.plannerMode === "fantasy" ? "true" : "false") + '" class="oad-mode-btn ' + (state.plannerMode === "fantasy" ? "active" : "") + '" data-oad-mode="fantasy">Season-Long Fantasy</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
   function render() {
     var root = document.getElementById("oad-root");
     if (!root) return;
+    if (state.plannerMode === "fantasy") {
+      root.innerHTML = '<div class="oad-wrap">' + renderModeBar() + '<div id="fs-mount"><div class="oad-msg">Loading Season-Long Fantasy Golf planner…</div></div></div>';
+      ensureFantasyScripts(function () {
+        if (state.plannerMode !== "fantasy") return;
+        var m = document.getElementById("fs-mount");
+        if (m && window.HubFantasySeason) window.HubFantasySeason.mount(m);
+      });
+      return;
+    }
     if (state.loading) {
-      root.innerHTML = '<div class="oad-wrap"><div class="oad-msg">Loading One &amp; Done season planner…</div></div>';
+      root.innerHTML = '<div class="oad-wrap">' + renderModeBar() + '<div class="oad-msg">Loading One &amp; Done season planner…</div></div>';
       return;
     }
     if (state.error) {
@@ -646,7 +694,7 @@
       ? renderPicksView()
       : renderWeekView();
 
-    root.innerHTML = '<div class="oad-wrap">' + renderHero() + renderSubNav() + content + "</div>" + renderDrillModal();
+    root.innerHTML = '<div class="oad-wrap">' + renderModeBar() + renderHero() + renderSubNav() + content + "</div>" + renderDrillModal();
     bindDom(root);
   }
 
@@ -704,6 +752,16 @@
     if (expBtn) {
       e.preventDefault();
       triggerExport(expBtn.getAttribute("data-oad-export"));
+      return;
+    }
+
+    var modeBtn = t.closest("[data-oad-mode]");
+    if (modeBtn) {
+      var nm = modeBtn.getAttribute("data-oad-mode");
+      if (nm === "oad" || nm === "fantasy") {
+        state.plannerMode = nm;
+        render();
+      }
       return;
     }
 
