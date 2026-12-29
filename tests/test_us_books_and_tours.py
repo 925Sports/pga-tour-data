@@ -264,8 +264,13 @@ def test_kft_offseason_is_safe_and_empty_ok(tour_payloads):
 def test_kft_preview_populates_when_event_upcoming():
     d = gep.build_other_tour(DATA, "kft", date(2026, 10, 1), 12, 100)
     assert d["events"], "KFT championship finishing 10/11/2026 should be upcoming on 10/1/2026"
-    ev = d["events"][0]
-    assert "Korn Ferry" in ev["event_name"]
+    # The 2026 Compliance Solutions Championship starts on 10/1/2026, so it is the first
+    # upcoming KFT event that day; the Korn Ferry Tour Championship (starts 10/8/2026)
+    # follows it. Check the championship itself rather than whichever event sorts first.
+    starts = [e["start_date"] for e in d["events"]]
+    assert starts == sorted(starts)
+    ev = next((e for e in d["events"] if "Korn Ferry" in e["event_name"]), None)
+    assert ev is not None, [e["event_name"] for e in d["events"]]
     assert ev["golfers"]
     import pandas as pd
     rk = pd.read_csv(DATA / "dg_rankings.csv")
