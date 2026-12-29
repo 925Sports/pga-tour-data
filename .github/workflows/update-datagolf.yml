@@ -66,6 +66,18 @@ jobs:
         continue-on-error: true
         run: python scripts/generate_event_previews.py
 
+      - name: Fetch prediction market & exchange odds (Kalshi, Polymarket, Novig)
+        continue-on-error: true
+        env:
+          NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
+          NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
+          NOVIG_HOST: ${{ secrets.NOVIG_HOST }}
+        run: python scripts/fetch_exchanges.py
+
+      - name: Snapshot odds history & steam tracker
+        continue-on-error: true
+        run: python scripts/snapshot_odds_history.py
+
       - name: Freshness manifest
         run: python scripts/update_freshness.py
 
@@ -92,6 +104,10 @@ jobs:
             data/upcoming_event_previews_euro.json
             data/upcoming_event_previews_kft.json
             data/majors_previews.json
+            data/exchange_odds.csv
+            data/exchange_matchups.csv
+            data/exchange_status.json
+            data/odds_history/current.json
           )
           TO_PUSH=()
           for f in "${FILES[@]}"; do

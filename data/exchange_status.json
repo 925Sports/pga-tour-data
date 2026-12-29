@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-12-29T00:52:58Z",
+  "total_odds_rows": 107,
+  "total_matchup_rows": 0,
+  "exchanges": {
+    "kalshi": {
+      "status": "ok",
+      "outright_count": 52,
+      "matchup_count": 0,
+      "events": [
+        "Masters Tournament"
+      ],
+      "fee_model": "0.07 * p * (1 - p) per $1 contract"
+    },
+    "polymarket": {
+      "status": "ok",
+      "outright_count": 0,
+      "futures_count": 55,
+      "total_count": 55,
+      "events": [
+        "2027 PGA TOUR Player of the Year",
+        "2027 Year-End World No. 1 Golfer",
+        "First Player to Win Their First Major in 2027"
+      ],
+      "fee_model": "0% taker fee (CLOB buy/ask price)"
+    },
+    "novig": {
+      "status": "credentials_required",
+      "outright_count": 0,
+      "matchup_count": 0,
+      "events": [],
+      "fee_model": "0% commission (peer-to-peer exchange)",
+      "note": "Novig v3 API requires signed NOVIG-V3 headers on GET requests. Set NOVIG_KEY_ID and NOVIG_PRIVATE_KEY secrets to enable live Novig golf odds."
+    }
+  }
+}

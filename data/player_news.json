@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-29T00:30:50Z",
+ "updated_at": "2026-12-29T12:05:33Z",
  "summary": {
   "golfers_with_news": 71,
-  "items": 163,
+  "items": 168,
   "wd_alerts": 13,
-  "injury_watch": 0,
-  "active_alerts": 13,
-  "recent_items_matched": 171,
+  "injury_watch": 1,
+  "active_alerts": 14,
+  "recent_items_matched": 174,
   "feed_items_seen": 244
  },
  "players": {
@@ -159,8 +159,38 @@
   "brookskoepka": {
    "name": "Brooks Koepka",
    "status": "Recent Note",
-   "latest_date": "2026-12-28",
+   "latest_date": "2026-12-29",
    "items": [
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Rory McIlroy And Brooks Koepka Back Florida Move For Genesis",
+     "summary": "Rory McIlroy and Brooks Koepka want the Genesis Invitational to move to Florida in 2028, citing the high number of pros living near Palm Beach Gardens."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Insider Reveals PGA Tour’s ‘Hazing’ Strategy For Brooks Koepka",
+     "summary": "Golf insider Gabby Herzig claims the PGA Tour 'hazed' Brooks Koepka back into the fold, a move Rory McIlroy predicted 18 months before Koepka's TGL debut."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Koepka Backs Genesis Move To Florida As Riviera Deal Slips",
+     "summary": "Brooks Koepka wants the Genesis Invitational in South Florida. Tiger Woods hints at staying put at Riviera. The PGA Tour faces a tough choice."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Woods Sidesteps Riviera Future As Genesis Moves To Florida?",
+     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a move to PGA National. Read the full analysis here."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Insider Makes Stunning PGA Tour Claim About Brooks Koepka",
+     "summary": "Brooks Koepka's return to the PGA Tour prompted an intriguing observation from a golf insider that could have implications for other LIV Golf stars."
+    },
     {
      "date": "2026-12-28",
      "category": "news",
@@ -220,26 +250,26 @@
      "category": "news",
      "headline": "'It Hurts Their Instinct': Brooks Koepka’s Coach Spots Putting Flaw Behind His Overthinking",
      "summary": "From mentally checking out on LIV Golf to falling back in love with the grind on the PGA Tour, Brooks Koepka has traveled a long road. Even with that renewed spark, his game still wasn’t where it needed to be."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Brooks Koepka & Wife Jena Sims Have Personal News Emerge Before TGL Debut",
-     "summary": "The 2026 PNC Championship brought several major champions and their families together for a special weekend in Orlando, Florida. The annual event took place from December 17-20 at The Ritz-Carlton Golf Club, featuring 20 teams competing in a two-person format. Brooks Koepka made his tournament debut alongside his…"
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Rory McIlroy Receives High Praise Before Brooks Koepka TGL Clash",
-     "summary": "The golf world turns its attention to TGL’s third season as competition returns on Sunday, December 27. The opening doubleheader features several major champions, including Rory McIlroy, Brooks Koepka and Tiger Woods.McIlroy’s Boston Common Golf will face the newly introduced Motor City Golf Club in the opening…"
     }
    ]
   },
   "brysondechambeau": {
    "name": "Bryson DeChambeau",
    "status": "Recent Note",
-   "latest_date": "2026-12-28",
+   "latest_date": "2026-12-29",
    "items": [
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Bryson DeChambeau expected to give up LIV bankruptcy claim to help vendors",
+     "summary": "Bryson DeChambeau is expected to give up his LIV bankruptcy claim to help vendors still owed millions by the league, the Financial Times reported."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Bryson DeChambeau expected to subordinate $15 million LIV golf bankruptcy claim, opting to leave more in the payout pool for vendors",
+     "summary": "Two-time U.S. Open champion Bryson DeChambeau plans to walk away from pursuing roughly $15 million in LIV Golf bankruptcy claims to boost payouts for smaller creditors."
+    },
     {
      "date": "2026-12-28",
      "category": "news",
@@ -257,12 +287,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau Confirms First Tournament of 2027 After LIV Golf Collapse",
      "summary": "Bryson DeChambeau has confirmed his first tournament of 2027, with the American set to return to the Hero Dubai Desert Classic from January 21-24. The two-time US Open champion will compete at Emirates Golf Club for the first time since 2020 after taking up DP World Tour membership for the 2027 season. DeChambeau…"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Bryson DeChambeau expected to give up LIV bankruptcy claim to help vendors",
-     "summary": "Bryson DeChambeau is expected to give up his LIV bankruptcy claim to help vendors still owed millions by the league, the Financial Times reported."
     },
     {
      "date": "2026-12-27",
@@ -542,8 +566,14 @@
   "jacksonkoivun": {
    "name": "Jackson Koivun",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2026-12-29",
    "items": [
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Two Christmas Conversations Tell the Story of Jackson Koivun’s Rise",
+     "summary": "Last Christmas, Jackson Koivun decided he’d turn pro. This Christmas, he and his mom were talking about how fast it had all happened."
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -1061,8 +1091,26 @@
   "rorymcilroy": {
    "name": "Rory McIlroy",
    "status": "Recent Note",
-   "latest_date": "2026-12-28",
+   "latest_date": "2026-12-29",
    "items": [
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Rory McIlroy And Brooks Koepka Back Florida Move For Genesis",
+     "summary": "Rory McIlroy and Brooks Koepka want the Genesis Invitational to move to Florida in 2028, citing the high number of pros living near Palm Beach Gardens."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Insider Reveals PGA Tour’s ‘Hazing’ Strategy For Brooks Koepka",
+     "summary": "Golf insider Gabby Herzig claims the PGA Tour 'hazed' Brooks Koepka back into the fold, a move Rory McIlroy predicted 18 months before Koepka's TGL debut."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Woods Sidesteps Riviera Future As Genesis Moves To Florida?",
+     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a move to PGA National. Read the full analysis here."
+    },
     {
      "date": "2026-12-28",
      "category": "news",
@@ -1086,6 +1134,12 @@
      "category": "news",
      "headline": "McIlroy Backs Genesis Move To PGA National For 2028",
      "summary": "Rory McIlroy explains why moving the Genesis Invitational to Florida makes sense for Tiger Woods and the PGA Tour players. Read his full take."
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
+     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
     },
     {
      "date": "2026-12-28",
@@ -1114,12 +1168,6 @@
     {
      "date": "2026-12-28",
      "category": "news",
-     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
-     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
      "headline": "Cut Scottie Scheffler’s World Ranking Average in Half. He’d Still Be No. 1",
      "summary": "Rory McIlroy and Cameron Young have 607.95 world ranking points between them. Scheffler has 614.53 all by himself."
     },
@@ -1134,24 +1182,6 @@
      "category": "news",
      "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
      "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Rory McIlroy Reveals Why Genesis Invitational Move Makes Sense",
-     "summary": "Rory McIlroy has shared his thoughts on the possibility of the Genesis Invitational moving from Riviera Country Club to PGA National in 2028. Riviera Country Club has been the tournament's long time home. But reports suggest the Genesis Invitational could move to PGA National following the 2027 edition. McIlroy…"
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Rory McIlroy Reveals What He Knew About Brooks Koepka’s TGL Return",
-     "summary": "Rory McIlroy has revealed that he had some inside knowledge about Brooks Koepka's return to TGL, suggesting the move was not a surprise to him. Koepka is making his TGL debut this season after joining Motor City Golf Club, the league's first expansion team. McIlroy said he probably could have predicted the…"
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
-     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
     }
    ]
   },
@@ -1270,14 +1300,74 @@
   },
   "tigerwoods": {
    "name": "Tiger Woods",
-   "status": "Recent Note",
-   "latest_date": "2026-12-28",
+   "status": "Injury Watch",
+   "latest_date": "2026-12-29",
    "items": [
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Tiger Woods Admits He Cannot Log Practice Hours Like Before",
+     "summary": "Tiger Woods faces a stark reality about his body and practice limits. The 15-time major champion says his back won't allow the old grind."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Tiger Woods Hints At 2027 Return While Riviera Future Looms",
+     "summary": "Tiger Woods confirms a 2027 schedule and discusses the Genesis Invitational's potential move, while analysts weigh his path to the Championship Series."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Tiger Woods Targets Major Return For 2027 PGA Tour Season",
+     "summary": "Tiger Woods outlines his 2027 plan to play all four majors, citing his return to the Hero World Challenge and TGL season opener as key steps."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "injury",
+     "headline": "Tiger Woods Admits He Can’t Log Practice Hours Like Before",
+     "summary": "Tiger Woods reveals the toll of seven back surgeries on his practice routine and shares his uncertainty about the Genesis Invitational's future at Riviera."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Koepka Backs Genesis Move To Florida As Riviera Deal Slips",
+     "summary": "Brooks Koepka wants the Genesis Invitational in South Florida. Tiger Woods hints at staying put at Riviera. The PGA Tour faces a tough choice."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Woods Sidesteps Riviera Future As Genesis Moves To Florida?",
+     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a move to PGA National. Read the full analysis here."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "injury",
+     "headline": "Tiger Woods Admits Back Limits Practice Hours Ahead Of 2027",
+     "summary": "Tiger Woods speaks candidly about his back injuries and limited practice time. See his quotes on the future of the Genesis Invitational."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "10 Reasons Golf Is More Popular Than Ever in America",
+     "summary": "A record 30.8 million Americans played a round in 2026. It took 23 years to top the mark set during the Tiger Woods boom."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Tiger Woods Gets Special Support From 2 Familiar Faces at TGL",
+     "summary": "After a challenging year on and off the golf course, Tiger Woods had two special supporters in the crowd just days before his 51st birthday."
+    },
     {
      "date": "2026-12-28",
      "category": "news",
      "headline": "Tiger Woods noncommittal about PGA Tour's future at Riviera amid reports of Genesis Invitational move",
      "summary": "Riviera's place on the PGA Tour schedule beyond 2027 is unclear, and even Woods sounds unsure of what the future holds"
+    },
+    {
+     "date": "2026-12-28",
+     "category": "news",
+     "headline": "Tiger Woods’ First Mountain Course Is Open. What’s Ahead for 2027?",
+     "summary": "Tiger Woods’ Skyline is open to members. See what comes next at Legacy in Cabo, Bellarena in Northern Ireland and Tributer on Lake Anna."
     },
     {
      "date": "2026-12-28",
@@ -1293,75 +1383,15 @@
     },
     {
      "date": "2026-12-28",
+     "category": "injury",
+     "headline": "Tiger Woods Makes Telling Admission About His Future in Professional Golf",
+     "summary": "Tiger Woods made a candid admission about his physical limitations following his TGL return, opening up about how years of injuries and surgeries have affected his preparation for a potential PGA Tour comeback in 2027."
+    },
+    {
+     "date": "2026-12-28",
      "category": "news",
      "headline": "Rory McIlroy Backs Potential Move for Tiger Woods’ Tournament",
      "summary": "The PGA Tour is preparing for a major schedule overhaul in 2028, introducing a new Championship Series. The changes could reshape several established tournaments and their traditional venues.One of the biggest questions concerns the Genesis Invitational and its long-standing home at Riviera Country Club in Los…"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods Could Lose Something He Holds ‘Near and Dear’",
-     "summary": "It's where his PGA Tour career began. More than three decades later, Tiger Woods still has some unfinished business there."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Caught in Awkward Charlie Woods Mix-Up as Tiger Woods Makes His Return to TGL",
-     "summary": "A case of mistaken identity provided an unexpected moment of comic relief as the 15-time major champion opened up about his future."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "makes awkward mistake involving Tiger Woods’ son during TGL return",
-     "summary": "The network mistook a random fan for Charlie Woods."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "McIlroy Backs Genesis Move To PGA National For 2028",
-     "summary": "Rory McIlroy explains why moving the Genesis Invitational to Florida makes sense for Tiger Woods and the PGA Tour players. Read his full take."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "‘Near and Dear to My Heart’: Tiger Woods Makes Sentimental Riviera Statement Amid Genesis Invitational Relocation Rumors",
-     "summary": "With the PGA Tour’s 2028 overhaul approaching, major changes are on the horizon. One of them is the future of the Genesis Invitational."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Golf's 2026 year in review: From Rory's back-to-back Masters wins to Nelly's double majors and Tiger's return",
-     "summary": "The sport of golf saw everything in 2026, including Rory McIlroy winning a rare second consecutive Masters title, Nelly Korda winning back-to-back majors, LIV disbanding, the PGA Tour getting an overhaul, and Tiger Woods returning. Here's your high-level golf year in review."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods sidesteps questions about Genesis Invitational’s future at Riviera",
-     "summary": "After playing in the TGL opener, Woods failed to provide any direct answers on whether the PGA Tour event he hosts will be moving from it's long-time venue outside Los Angeles"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods Says He Has ‘People Who Really Care About’ Him During TGL Return, Reveals 2027 Plans",
-     "summary": "Tiger Woods is back in action. The 15-time major champion, 50, told on Sunday, December 27, that he was “looking forward” to playing with the Jupiter Links Golf Club as the team prepared to face off against the Los Angeles Golf Club in the TGL. “It’s been a lot,” the pro athlete said of […]"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods' Fans 'Hated' His Outfit Sunday",
-     "summary": "Tiger Woods' fans were not happy."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Rory McIlroy, Brooks Koepka embrace possibility of PGA Tour bringing Genesis to Florida",
-     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods Reveals Major Championship Hopes After TGL Return",
-     "summary": "Tiger Woods returned to competitive action on Sunday as the third season of TGL began at SoFi Stadium in Inglewood, Florida. His Jupiter Links Golf Club faced defending champions Los Angeles Golf Club in the season opener.The 50-year-old shared the course with teammates Max Homa and Tom Kim. His son Charlie,…"
     }
    ]
   },
@@ -1487,6 +1517,30 @@
   }
  },
  "recent_alerts": [
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2026-12-29",
+   "category": "injury",
+   "headline": "Tiger Woods Admits He Can’t Log Practice Hours Like Before",
+   "summary": "Tiger Woods reveals the toll of seven back surgeries on his practice routine and shares his uncertainty about the Genesis Invitational's future at Riviera."
+  },
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2026-12-29",
+   "category": "injury",
+   "headline": "Tiger Woods Admits Back Limits Practice Hours Ahead Of 2027",
+   "summary": "Tiger Woods speaks candidly about his back injuries and limited practice time. See his quotes on the future of the Genesis Invitational."
+  },
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2026-12-28",
+   "category": "injury",
+   "headline": "Tiger Woods Makes Telling Admission About His Future in Professional Golf",
+   "summary": "Tiger Woods made a candid admission about his physical limitations following his TGL return, opening up about how years of injuries and surgeries have affected his preparation for a potential PGA Tour comeback in 2027."
+  },
   {
    "player": "Jon Rahm",
    "key": "jonrahm",
