@@ -1,109 +1,109 @@
 exchange,tour,market,event_name,player_name,implied_prob,american_odds,decimal_odds,fee_pct,fee_adjusted_american,fee_adjusted_decimal,bid_prob,ask_prob,volume,open_interest,contract_ticker,is_future,scraped_at
-kalshi,PGA,win,Masters Tournament,"Koepka, Brooks",0.008,12400,125.0,0.056,11588,116.8836,0.001,0.008,9870.78,9870.78,KXPGATOUR-MAST27-BKOE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Spieth, Jordan",0.013,7592,76.92,0.09,7095,71.949,0.01,0.013,125513.74,76086.73,KXPGATOUR-MAST27-JSPI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Schauffele, Xander",0.034,2841,29.41,0.23,2655,27.5473,0.033,0.034,121039.24,82138.58,KXPGATOUR-MAST27-XSCH,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Clark, Wyndham",0.018,5456,55.56,0.124,5099,51.9864,0.016,0.018,108646.79,97871.67,KXPGATOUR-MAST27-WCLA,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Hovland, Viktor",0.019,5163,52.63,0.13,4825,49.2481,0.018,0.019,112305.28,79736.74,KXPGATOUR-MAST27-VHOV,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Woods, Tiger",0.017,5782,58.82,0.117,5403,55.0332,0.016,0.017,386931.46,292604.76,KXPGATOUR-MAST27-TWOO,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Kim, Tom",0.01,9900,100.0,0.069,9252,93.5191,0.009,0.01,95674.63,75970.68,KXPGATOUR-MAST27-TKIM,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Fleetwood, Tommy",0.022,4445,45.45,0.151,4154,42.5379,0.021,0.022,66883.39,63733.21,KXPGATOUR-MAST27-TFLE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Scheffler, Scottie",0.18,456,5.56,1.033,426,5.2581,0.17,0.18,281657.31,109915.93,KXPGATOUR-MAST27-SSCH,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Lowry, Shane",0.01,9900,100.0,0.069,9252,93.5191,0.008,0.01,96934.59,87455.2,KXPGATOUR-MAST27-SLOW,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Kim, Si Woo",0.013,7592,76.92,0.09,7095,71.949,0.011,0.013,81127.58,72908.72,KXPGATOUR-MAST27-SKIM,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Im, Sungjae",0.006,16567,166.67,0.042,15483,155.8275,0.005,0.006,104698.57,94207.4,KXPGATOUR-MAST27-SJIM,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Burns, Sam",0.027,3604,37.04,0.184,3368,34.6781,0.025,0.027,88141.16,74289.61,KXPGATOUR-MAST27-SBUR,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"McIlroy, Rory",0.093,975,10.75,0.59,911,10.1082,0.089,0.093,245235.17,106470.93,KXPGATOUR-MAST27-RMCI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"MacIntyre, Robert",0.012,8233,83.33,0.083,7694,77.9397,0.011,0.012,10306.77,9383.93,KXPGATOUR-MAST27-RMAC,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Henley, Russell",0.013,7592,76.92,0.09,7095,71.949,0.012,0.013,48423.07,47168.88,KXPGATOUR-MAST27-RHEN,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Gerard, Ryan",0.009,11011,111.11,0.062,10290,103.9023,0.008,0.009,91025.79,83186.6,KXPGATOUR-MAST27-RGER,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Fowler, Rickie",0.005,19900,200.0,0.035,18598,186.977,0.003,0.005,83331.44,69633.99,KXPGATOUR-MAST27-RFOW,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Reed, Patrick",0.02,4900,50.0,0.137,4579,46.7902,0.018,0.02,116930.03,86620.67,KXPGATOUR-MAST27-PREE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Cantlay, Patrick",0.014,7043,71.43,0.097,6582,66.8182,0.012,0.014,71090.78,68881.84,KXPGATOUR-MAST27-PCAN,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Lee, Min Woo",0.012,8233,83.33,0.083,7694,77.9397,0.01,0.012,34051.66,32231.73,KXPGATOUR-MAST27-MWLE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Wallace, Matt",0.002,49900,500.0,0.014,46635,467.3509,0.001,0.002,24501.63,22172.48,KXPGATOUR-MAST27-MWAL,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Thorbjornsen, Michael",0.009,11011,111.11,0.062,10290,103.9023,0.008,0.009,82159.31,70743.53,KXPGATOUR-MAST27-MTHO,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"McNealy, Maverick",0.008,12400,125.0,0.056,11588,116.8836,0.007,0.008,20841.86,20179.39,KXPGATOUR-MAST27-MMCN,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Fitzpatrick, Matt",0.032,3025,31.25,0.217,2827,29.2669,0.029,0.032,98694.32,75622.32,KXPGATOUR-MAST27-MFIT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Brennan, Michael",0.014,7043,71.43,0.097,6582,66.8182,0.013,0.014,87484.08,73663.99,KXPGATOUR-MAST27-MBRE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Herbert, Lucas",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,21027.02,18357.16,KXPGATOUR-MAST27-LHER,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Aberg, Ludvig",0.036,2678,27.78,0.243,2502,26.0239,0.035,0.036,156090.66,95037.71,KXPGATOUR-MAST27-LABE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Reitan, Kristoffer",0.005,19900,200.0,0.035,18598,186.977,0.004,0.005,36759.54,36191.95,KXPGATOUR-MAST27-KREI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Mitchell, Keith",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,40556.88,38645.76,KXPGATOUR-MAST27-KMIT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Kitayama, Kurt",0.006,16567,166.67,0.042,15483,155.8275,0.005,0.006,37612.81,37040.89,KXPGATOUR-MAST27-KKIT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Bradley, Keegan",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,68455.65,64138.89,KXPGATOUR-MAST27-KBRA,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Thomas, Justin",0.014,7043,71.43,0.097,6582,66.8182,0.012,0.014,101000.57,66461.09,KXPGATOUR-MAST27-JTHO,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Spaun, J.J.",0.01,9900,100.0,0.069,9252,93.5191,0.008,0.01,79109.93,71960.59,KXPGATOUR-MAST27-JSPA,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Rose, Justin",0.021,4662,47.62,0.144,4357,44.5659,0.02,0.021,125919.38,98579.49,KXPGATOUR-MAST27-JROS,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Rahm, Jon",0.045,2122,22.22,0.301,1983,20.8277,0.044,0.045,137895.18,75536.79,KXPGATOUR-MAST27-JRAH,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Niemann, Joaquin",0.02,4900,50.0,0.137,4579,46.7902,0.017,0.02,166760.53,136615.02,KXPGATOUR-MAST27-JNIE,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Koivun, Jackson",0.026,3746,38.46,0.177,3501,36.0052,0.025,0.026,168920.19,139071.12,KXPGATOUR-MAST27-JKOI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Knapp, Jake",0.009,11011,111.11,0.062,10290,103.9023,0.007,0.009,62231.27,58073.61,KXPGATOUR-MAST27-JKNA,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Bridgeman, Jacob",0.012,8233,83.33,0.083,7694,77.9397,0.01,0.012,115981.57,92752.53,KXPGATOUR-MAST27-JBRI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Matsuyama, Hideki",0.02,4900,50.0,0.137,4579,46.7902,0.019,0.02,117535.05,85424.88,KXPGATOUR-MAST27-HMAT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Young, Cameron",0.049,1941,20.41,0.326,1814,19.1361,0.046,0.049,144666.57,105730.37,KXPGATOUR-MAST27-CYOU,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Morikawa, Collin",0.024,4067,41.67,0.164,3801,39.0052,0.022,0.024,81482.06,69196.24,KXPGATOUR-MAST27-CMOR,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Gotterup, Chris",0.018,5456,55.56,0.124,5099,51.9864,0.016,0.018,95023.93,81428.52,KXPGATOUR-MAST27-CGOT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Griffin, Ben",0.007,14186,142.86,0.049,13258,133.5752,0.005,0.007,65866.37,60537.07,KXPGATOUR-MAST27-BGRI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"DeChambeau, Bryson",0.025,3900,40.0,0.171,3644,37.4444,0.024,0.025,100054.39,73096.36,KXPGATOUR-MAST27-BDEC,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Cauley, Bud",0.004,24900,250.0,0.028,23271,233.706,0.002,0.004,84237.39,70725.77,KXPGATOUR-MAST27-BCAU,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Smalley, Alex",0.004,24900,250.0,0.028,23271,233.706,0.002,0.004,37582.35,35877.2,KXPGATOUR-MAST27-ASMA,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Scott, Adam",0.009,11011,111.11,0.062,10290,103.9023,0.007,0.009,90013.71,72995.77,KXPGATOUR-MAST27-ASCO,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Rai, Aaron",0.008,12400,125.0,0.056,11588,116.8836,0.007,0.008,69444.41,62512.46,KXPGATOUR-MAST27-ARAI,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Noren, Alex",0.004,24900,250.0,0.028,23271,233.706,0.002,0.004,44809.85,42405.9,KXPGATOUR-MAST27-ANOR,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Fitzpatrick, Alex",0.005,19900,200.0,0.035,18598,186.977,0.003,0.005,71333.0,60396.48,KXPGATOUR-MAST27-AFIT,1,2026-12-29T16:29:16Z
-kalshi,PGA,win,Masters Tournament,"Bhatia, Akshay",0.009,11011,111.11,0.062,10290,103.9023,0.008,0.009,71771.81,66839.45,KXPGATOUR-MAST27-ABHA,1,2026-12-29T16:29:16Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Scheffler, Scottie",0.475,111,2.11,0.0,111,2.11,,0.95,1.12,65.83,6645374,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"McIlroy, Rory",0.5005,-100,2.0,0.0,100,2.0,0.001,1.0,212.73,0.15,6645375,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Fitzpatrick, Matt",0.495,102,2.02,0.0,102,2.02,,0.99,66.17,0.62,6645380,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Young, Cameron",0.495,102,2.02,0.0,102,2.02,,0.99,1.12,0.67,6645384,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Clark, Wyndham",0.495,102,2.02,0.0,102,2.02,,0.99,3.25,0.67,6645389,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Gotterup, Chris",0.495,102,2.02,0.0,102,2.02,,0.99,1.07,0.67,6645393,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Fleetwood, Tommy",0.495,102,2.02,0.0,102,2.02,,0.99,4.08,0.65,6645394,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Henley, Russell",0.495,102,2.02,0.0,102,2.02,,0.99,61.11,0.67,6645396,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Schauffele, Xander",0.495,102,2.02,0.0,102,2.02,,0.99,3.98,0.67,6645400,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Burns, Sam",0.495,102,2.02,0.0,102,2.02,,0.99,2.14,0.67,6645403,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Morikawa, Collin",0.495,102,2.02,0.0,102,2.02,,0.99,5.8,0.67,6645404,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Spaun, J.J.",0.495,102,2.02,0.0,102,2.02,,0.99,51.62,0.67,6645406,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Hovland, Viktor",0.495,102,2.02,0.0,102,2.02,,0.99,18.41,0.67,6645407,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Kim, Si Woo",0.495,102,2.02,0.0,102,2.02,,0.99,16.82,0.67,6645408,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Rahm, Jon",0.495,102,2.02,0.0,102,2.02,,0.99,17.02,0.62,6645410,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Bridgeman, Jacob",0.495,102,2.02,0.0,102,2.02,,0.99,11.23,0.57,6645411,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Rai, Aaron",0.495,102,2.02,0.0,102,2.02,,0.99,6.71,0.67,6645412,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Brennan, Michael",0.495,102,2.02,0.0,102,2.02,,0.99,4.13,0.64,6645413,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"MacIntyre, Robert",0.495,102,2.02,0.0,102,2.02,,0.99,3.31,0.64,6645415,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Koivun, Jackson",0.495,102,2.02,0.0,102,2.02,,0.99,79.86,0.12,6645417,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Scheffler, Scottie",0.91,-1011,1.0989,0.0,-1011,1.0989,0.63,0.91,8.15,276.2,6645432,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"McIlroy, Rory",0.2,400,5.0,0.0,400,5.0,,0.2,,1118.52,6645433,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Fitzpatrick, Matt",0.15,567,6.67,0.0,567,6.67,,0.15,,1200.44,6645434,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Young, Cameron",0.15,567,6.67,0.0,567,6.67,,0.15,17.04,1356.22,6645435,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Clark, Wyndham",0.15,567,6.67,0.0,567,6.67,,0.15,,1201.94,6645436,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Gotterup, Chris",0.15,567,6.67,0.0,567,6.67,,0.15,5.05,1359.18,6645437,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Fleetwood, Tommy",0.15,567,6.67,0.0,567,6.67,,0.15,2.17,1357.21,6645438,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Henley, Russell",0.15,567,6.67,0.0,567,6.67,,0.15,22.17,1357.29,6645439,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Schauffele, Xander",0.15,567,6.67,0.0,567,6.67,,0.15,1.11,1357.39,6645440,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Burns, Sam",0.15,567,6.67,0.0,567,6.67,,0.15,5.05,1359.16,6645441,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Morikawa, Collin",0.15,567,6.67,0.0,567,6.67,,0.15,1.06,1375.35,6645442,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Spaun, J.J.",0.15,567,6.67,0.0,567,6.67,,0.15,12.16,1357.42,6645443,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Hovland, Viktor",0.15,567,6.67,0.0,567,6.67,,0.15,,1201.94,6645444,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Kim, Si Woo",0.15,567,6.67,0.0,567,6.67,,0.15,12.98,1359.27,6645445,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Rahm, Jon",0.15,567,6.67,0.0,567,6.67,,0.15,13.8,1357.4,6645446,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Bridgeman, Jacob",0.15,567,6.67,0.0,567,6.67,,0.15,60.0,1357.19,6645447,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Rai, Aaron",0.15,567,6.67,0.0,567,6.67,,0.15,53.59,1357.31,6645448,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Brennan, Michael",0.15,567,6.67,0.0,567,6.67,,0.15,2.91,1359.18,6645449,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"MacIntyre, Robert",0.15,567,6.67,0.0,567,6.67,,0.15,32.6,1375.23,6645450,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Koivun, Jackson",0.15,567,6.67,0.0,567,6.67,,0.15,59.44,1359.08,6645451,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Fleetwood, Tommy",0.23,335,4.35,0.0,335,4.35,,0.23,1.11,284.15,6645466,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Aberg, Ludvig",0.24,317,4.17,0.0,317,4.17,,0.24,6.44,282.77,6645469,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Young, Cameron",0.24,317,4.17,0.0,317,4.17,,0.24,7.43,282.95,6645470,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Gotterup, Chris",0.2,400,5.0,0.0,400,5.0,,0.2,3.0,288.8,6645471,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Henley, Russell",0.2,400,5.0,0.0,400,5.0,,0.2,1.08,288.79,6645472,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Burns, Sam",0.2,400,5.0,0.0,400,5.0,,0.2,1.11,288.9,6645473,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Hovland, Viktor",0.19,426,5.26,0.0,426,5.26,0.04,0.19,1.11,298.99,6645474,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Kim, Si Woo",0.19,426,5.26,0.0,426,5.26,,0.19,1.52,290.34,6645475,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Bridgeman, Jacob",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,290.26,6645476,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Brennan, Michael",0.18,456,5.56,0.0,456,5.56,,0.18,1.12,291.8,6645477,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"MacIntyre, Robert",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,290.25,6645478,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Cantlay, Patrick",0.2,400,5.0,0.0,400,5.0,,0.2,1.11,288.82,6645480,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Hatton, Tyrrell",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,290.29,6645481,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Gerard, Ryan",0.18,456,5.56,0.0,456,5.56,,0.18,1.07,291.94,6645482,1,2026-12-29T18:13:42Z
-polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Koivun, Jackson",0.18,456,5.56,0.0,456,5.56,,0.18,1.11,291.78,6645483,1,2026-12-29T18:13:42Z
+kalshi,PGA,win,Masters Tournament,"Koepka, Brooks",0.004,24900,250.0,0.028,23271,233.706,0.001,0.004,10925.13,10925.13,KXPGATOUR-MAST27-BKOE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Spieth, Jordan",0.013,7592,76.92,0.09,7095,71.949,0.01,0.013,125513.74,76086.73,KXPGATOUR-MAST27-JSPI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Schauffele, Xander",0.034,2841,29.41,0.23,2655,27.5473,0.033,0.034,121039.24,82138.58,KXPGATOUR-MAST27-XSCH,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Clark, Wyndham",0.018,5456,55.56,0.124,5099,51.9864,0.016,0.018,108646.79,97871.67,KXPGATOUR-MAST27-WCLA,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Hovland, Viktor",0.019,5163,52.63,0.13,4825,49.2481,0.018,0.019,112305.28,79736.74,KXPGATOUR-MAST27-VHOV,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Woods, Tiger",0.017,5782,58.82,0.117,5403,55.0332,0.016,0.017,386931.46,292604.76,KXPGATOUR-MAST27-TWOO,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Kim, Tom",0.01,9900,100.0,0.069,9252,93.5191,0.009,0.01,96422.78,76718.83,KXPGATOUR-MAST27-TKIM,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Fleetwood, Tommy",0.022,4445,45.45,0.151,4154,42.5379,0.021,0.022,66883.39,63733.21,KXPGATOUR-MAST27-TFLE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Scheffler, Scottie",0.19,426,5.26,1.077,398,4.9778,0.18,0.19,281833.76,110086.16,KXPGATOUR-MAST27-SSCH,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Lowry, Shane",0.01,9900,100.0,0.069,9252,93.5191,0.008,0.01,96934.59,87455.2,KXPGATOUR-MAST27-SLOW,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Kim, Si Woo",0.013,7592,76.92,0.09,7095,71.949,0.011,0.013,81127.58,72908.72,KXPGATOUR-MAST27-SKIM,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Im, Sungjae",0.006,16567,166.67,0.042,15483,155.8275,0.005,0.006,104698.57,94207.4,KXPGATOUR-MAST27-SJIM,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Burns, Sam",0.026,3746,38.46,0.177,3501,36.0052,0.024,0.026,88141.16,74289.61,KXPGATOUR-MAST27-SBUR,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"McIlroy, Rory",0.095,953,10.53,0.602,890,9.9026,0.091,0.095,245396.81,106611.49,KXPGATOUR-MAST27-RMCI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"MacIntyre, Robert",0.012,8233,83.33,0.083,7694,77.9397,0.011,0.012,10306.77,9383.93,KXPGATOUR-MAST27-RMAC,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Henley, Russell",0.013,7592,76.92,0.09,7095,71.949,0.012,0.013,48423.07,47168.88,KXPGATOUR-MAST27-RHEN,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Gerard, Ryan",0.008,12400,125.0,0.056,11588,116.8836,0.007,0.008,92188.15,83395.72,KXPGATOUR-MAST27-RGER,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Fowler, Rickie",0.005,19900,200.0,0.035,18598,186.977,0.003,0.005,83331.44,69633.99,KXPGATOUR-MAST27-RFOW,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Reed, Patrick",0.02,4900,50.0,0.137,4579,46.7902,0.018,0.02,116930.03,86620.67,KXPGATOUR-MAST27-PREE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Cantlay, Patrick",0.014,7043,71.43,0.097,6582,66.8182,0.012,0.014,71090.78,68881.84,KXPGATOUR-MAST27-PCAN,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Lee, Min Woo",0.012,8233,83.33,0.083,7694,77.9397,0.01,0.012,34051.66,32231.73,KXPGATOUR-MAST27-MWLE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Wallace, Matt",0.002,49900,500.0,0.014,46635,467.3509,0.001,0.002,24502.63,22172.48,KXPGATOUR-MAST27-MWAL,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Thorbjornsen, Michael",0.009,11011,111.11,0.062,10290,103.9023,0.008,0.009,82159.31,70743.53,KXPGATOUR-MAST27-MTHO,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"McNealy, Maverick",0.008,12400,125.0,0.056,11588,116.8836,0.007,0.008,20841.86,20179.39,KXPGATOUR-MAST27-MMCN,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Fitzpatrick, Matt",0.032,3025,31.25,0.217,2827,29.2669,0.029,0.032,98694.32,75622.32,KXPGATOUR-MAST27-MFIT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Brennan, Michael",0.014,7043,71.43,0.097,6582,66.8182,0.013,0.014,87484.08,73663.99,KXPGATOUR-MAST27-MBRE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Herbert, Lucas",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,21027.02,18357.16,KXPGATOUR-MAST27-LHER,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Aberg, Ludvig",0.036,2678,27.78,0.243,2502,26.0239,0.03,0.036,156090.66,95037.71,KXPGATOUR-MAST27-LABE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Reitan, Kristoffer",0.005,19900,200.0,0.035,18598,186.977,0.004,0.005,36759.54,36191.95,KXPGATOUR-MAST27-KREI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Mitchell, Keith",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,40556.88,38645.76,KXPGATOUR-MAST27-KMIT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Kitayama, Kurt",0.006,16567,166.67,0.042,15483,155.8275,0.005,0.006,37612.81,37040.89,KXPGATOUR-MAST27-KKIT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Bradley, Keegan",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,68455.65,64138.89,KXPGATOUR-MAST27-KBRA,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Thomas, Justin",0.014,7043,71.43,0.097,6582,66.8182,0.012,0.014,101000.57,66461.09,KXPGATOUR-MAST27-JTHO,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Spaun, J.J.",0.01,9900,100.0,0.069,9252,93.5191,0.008,0.01,79109.93,71960.59,KXPGATOUR-MAST27-JSPA,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Rose, Justin",0.021,4662,47.62,0.144,4357,44.5659,0.02,0.021,125919.38,98579.49,KXPGATOUR-MAST27-JROS,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Rahm, Jon",0.045,2122,22.22,0.301,1983,20.8277,0.044,0.045,137895.18,75536.79,KXPGATOUR-MAST27-JRAH,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Niemann, Joaquin",0.02,4900,50.0,0.137,4579,46.7902,0.017,0.02,166760.53,136615.02,KXPGATOUR-MAST27-JNIE,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Koivun, Jackson",0.026,3746,38.46,0.177,3501,36.0052,0.025,0.026,168920.19,139071.12,KXPGATOUR-MAST27-JKOI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Knapp, Jake",0.009,11011,111.11,0.062,10290,103.9023,0.007,0.009,62231.27,58073.61,KXPGATOUR-MAST27-JKNA,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Bridgeman, Jacob",0.012,8233,83.33,0.083,7694,77.9397,0.01,0.012,115981.57,92752.53,KXPGATOUR-MAST27-JBRI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Matsuyama, Hideki",0.02,4900,50.0,0.137,4579,46.7902,0.019,0.02,117535.05,85424.88,KXPGATOUR-MAST27-HMAT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Young, Cameron",0.048,1983,20.83,0.32,1853,19.5286,0.046,0.048,144666.57,105730.37,KXPGATOUR-MAST27-CYOU,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Morikawa, Collin",0.023,4248,43.48,0.157,3970,40.6967,0.022,0.023,81482.06,69196.24,KXPGATOUR-MAST27-CMOR,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Gotterup, Chris",0.018,5456,55.56,0.124,5099,51.9864,0.016,0.018,95023.93,81428.52,KXPGATOUR-MAST27-CGOT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Griffin, Ben",0.007,14186,142.86,0.049,13258,133.5752,0.005,0.007,65866.37,60537.07,KXPGATOUR-MAST27-BGRI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"DeChambeau, Bryson",0.028,3471,35.71,0.191,3244,33.4351,0.024,0.028,100163.39,73205.36,KXPGATOUR-MAST27-BDEC,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Cauley, Bud",0.003,33233,333.33,0.021,31058,311.5845,0.002,0.003,84537.39,71025.77,KXPGATOUR-MAST27-BCAU,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Smalley, Alex",0.004,24900,250.0,0.028,23271,233.706,0.002,0.004,37582.35,35877.2,KXPGATOUR-MAST27-ASMA,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Scott, Adam",0.009,11011,111.11,0.062,10290,103.9023,0.007,0.009,90013.71,72995.77,KXPGATOUR-MAST27-ASCO,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Rai, Aaron",0.008,12400,125.0,0.056,11588,116.8836,0.007,0.008,69444.41,62512.46,KXPGATOUR-MAST27-ARAI,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Noren, Alex",0.003,33233,333.33,0.021,31058,311.5845,0.002,0.003,44809.85,42405.9,KXPGATOUR-MAST27-ANOR,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Fitzpatrick, Alex",0.004,24900,250.0,0.028,23271,233.706,0.003,0.004,71333.0,60396.48,KXPGATOUR-MAST27-AFIT,1,2026-12-29T19:26:39Z
+kalshi,PGA,win,Masters Tournament,"Bhatia, Akshay",0.009,11011,111.11,0.062,10290,103.9023,0.008,0.009,71771.81,66839.45,KXPGATOUR-MAST27-ABHA,1,2026-12-29T19:26:39Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Scheffler, Scottie",0.475,111,2.11,0.0,111,2.11,,0.95,1.12,65.83,6645374,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"McIlroy, Rory",0.5005,-100,2.0,0.0,100,2.0,0.001,1.0,212.73,0.15,6645375,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Fitzpatrick, Matt",0.495,102,2.02,0.0,102,2.02,,0.99,66.17,0.62,6645380,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Young, Cameron",0.495,102,2.02,0.0,102,2.02,,0.99,1.12,0.67,6645384,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Clark, Wyndham",0.495,102,2.02,0.0,102,2.02,,0.99,3.25,0.67,6645389,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Gotterup, Chris",0.495,102,2.02,0.0,102,2.02,,0.99,1.07,0.67,6645393,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Fleetwood, Tommy",0.495,102,2.02,0.0,102,2.02,,0.99,4.08,0.65,6645394,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Henley, Russell",0.495,102,2.02,0.0,102,2.02,,0.99,61.11,0.67,6645396,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Schauffele, Xander",0.495,102,2.02,0.0,102,2.02,,0.99,3.98,0.67,6645400,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Burns, Sam",0.495,102,2.02,0.0,102,2.02,,0.99,2.14,0.67,6645403,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Morikawa, Collin",0.495,102,2.02,0.0,102,2.02,,0.99,5.8,0.67,6645404,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Spaun, J.J.",0.495,102,2.02,0.0,102,2.02,,0.99,51.62,0.67,6645406,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Hovland, Viktor",0.495,102,2.02,0.0,102,2.02,,0.99,18.41,0.67,6645407,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Kim, Si Woo",0.495,102,2.02,0.0,102,2.02,,0.99,16.82,0.67,6645408,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Rahm, Jon",0.495,102,2.02,0.0,102,2.02,,0.99,17.02,0.62,6645410,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Bridgeman, Jacob",0.495,102,2.02,0.0,102,2.02,,0.99,11.23,0.57,6645411,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Rai, Aaron",0.495,102,2.02,0.0,102,2.02,,0.99,6.71,0.67,6645412,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Brennan, Michael",0.495,102,2.02,0.0,102,2.02,,0.99,4.13,0.64,6645413,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"MacIntyre, Robert",0.495,102,2.02,0.0,102,2.02,,0.99,3.31,0.64,6645415,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 PGA TOUR Player of the Year,"Koivun, Jackson",0.495,102,2.02,0.0,102,2.02,,0.99,79.86,0.12,6645417,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Scheffler, Scottie",0.91,-1011,1.0989,0.0,-1011,1.0989,0.63,0.91,8.15,201.2,6645432,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"McIlroy, Rory",0.2,400,5.0,0.0,400,5.0,,0.2,,1114.82,6645433,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Fitzpatrick, Matt",0.15,567,6.67,0.0,567,6.67,,0.15,,1197.44,6645434,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Young, Cameron",0.15,567,6.67,0.0,567,6.67,,0.15,17.04,1261.6,6645435,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Clark, Wyndham",0.15,567,6.67,0.0,567,6.67,,0.15,,1198.94,6645436,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Gotterup, Chris",0.15,567,6.67,0.0,567,6.67,,0.15,5.05,1264.57,6645437,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Fleetwood, Tommy",0.15,567,6.67,0.0,567,6.67,,0.15,2.17,1272.04,6645438,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Henley, Russell",0.15,567,6.67,0.0,567,6.67,,0.15,22.17,1272.04,6645439,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Schauffele, Xander",0.15,567,6.67,0.0,567,6.67,,0.15,1.11,1272.03,6645440,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Burns, Sam",0.15,567,6.67,0.0,567,6.67,,0.15,5.05,1264.52,6645441,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Morikawa, Collin",0.15,567,6.67,0.0,567,6.67,,0.15,1.06,1300.47,6645442,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Spaun, J.J.",0.15,567,6.67,0.0,567,6.67,,0.15,12.16,1272.08,6645443,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Hovland, Viktor",0.15,567,6.67,0.0,567,6.67,,0.15,,1198.94,6645444,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Kim, Si Woo",0.15,567,6.67,0.0,567,6.67,,0.15,12.98,1264.64,6645445,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Rahm, Jon",0.15,567,6.67,0.0,567,6.67,,0.15,13.8,1272.0,6645446,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Bridgeman, Jacob",0.15,567,6.67,0.0,567,6.67,,0.15,60.0,1272.0,6645447,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Rai, Aaron",0.15,567,6.67,0.0,567,6.67,,0.15,53.59,1272.0,6645448,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Brennan, Michael",0.15,567,6.67,0.0,567,6.67,,0.15,2.91,1264.47,6645449,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"MacIntyre, Robert",0.15,567,6.67,0.0,567,6.67,,0.15,32.6,1271.48,6645450,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,2027 Year-End World No. 1 Golfer,"Koivun, Jackson",0.15,567,6.67,0.0,567,6.67,,0.15,59.44,1264.54,6645451,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Fleetwood, Tommy",0.23,335,4.35,0.0,335,4.35,,0.23,1.11,209.15,6645466,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Aberg, Ludvig",0.24,317,4.17,0.0,317,4.17,,0.24,6.44,207.77,6645469,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Young, Cameron",0.24,317,4.17,0.0,317,4.17,,0.24,7.43,207.95,6645470,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Gotterup, Chris",0.2,400,5.0,0.0,400,5.0,,0.2,3.0,213.8,6645471,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Henley, Russell",0.2,400,5.0,0.0,400,5.0,,0.2,1.08,213.79,6645472,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Burns, Sam",0.2,400,5.0,0.0,400,5.0,,0.2,1.11,213.9,6645473,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Hovland, Viktor",0.19,426,5.26,0.0,426,5.26,0.04,0.19,1.11,224.99,6645474,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Kim, Si Woo",0.19,426,5.26,0.0,426,5.26,,0.19,1.52,215.34,6645475,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Bridgeman, Jacob",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,215.26,6645476,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Brennan, Michael",0.18,456,5.56,0.0,456,5.56,,0.18,1.12,216.8,6645477,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"MacIntyre, Robert",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,215.25,6645478,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Cantlay, Patrick",0.2,400,5.0,0.0,400,5.0,,0.2,1.11,213.82,6645480,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Hatton, Tyrrell",0.19,426,5.26,0.0,426,5.26,,0.19,1.11,215.29,6645481,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Gerard, Ryan",0.18,456,5.56,0.0,456,5.56,,0.18,1.07,216.94,6645482,1,2026-12-29T20:46:45Z
+polymarket,PGA,futures,First Player to Win Their First Major in 2027,"Koivun, Jackson",0.18,456,5.56,0.0,456,5.56,,0.18,1.11,216.78,6645483,1,2026-12-29T20:46:45Z
