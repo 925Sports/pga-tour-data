@@ -1814,6 +1814,7 @@
             <button data-main-tab="3" onclick="switchMainTab(3)" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Terms</button>
             <button type="button" data-preview-tab="upcoming" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Upcoming Preview</button>
             <button type="button" data-preview-tab="majors" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">Majors</button>
+            <button type="button" data-oad-tab="1" class="nav-tab px-5 py-3 text-[15px] font-medium text-slate-500 hover:text-slate-800">One &amp; Done</button>
             <a href="https://tools.ninetofivesports.com/pga-best-ball/" target="_blank" rel="noopener noreferrer" class="ml-2 px-3 py-1 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition">Best Ball &#8599;</a>
         </div>
     </header>
@@ -3457,6 +3458,9 @@
     <div id="main-section-majors" class="hidden flex-1 pv-root" style="display:none">
         <div class="pv-wrap" id="pv-majors-body"></div>
     </div>
+    <div id="main-section-oad" class="hidden flex-1" style="display:none">
+        <div id="oad-root"></div>
+    </div>
 <!-- Player Modal -->
     <div id="player-modal" onclick="if(event.target.id==='player-modal') closeModal()"
          class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[80] p-3 sm:p-6">
@@ -3525,6 +3529,10 @@
         <button type="button" data-preview-tab="majors">
             <span class="bn-icon" aria-hidden="true">🏆</span>
             <span>Majors</span>
+        </button>
+        <button type="button" data-oad-tab="1">
+            <span class="bn-icon" aria-hidden="true">🎯</span>
+            <span>OAD</span>
         </button>
     </nav>
 
@@ -36216,6 +36224,32 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
   document.addEventListener("click", function (e) { if (!loaded && wants(e.target)) load(); }, true);
   document.addEventListener("change", function (e) { if (!loaded && e.target && (e.target.id === "mobile-betting-sub" || e.target.id === "mobile-dfs-sub")) load(); }, true);
   window.hubLoadExtras = load;
+})();
+</script>
+<!-- One and Done Planner (lazy-loaded on first One & Done tab click; zero impact on core tabs) -->
+<script id="hub-oad-loader">
+(function () {
+  var loaded = false;
+  function loadScript(src, cb) {
+    var s = document.createElement("script");
+    s.src = src; s.async = false;
+    s.onload = cb || null;
+    document.body.appendChild(s);
+  }
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    window.__hubOadPendingOpen = true;
+    loadScript("assets/one-and-done-core.js", function () { loadScript("assets/one-and-done.js"); });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!loaded && t && t.closest && t.closest("[data-oad-tab]")) {
+      e.preventDefault();
+      load();
+    }
+  }, true);
+  window.hubLoadOad = load;
 })();
 </script>
 </body>
