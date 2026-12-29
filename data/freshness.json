@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:30:27Z",
+  "generated_at": "2026-12-29T16:37:37Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -237,7 +237,7 @@
     "exchange_odds.csv": {
       "status": "ok",
       "rows": 107,
-      "bytes": 17177,
+      "bytes": 17162,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
       "event": "Masters Tournament",
@@ -278,7 +278,7 @@
       "bytes": 13440918,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
-      "source_updated_at": "2026-12-29T12:01:10Z",
+      "source_updated_at": "2026-12-29T16:32:13Z",
       "source_column": "updated_at",
       "latest_date": "2026-11-22",
       "latest_date_column": "event_completed",
@@ -305,7 +305,7 @@
     "one_and_done.json": {
       "status": "ok",
       "rows": 4,
-      "bytes": 245074,
+      "bytes": 245045,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
       "notes": []
@@ -835,7 +835,7 @@
     "pre_tournament_preview.csv": {
       "status": "ok",
       "rows": 112,
-      "bytes": 49974,
+      "bytes": 49863,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
       "latest_date": "2027-11-07",
@@ -976,7 +976,7 @@
       "bytes": 4895,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
-      "source_updated_at": "2026-12-29T12:01:07Z",
+      "source_updated_at": "2026-12-29T16:32:10Z",
       "source_column": "updated_at",
       "latest_date": "2026-12-03",
       "latest_date_column": "date_start",
@@ -1021,7 +1021,7 @@
     "upcoming_event_previews_euro.json": {
       "status": "ok",
       "rows": 8,
-      "bytes": 505295,
+      "bytes": 506430,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
       "notes": []
@@ -1029,7 +1029,7 @@
     "upcoming_event_previews_kft.json": {
       "status": "ok",
       "rows": 8,
-      "bytes": 492813,
+      "bytes": 493270,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
       "notes": []
@@ -1049,10 +1049,10 @@
     "weather.csv": {
       "status": "ok",
       "rows": 170,
-      "bytes": 10193,
+      "bytes": 10224,
       "git_commit": "15f5626",
       "git_updated_at": "2026-12-29T15:03:13Z",
-      "source_updated_at": "2026-12-29T10:48:19Z",
+      "source_updated_at": "2026-12-29T16:37:20Z",
       "source_column": "Updated (sheet preamble)",
       "notes": []
     }
