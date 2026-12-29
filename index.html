@@ -36193,5 +36193,30 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
 })();
 
 </script>
+
+<!-- Hub extras: Pick'em Slip Builder, DFS Leverage & Waves, Creator Export (lazy-loaded on first Betting / DFS / Preview open) -->
+<script id="hub-extras-loader">
+(function () {
+  var loaded = false;
+  function loadScript(src, cb) {
+    var s = document.createElement("script");
+    s.src = src; s.async = false;
+    s.onload = cb || null;
+    document.body.appendChild(s);
+  }
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    loadScript("assets/hub-extras-core.js", function () { loadScript("assets/hub-extras.js"); });
+  }
+  function wants(t) {
+    if (!t || !t.closest) return false;
+    return !!t.closest('[data-main-tab="1"], [data-main-tab="2"], #hub-bottom-nav button[data-tab="1"], #hub-bottom-nav button[data-tab="2"], #hub-bottom-nav [data-preview-tab], .bet-sub-nav, .dfs-sub-nav, #mobile-betting-sub, #mobile-dfs-sub, [data-preview-tab], [onclick*="switchMainTab(1)"], [onclick*="switchMainTab(2)"], [onclick*="switchBettingSubTab"], [onclick*="switchDfsSubTab"]');
+  }
+  document.addEventListener("click", function (e) { if (!loaded && wants(e.target)) load(); }, true);
+  document.addEventListener("change", function (e) { if (!loaded && e.target && (e.target.id === "mobile-betting-sub" || e.target.id === "mobile-dfs-sub")) load(); }, true);
+  window.hubLoadExtras = load;
+})();
+</script>
 </body>
 </html>

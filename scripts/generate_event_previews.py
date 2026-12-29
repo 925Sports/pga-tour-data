@@ -2115,7 +2115,9 @@ def build_other_tour(data_dir: Path, tour: str, today: date, max_events: int, to
                 "course_history": hists[k],
                 "recent_form": recent.get(k) or {"starts": 0},
             }
-            g.update(b["sg"])
+            # Two decimals matches the preview's SG display and keeps the lazy-loaded
+            # tour file under the 500 KB payload budget.
+            g.update({sk: (round(sv, 2) if isinstance(sv, float) else sv) for sk, sv in b["sg"].items()})
             if k in field_meta:
                 g.update(field_meta[k])
             golfers.append(g)
