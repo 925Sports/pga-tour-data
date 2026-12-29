@@ -182,6 +182,8 @@
       ".fs-field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#4a6363}",
       ".fs-field input,.fs-field select{border:1px solid rgba(23,77,77,.22);border-radius:8px;padding:6px 8px;font-size:13px;background:#fff;color:#142828;width:100%;box-sizing:border-box}",
       ".fs-warn{background:#fbf2dc;border:1px solid rgba(197,160,89,.55);color:#7a5312;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:12px}",
+      ".fs-modal-hd{background:linear-gradient(135deg,#123f3f,#174D4D);color:#FDFBF7;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #C5A059}",
+      ".fs-modal-bd{padding:16px 20px;overflow-y:auto}",
       "@media (max-width: 640px){.fs-form-grid{grid-template-columns:1fr}.fs-lineup-grid{grid-template-columns:1fr}}"
     ].join("\n");
     document.head.appendChild(st);
@@ -656,12 +658,12 @@
     return (
       '<div class="oad-modal-bg" data-fs-close-modal="1">' +
         '<div class="oad-modal" onclick="event.stopPropagation()">' +
-          '<div class="oad-modal-hd">' +
+          '<div class="fs-modal-hd">' +
             '<div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#DFC487">Golfer Fantasy Profile</div>' +
             '<div style="font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600">' + esc(g.name) + ' <span style="font-size:13px;font-weight:400;color:#cfe2e1">#' + g.rank + " · SG " + (g.sg >= 0 ? "+" : "") + g.sg.toFixed(2) + "</span></div></div>" +
             '<button type="button" class="oad-btn small" data-fs-close-modal="1" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">Close</button>' +
           "</div>" +
-          '<div class="oad-modal-bd">' +
+          '<div class="fs-modal-bd">' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">' +
               (row ? '<span class="fs-tag ' + tagCls(row.tag) + '">This Week: ' + esc(row.tag) + "</span>" : "") +
               '<span class="oad-chip">Birdies/Rd: <b>' + rp[1].toFixed(2) + "</b></span>" +
