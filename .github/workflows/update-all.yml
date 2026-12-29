@@ -70,8 +70,10 @@ jobs:
       - name: Cheat sheet and course history
         run: python scripts/generate_cheat_sheet.py --scope both
 
-      - name: One and Done season planner
-        run: python scripts/generate_one_and_done.py
+      - name: One and Done and Season-Long Fantasy planners
+        run: |
+          python scripts/generate_one_and_done.py
+          python scripts/generate_fantasy_season.py
 
       - name: Freshness manifest
         run: python scripts/update_freshness.py
