@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-30T15:51:33Z",
+ "updated_at": "2026-12-30T21:54:26Z",
  "summary": {
-  "golfers_with_news": 75,
-  "items": 189,
+  "golfers_with_news": 78,
+  "items": 197,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 169,
+  "recent_items_matched": 167,
   "feed_items_seen": 245
  },
  "players": {
@@ -164,6 +164,12 @@
     {
      "date": "2026-12-30",
      "category": "news",
+     "headline": "Brooks Koepka & Wife Jena Sims Share Personal Family News",
+     "summary": "Brooks Koepka has built an impressive career in professional golf, winning five major championships and spending 47 weeks as the world’s No. 1-ranked player. The Florida native has also experienced major changes outside competition, including his departure from LIV Golf and return to the PGA Tour in 2026.…"
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
      "headline": "Brooks Koepka Hints at Major Change Ahead of PGA Tour Season",
      "summary": "Brooks Koepka's TGL debut offered an intriguing glimpse into his preparations for the upcoming PGA Tour campaign."
     },
@@ -244,12 +250,6 @@
      "category": "news",
      "headline": "Rory McIlroy Makes Surprising Brooks Koepka Admission After TGL Loss",
      "summary": "Rory McIlroy revealed what he already knew about Brooks Koepka months before the five-time major champion left LIV Golf."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
-     "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
     }
    ]
   },
@@ -258,6 +258,30 @@
    "status": "Recent Note",
    "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Jon Rahm Potentially Faces Punishment As Tour Plans Two-Tier System",
+     "summary": "Jon Rahm and Bryson DeChambeau could face a demotion to a second-tier league upon their return to the PGA Tour, according to new reports."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Bryson DeChambeau Freed By New Jersey Court, Keeps Crushers Ownership",
+     "summary": "Bryson DeChambeau settles with LIV Golf, keeping his Crushers brand. Read how this move clears his path to the DP World Tour and what it means for his future."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Scheffler Trails Rahm And DeChambeau In Earnings Per Start On LIV",
+     "summary": "Scottie Scheffler leads PGA Tour earnings, but Bryson DeChambeau and Jon Rahm earned far more per start on LIV. See the numbers and what it means for golf."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "DeChambeau Targets Woods And McIlroy For Break 50 YouTube Series",
+     "summary": "Bryson DeChambeau names Tiger Woods and Rory McIlroy as dream guests for his Break 50 series, despite past tensions and LIV Golf fallout."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -323,30 +347,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau expected to subordinate $15 million LIV golf bankruptcy claim, opting to leave more in the payout pool for vendors",
      "summary": "Two-time U.S. Open champion Bryson DeChambeau plans to walk away from pursuing roughly $15 million in LIV Golf bankruptcy claims to boost payouts for smaller creditors."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Is Bryson DeChambeau Reinventing the Long Drive Contest?",
-     "summary": "Bryson DeChambeau may have found a new way to sell one of golf’s most explosive skills: giving viewers a reason to care about how far golfers can hit a golf ball.His latest YouTube video is a long-drive contest that goes beyond the typical way golf covers this unique part of the sport. There’s always been […]"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Bryson DeChambeau confirms first start of 2027, joining star-studded field in Dubai",
-     "summary": "Bryson DeChambeau has officially entered the field for his first event of 2027."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Bryson DeChambeau Confirms First Tournament of 2027 After LIV Golf Collapse",
-     "summary": "Bryson DeChambeau has confirmed his first tournament of 2027, with the American set to return to the Hero Dubai Desert Classic from January 21-24. The two-time US Open champion will compete at Emirates Golf Club for the first time since 2020 after taking up DP World Tour membership for the 2027 season. DeChambeau…"
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "The rankings which paint a slightly more concerning picture for Luke Donald ahead of the 2027 Ryder Cup",
-     "summary": "Europe will be heavy favourites going into the 2027 Ryder Cup at Adare Manor, with Team USA seeking their first win across the Atlantic in more than three decades. Bryson DeChambeau had only just been born the last time the American team returned across the pond with the Samuel Ryder Trophy."
     }
    ]
   },
@@ -630,6 +630,25 @@
     }
    ]
   },
+  "hidekimatsuyama": {
+   "name": "Hideki Matsuyama",
+   "status": "Recent Note",
+   "latest_date": "2026-12-30",
+   "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Hideki Matsuyama Wins No Trophies Despite Perfect 2026 Season",
+     "summary": "Hideki Matsuyama played every round in 2026 but won nothing. He explains the gap between consistency and victory in a candid Tokyo press conference."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Hideki Matsuyama’s Winless 2026: A Pro’s Honest Take On The Cut Line",
+     "summary": "Hideki Matsuyama missed no cuts in 2026 but won no trophies. The Japanese star opens up on the frustration of steady play without a title."
+    }
+   ]
+  },
   "ianpoulter": {
    "name": "Ian Poulter",
    "status": "Recent Note",
@@ -825,6 +844,18 @@
    "status": "WD",
    "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Jon Rahm Potentially Faces Punishment As Tour Plans Two-Tier System",
+     "summary": "Jon Rahm and Bryson DeChambeau could face a demotion to a second-tier league upon their return to the PGA Tour, according to new reports."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Scheffler Trails Rahm And DeChambeau In Earnings Per Start On LIV",
+     "summary": "Scottie Scheffler leads PGA Tour earnings, but Bryson DeChambeau and Jon Rahm earned far more per start on LIV. See the numbers and what it means for golf."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -1056,6 +1087,19 @@
     }
    ]
   },
+  "michaelkim": {
+   "name": "Michael Kim",
+   "status": "Recent Note",
+   "latest_date": "2026-12-30",
+   "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "PGA Tour player ranks every golf course on Tour — and he doesn't hold back",
+     "summary": "PGA Tour pro Michael Kim is sharing his honest rankings of every course on the schedule on social media."
+    }
+   ]
+  },
   "michaelthorbjornsen": {
    "name": "Michael Thorbjornsen",
    "status": "Clear",
@@ -1225,6 +1269,18 @@
     {
      "date": "2026-12-30",
      "category": "news",
+     "headline": "2026 was the year Rory McIlroy entered rarefied air",
+     "summary": "Rory McIlroy won the 2026 Masters to make it back-to-back victories at Augusta National."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "DeChambeau Targets Woods And McIlroy For Break 50 YouTube Series",
+     "summary": "Bryson DeChambeau names Tiger Woods and Rory McIlroy as dream guests for his Break 50 series, despite past tensions and LIV Golf fallout."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
      "headline": "Bryson DeChambeau Puts Bitter Rivalry Aside as He Names Rory McIlroy as Dream Guest for Break 50",
      "summary": "It was 2016, and the PGA Tour stars we know today were still the new kids on the block. One of them was Bryson DeChambeau."
     },
@@ -1299,18 +1355,6 @@
      "category": "news",
      "headline": "misidentifies random TGL fan as Tiger Woods’ son",
      "summary": "The TGL teed off its third season on Sunday with a star-studded doubleheader featuring Tiger Woods, Rory McIlroy, Brooks Koepka, and more. The massive simulator indoor golf league played its first two matches of the season at the SoFi Center in Florida, with on broadcasting duty. One particular miscue from reminded…"
-    },
-    {
-     "date": "2026-12-28",
-     "category": "equipment",
-     "headline": "Rory McIlroy And Scottie Scheffler Lead 2026 Golf Gear Trends",
-     "summary": "GolfWRX reveals the top 10 most-read equipment lists of 2026, featuring Rory McIlroy's new driver and Scottie Scheffler's winning bag."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Rory McIlroy Backs Potential Move for Tiger Woods’ Tournament",
-     "summary": "The PGA Tour is preparing for a major schedule overhaul in 2028, introducing a new Championship Series. The changes could reshape several established tournaments and their traditional venues.One of the biggest questions concerns the Genesis Invitational and its long-standing home at Riviera Country Club in Los…"
     }
    ]
   },
@@ -1330,8 +1374,20 @@
   "scottiescheffler": {
    "name": "Scottie Scheffler",
    "status": "Recent Note",
-   "latest_date": "2026-12-29",
+   "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "The unwanted 11-year streak Si-woo Kim must end if he is going to become a major champion",
+     "summary": "Si-woo Kim looks to have virtually all of the tools to win a major championship, with only Scottie Scheffler registering more top-10 finishes on the PGA Tour in 2026. Kim finished second three times this past season, while he was also the International Team’s best player over the first three days at the Presidents Cup."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Scheffler Trails Rahm And DeChambeau In Earnings Per Start On LIV",
+     "summary": "Scottie Scheffler leads PGA Tour earnings, but Bryson DeChambeau and Jon Rahm earned far more per start on LIV. See the numbers and what it means for golf."
+    },
     {
      "date": "2026-12-29",
      "category": "news",
@@ -1391,6 +1447,19 @@
      "category": "news",
      "headline": "Scottie Scheffler, Cameron Young and Wyndham Clark headline PGA Tour Player of the Year award nominees",
      "summary": "Scheffler can join Tiger Woods as the only player to win the award in five straight seasons"
+    }
+   ]
+  },
+  "siwookim": {
+   "name": "Si Woo Kim",
+   "status": "Recent Note",
+   "latest_date": "2026-12-30",
+   "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "The unwanted 11-year streak Si-woo Kim must end if he is going to become a major champion",
+     "summary": "Si-woo Kim looks to have virtually all of the tools to win a major championship, with only Scottie Scheffler registering more top-10 finishes on the PGA Tour in 2026. Kim finished second three times this past season, while he was also the International Team’s best player over the first three days at the Presidents Cup."
     }
    ]
   },
@@ -1460,6 +1529,36 @@
     {
      "date": "2026-12-30",
      "category": "news",
+     "headline": "Tiger Woods in 2027: What to expect as the 15-time major champion plans to play more in latest comeback",
+     "summary": "Woods has looked better in recent months in completing four full rounds, but with memorable majors ahead, can he put it all together again?"
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Tiger Woods: Biography, timeline and highlights from legendary career",
+     "summary": "Tiger Woods turned 50 on Tuesday, Dec. 30, and the life of one of the greatest golfers of all-time is officially over the hill."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "“Can’t See How He Can Overcome Scottie or Rory”: Tiger Woods’ 2027 Comeback Hopes Face Harsh Reality Check From DP World Tour Winner",
+     "summary": "The majors are still the goal. Tiger Woods turns 51 today, 30 years after turning pro, and an eventful 2026 did not slow him down."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "DeChambeau Targets Woods And McIlroy For Break 50 YouTube Series",
+     "summary": "Bryson DeChambeau names Tiger Woods and Rory McIlroy as dream guests for his Break 50 series, despite past tensions and LIV Golf fallout."
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Tiger Woods turns 51: Ranking all 15 of his major championship victories, from worst to best",
+     "summary": "Tiger Woods has won 15 major championships, second to only Jack Nicklaus all-time. But which wins are the best of his career?"
+    },
+    {
+     "date": "2026-12-30",
+     "category": "news",
      "headline": "Tiger Woods 51st birthday: What can legendary player achieve next in 2027?",
      "summary": "Tiger Woods celebrates his 51st birthday on Wednesday. Here's a timeline of events that made up his last year and a look forward to 2027 as he continues to ramp up toward a competitive playing schedule."
     },
@@ -1516,36 +1615,6 @@
      "category": "news",
      "headline": "Tiger Woods' rollercoaster year ended with a hint of hope",
      "summary": "Tiger Woods' turbulent 2026 ended with his first tournament start in more than two years and something to chase in 2027."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Makes His Feelings Clear on New Women’s Golf League",
-     "summary": "While much of the attention surrounding Woods has focused on his own return to competitive golf, the 15-time major champion had plenty to say about another league."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Admits He Cannot Log Practice Hours Like Before",
-     "summary": "Tiger Woods faces a stark reality about his body and practice limits. The 15-time major champion says his back won't allow the old grind."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Hints At 2027 Return While Riviera Future Looms",
-     "summary": "Tiger Woods confirms a 2027 schedule and discusses the Genesis Invitational's potential move, while analysts weigh his path to the Championship Series."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Targets Major Return For 2027 PGA Tour Season",
-     "summary": "Tiger Woods outlines his 2027 plan to play all four majors, citing his return to the Hero World Challenge and TGL season opener as key steps."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "injury",
-     "headline": "Tiger Woods Admits He Can’t Log Practice Hours Like Before",
-     "summary": "Tiger Woods reveals the toll of seven back surgeries on his practice routine and shares his uncertainty about the Genesis Invitational's future at Riviera."
     }
    ]
   },
@@ -1678,14 +1747,6 @@
    "category": "injury",
    "headline": "As Tiger Woods begins latest comeback, here's how golf's brightest star performed in prior attempts",
    "summary": "Woods has made more than a dozen returns to golf -- all from injuries and personal issues -- many leading to mixed results"
-  },
-  {
-   "player": "Tiger Woods",
-   "key": "tigerwoods",
-   "date": "2026-12-29",
-   "category": "injury",
-   "headline": "Tiger Woods Admits He Can’t Log Practice Hours Like Before",
-   "summary": "Tiger Woods reveals the toll of seven back surgeries on his practice routine and shares his uncertainty about the Genesis Invitational's future at Riviera."
   },
   {
    "player": "Jon Rahm",
