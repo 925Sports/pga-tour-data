@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:34:44Z",
+  "generated_at": "2026-12-30T15:42:36Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -286,7 +286,7 @@
       "bytes": 13440918,
       "git_commit": "056bac6",
       "git_updated_at": "2026-12-30T15:24:44Z",
-      "source_updated_at": "2026-12-30T11:34:25Z",
+      "source_updated_at": "2026-12-30T15:37:04Z",
       "source_column": "updated_at",
       "latest_date": "2026-11-22",
       "latest_date_column": "event_completed",
@@ -843,7 +843,7 @@
     "pre_tournament_preview.csv": {
       "status": "ok",
       "rows": 112,
-      "bytes": 49974,
+      "bytes": 49863,
       "git_commit": "056bac6",
       "git_updated_at": "2026-12-30T15:24:44Z",
       "latest_date": "2027-11-07",
@@ -984,7 +984,7 @@
       "bytes": 4895,
       "git_commit": "056bac6",
       "git_updated_at": "2026-12-30T15:24:44Z",
-      "source_updated_at": "2026-12-30T11:34:20Z",
+      "source_updated_at": "2026-12-30T15:37:00Z",
       "source_column": "updated_at",
       "latest_date": "2026-12-03",
       "latest_date_column": "date_start",
@@ -1057,10 +1057,10 @@
     "weather.csv": {
       "status": "ok",
       "rows": 170,
-      "bytes": 10328,
+      "bytes": 10329,
       "git_commit": "056bac6",
       "git_updated_at": "2026-12-30T15:24:44Z",
-      "source_updated_at": "2026-12-30T14:21:49Z",
+      "source_updated_at": "2026-12-30T15:42:12Z",
       "source_column": "Updated (sheet preamble)",
       "notes": []
     }
