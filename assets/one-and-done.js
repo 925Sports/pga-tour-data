@@ -33,6 +33,7 @@
     usedKeys: {}, // { golferKey: { name, eventNote, ts } }
     majorsDouble: false,
     format: "earnings", // "earnings" | "points"
+    strategy: "ev", // "ev" | "safer" | "upside"
     includePlayoffs: true,
     includeOppositeTeam: false,
   };
@@ -46,6 +47,7 @@
         if (parsed.usedKeys && typeof parsed.usedKeys === "object") state.usedKeys = parsed.usedKeys;
         if (typeof parsed.majorsDouble === "boolean") state.majorsDouble = parsed.majorsDouble;
         if (parsed.format === "points" || parsed.format === "earnings") state.format = parsed.format;
+        if (parsed.strategy === "ev" || parsed.strategy === "safer" || parsed.strategy === "upside") state.strategy = parsed.strategy;
         if (typeof parsed.includePlayoffs === "boolean") state.includePlayoffs = parsed.includePlayoffs;
         if (typeof parsed.includeOppositeTeam === "boolean") state.includeOppositeTeam = parsed.includeOppositeTeam;
       }
@@ -60,6 +62,8 @@
           usedKeys: state.usedKeys,
           majorsDouble: state.majorsDouble,
           format: state.format,
+      strategy: state.strategy,
+          strategy: state.strategy,
           includePlayoffs: state.includePlayoffs,
           includeOppositeTeam: state.includeOppositeTeam,
         })
@@ -313,6 +317,18 @@
   function tagClass(tag) {
     return tag === "Use Now" ? "use" : tag === "Consider" ? "consider" : "save";
   }
+  function varCls(lbl) {
+    return lbl === "Low" ? "low" : lbl === "High" ? "high" : "med";
+  }
+  function fmtCadence(wksOff, streak) {
+    var w = Math.max(0, Math.round(Number(wksOff) || 0));
+    var s = Math.max(1, Math.round(Number(streak) || 1));
+    if (s >= 2 && w <= 2) return s + (s === 2 ? "nd" : s === 3 ? "rd" : "th") + " straight";
+    return w + "w off · #" + s;
+  }
+  function stratLabel(s) {
+    return s === "safer" ? "Safer (Floor-Weighted)" : s === "upside" ? "Upside (Ceiling-Weighted)" : "Expected Value";
+  }
 
   function renderHero() {
     var p = state.plan;
@@ -377,12 +393,14 @@
       spotHtml =
         '<div class="oad-spotlight">' +
           '<div>' +
-            '<div class="oad-kicker" style="color:#8b6b28;margin-bottom:2px">★ Optimal Season-Path Pick for ' + esc(p.currentEvent.short_name) + "</div>" +
+            '<div class="oad-kicker" style="color:#8b6b28;margin-bottom:2px">★ Optimal Season-Path Pick for ' + esc(p.currentEvent.short_name) + (state.strategy !== "ev" ? " · " + esc(stratLabel(state.strategy)) : "") + "</div>" +
             '<button type="button" class="oad-spot-name" data-oad-drill="' + optStep.golfer_idx + '">' + esc(optStep.golfer.name) + "</button>" +
             '<div class="oad-spot-meta">' +
               '<span>Play Prob: <b>' + Math.round(optStep.play_prob * 100) + "%</b></span>" +
               '<span>Exp ' + (fmt === "points" ? "Pts" : "Earnings") + ': <b>' + C.fmtVal(optStep.val, fmt) + "</b></span>" +
               '<span>Win: <b>' + C.fmtPct(optRow.win_pct, 1) + "</b> · Top 10: <b>" + C.fmtPct(optRow.t10_pct, 1) + "</b></span>" +
+              '<span>10th–90th: <b>' + C.fmtCompactVal(optRow.floor_val, fmt) + " – " + C.fmtCompactVal(optRow.ceil_val, fmt) + "</b></span>" +
+              '<span class="oad-var ' + varCls(optRow.var_label) + '" title="' + esc(optRow.var_tip) + '">' + esc(optRow.var_label) + " Var · " + esc(fmtCadence(optRow.wks_off, optRow.streak)) + "</span>" +
               '<span>' + esc(optRow.hist || "925 Rank #" + optStep.golfer.rank) + "</span>" +
             "</div>" +
           "</div>" +
@@ -415,7 +433,8 @@
           '<td class="num"><b>' + C.fmtPct(r.win_pct, 1) + "</b></td>" +
           '<td class="num">' + C.fmtPct(r.t10_pct, 1) + "</td>" +
           '<td class="num">' + C.fmtPct(r.cut_pct, 0) + "</td>" +
-          '<td class="num"><b>' + C.fmtVal(r.val, fmt) + "</b></td>" +
+          '<td class="num"><b>' + C.fmtVal(r.val, fmt) + '</b><div class="oad-subtxt" title="10th to 90th percentile outcome range">' + C.fmtCompactVal(r.floor_val, fmt) + "–" + C.fmtCompactVal(r.ceil_val, fmt) + "</div></td>" +
+          '<td><span class="oad-var ' + varCls(r.var_label) + '" title="' + esc(r.var_tip) + '">' + esc(r.var_label) + '</span><div class="oad-subtxt">' + esc(fmtCadence(r.wks_off, r.streak)) + "</div></td>" +
           '<td><span class="oad-tag ' + tagClass(r.tag) + '">' + esc(r.tag) + '</span><div class="oad-subtxt">Ratio ' + (r.ratio >= 9.9 ? "Max" : r.ratio.toFixed(2) + "×") + "</div></td>" +
           '<td class="num">' +
             '<b>' + C.fmtPct(r.better_prob, 0) + '</b> better spot' +
@@ -443,6 +462,11 @@
             '<option value="all"' + (state.fieldFilter === "all" ? " selected" : "") + '>All 150 Golfers</option>' +
           "</select>" +
           '<label class="oad-pill-toggle ' + (state.hideUsed ? "on" : "") + '" style="margin:0"><input type="checkbox" id="oad-hide-used" ' + (state.hideUsed ? "checked" : "") + ' style="accent-color:#237374"> Hide Used</label>' +
+          '<div class="oad-strat-group" role="group" aria-label="Projection strategy">' +
+            '<button type="button" class="oad-strat-btn ' + (state.strategy === "ev" ? "active" : "") + '" data-oad-strategy="ev" title="Rank & optimize by Expected Value (default)">Expected Value</button>' +
+            '<button type="button" class="oad-strat-btn ' + (state.strategy === "safer" ? "active" : "") + '" data-oad-strategy="safer" title="Penalize high variance & weight 10th-percentile floor">Safer</button>' +
+            '<button type="button" class="oad-strat-btn ' + (state.strategy === "upside" ? "active" : "") + '" data-oad-strategy="upside" title="Weight 90th-percentile ceiling for chasing in standings">Upside</button>' +
+          "</div>" +
         "</div>" +
         '<div class="oad-subtxt" style="font-size:12px">Showing <b>' + rows.length + "</b> golfers · Click any golfer for full season schedule</div>" +
       "</div>" +
@@ -453,13 +477,14 @@
         thHtml("win_pct", "Win %", true, "925 Model win probability") +
         thHtml("t10_pct", "Top 10", true, "925 Model Top-10 probability") +
         thHtml("cut_pct", "Cut %", true, "925 Model make-cut probability") +
-        thHtml("val", fmt === "points" ? "Exp Pts" : "Exp Earnings", true, "Finish-position probability distribution × event purse/points") +
+        thHtml("val", fmt === "points" ? "Exp Pts / Range" : "Exp Earnings / Range", true, "Expected value with 10th–90th percentile floor–ceiling below") +
+        thHtml("var_mult", "Variance", false, "Outcome volatility from weeks off, consecutive-start rhythm, and golfer round SD (hover badge for details)") +
         thHtml("ratio", "Use vs Save", false, "This week EV divided by best play-weighted future EV") +
         thHtml("better_prob", "Reuse Later", true, "Probability a meaningfully better future spot appears + % of season value ahead") +
         '<th>Best Future Spots</th>' +
         '<th class="num">Action</th>' +
       "</tr></thead><tbody>" +
-        (bodyRows || '<tr><td colspan="11" class="oad-msg">No golfers match the current filters.</td></tr>') +
+        (bodyRows || '<tr><td colspan="12" class="oad-msg">No golfers match the current filters.</td></tr>') +
       "</tbody></table></div></div>"
     );
   }
@@ -578,6 +603,12 @@
       var wVal = p * val;
       var wPct = ((g.w && g.w[ei]) || 0) / 100;
       var t10Pct = ((g.t10 && g.t10[ei]) || 0) / 10;
+      var vmEv = C.cellVarMult(g, ei);
+      var vLblEv = C.varLabel(vmEv);
+      var wkEv = (g.wk && g.wk[ei] != null) ? g.wk[ei] : 0;
+      var stEv = (g.st && g.st[ei] != null) ? g.st[ei] : 1;
+      var flEv = C.cellFloor(g, ei, ev, state.plan.opts);
+      var ceEv = C.cellCeil(g, ei, ev, state.plan.opts);
       var isOpt = ei === optEvIdx;
       var isTop = !!topSet[ei];
       var cls = isOpt ? "oad-row-opt" : ev.is_major ? "oad-row-major" : "";
@@ -593,7 +624,8 @@
           '<td class="num"><span class="oad-bar"><span class="oad-bar-fill" style="width:' + Math.round(p * 100) + '%"></span></span>' + Math.round(p * 100) + "%</td>" +
           '<td class="num">' + C.fmtPct(wPct, 1) + "</td>" +
           '<td class="num">' + C.fmtPct(t10Pct, 1) + "</td>" +
-          '<td class="num">' + C.fmtVal(val, fmt) + "</td>" +
+          '<td><span class="oad-var ' + varCls(vLblEv) + '" title="' + vmEv.toFixed(2) + 'x SD · ' + esc(fmtCadence(wkEv, stEv)) + '">' + esc(vLblEv) + '</span><div class="oad-subtxt">' + esc(fmtCadence(wkEv, stEv)) + "</div></td>" +
+          '<td class="num">' + C.fmtVal(val, fmt) + '<div class="oad-subtxt">' + C.fmtCompactVal(flEv, fmt) + "–" + C.fmtCompactVal(ceEv, fmt) + "</div></td>" +
           '<td class="num"><b>' + C.fmtVal(wVal, fmt) + "</b></td>" +
         "</tr>"
       );
@@ -622,9 +654,13 @@
               '<span class="oad-chip">Better Future Spot Prob: <b>' + C.fmtPct(row.better_prob, 0) + "</b></span>" +
               '<span class="oad-chip">Future Value Share: <b>' + C.fmtPct(row.future_share, 0) + "</b></span>" +
               '<span class="oad-chip">High-Value Spots Ahead: <b>' + row.future_spots_n + "</b></span>" +
+              '<span class="oad-var ' + varCls(row.var_label) + '" title="' + esc(row.var_tip) + '">' + esc(row.var_label) + " Variance (" + row.var_mult.toFixed(2) + "× SD)</span>" +
+              '<span class="oad-chip">Last Start: <b>' + (g.last_start ? esc(fmtDateShort(g.last_start)) + (g.last_event ? " · " + esc(g.last_event) : "") : "Off-season") + "</b></span>" +
+              '<span class="oad-chip">10th–90th: <b>' + C.fmtCompactVal(row.floor_val, fmt) + " – " + C.fmtCompactVal(row.ceil_val, fmt) + "</b></span>" +
+              (g.vol_sd ? '<span class="oad-chip">Round SG SD: <b>' + Number(g.vol_sd).toFixed(2) + "</b></span>" : "") +
             "</div>" +
             '<div class="oad-card"><div class="oad-table-wrap"><table class="oad-table" style="min-width:680px"><thead><tr>' +
-              '<th>Date</th><th>Tournament</th><th>Tier</th><th class="num">Purse</th><th class="num">Play %</th><th class="num">Win %</th><th class="num">Top 10</th><th class="num">Cond. ' + (fmt === "points" ? "Pts" : "EV") + '</th><th class="num">Weighted ' + (fmt === "points" ? "Pts" : "EV") + "</th>" +
+              '<th>Date</th><th>Tournament</th><th>Tier</th><th class="num">Purse</th><th class="num">Play %</th><th class="num">Win %</th><th class="num">Top 10</th><th>Variance</th><th class="num">Cond. ' + (fmt === "points" ? "Pts" : "EV") + ' / Range</th><th class="num">Weighted ' + (fmt === "points" ? "Pts" : "EV") + "</th>" +
             "</tr></thead><tbody>" + schedRows + "</tbody></table></div></div>" +
           "</div>" +
         "</div>" +

@@ -38,6 +38,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import generate_event_previews as gep  # noqa: E402
+import variance_model as vm  # noqa: E402
 
 BEST_BALL_RAW_URL = (
     "https://raw.githubusercontent.com/925Sports/pga-best-ball/main/data/projections.json"
@@ -349,26 +350,35 @@ def expected_points(
     )
 
 
-def calibrate_event_probs(
+def calibrate_event_probs_and_thresholds(
     mus: list[float],
     play_probs: list[float],
     field_size: int,
     cut_size: int,
     no_cut: bool,
-) -> list[tuple[float, float, float, float, float]]:
-    """Calibrate (win, top5, top10, top20, make_cut) probabilities across the field.
+    var_mults: list[float] | None = None,
+) -> tuple[list[tuple[float, float, float, float, float]], dict[str, float]]:
+    """Calibrate (win, top5, top10, top20, make_cut) probabilities with golfer-specific SDs.
 
     Uses Gaussian threshold bisection so that play-probability-weighted sums match
     target finish counts (1, 5, 10, 20, cut_size) while preserving strict monotonicity:
     win <= top5 <= top10 <= top20 <= make_cut <= 1.0.
+    Higher variance_mult widens a golfer's outcome distribution (fatter tails, lower make-cut
+    certainty for favorites, higher longshot upside).
     """
     n = len(mus)
+    sigma_win = 1.65  # 4-round + field-max variance
+    sigma_4rd = 1.42  # 4-round SG/rd std (~5.7 strokes / 4)
+    sigma_2rd = 1.95  # 2-round cut SG/rd std (~3.9 strokes / 2)
     if n == 0:
-        return []
+        return [], {
+            "t_win": 0.0, "t_5": 0.0, "t_10": 0.0, "t_20": 0.0, "t_cut": -99.0,
+            "sigma_win": sigma_win, "sigma_4rd": sigma_4rd, "sigma_2rd": sigma_2rd,
+        }
 
+    vms = [max(0.5, float(v)) for v in var_mults] if var_mults is not None else [1.0] * n
     modeled_field = sum(play_probs)
     tail_n = max(0.0, float(field_size) - modeled_field)
-    # Unmodeled tail golfers average below modeled pool
     sorted_mus = sorted(mus)
     tail_mu = (sorted_mus[max(0, int(0.15 * n))] - 0.35) if n else -0.5
 
@@ -376,7 +386,10 @@ def calibrate_event_probs(
         lo, hi = -8.0, 10.0
         for _ in range(28):
             mid = 0.5 * (lo + hi)
-            s = sum(p * norm_cdf((m - mid) / sigma) for m, p in zip(mus, play_probs))
+            s = sum(
+                p * norm_cdf((m - mid) / (sigma * v))
+                for m, p, v in zip(mus, play_probs, vms)
+            )
             if tail_n > 0:
                 s += tail_n * norm_cdf((tail_mu - mid) / sigma)
             if s > target:
@@ -385,10 +398,6 @@ def calibrate_event_probs(
                 hi = mid
         return 0.5 * (lo + hi)
 
-    sigma_win = 1.65  # 4-round + field-max variance
-    sigma_4rd = 1.42  # 4-round SG/rd std (~5.7 strokes / 4)
-    sigma_2rd = 1.95  # 2-round cut SG/rd std (~3.9 strokes / 2)
-
     t_win = solve_threshold(1.0, sigma_win)
     t_5 = solve_threshold(min(5.0, float(field_size)), sigma_4rd)
     t_10 = solve_threshold(min(10.0, float(field_size)), sigma_4rd)
@@ -396,12 +405,12 @@ def calibrate_event_probs(
     t_cut = solve_threshold(min(float(cut_size), float(field_size)), sigma_2rd) if not no_cut else -99.0
 
     out: list[tuple[float, float, float, float, float]] = []
-    for m in mus:
-        w = norm_cdf((m - t_win) / sigma_win)
-        t5 = max(w, norm_cdf((m - t_5) / sigma_4rd))
-        t10 = max(t5, norm_cdf((m - t_10) / sigma_4rd))
-        t20 = max(t10, norm_cdf((m - t_20) / sigma_4rd))
-        mc = 1.0 if no_cut else max(t20, norm_cdf((m - t_cut) / sigma_2rd))
+    for m, v in zip(mus, vms):
+        w = norm_cdf((m - t_win) / (sigma_win * v))
+        t5 = max(w, norm_cdf((m - t_5) / (sigma_4rd * v)))
+        t10 = max(t5, norm_cdf((m - t_10) / (sigma_4rd * v)))
+        t20 = max(t10, norm_cdf((m - t_20) / (sigma_4rd * v)))
+        mc = 1.0 if no_cut else max(t20, norm_cdf((m - t_cut) / (sigma_2rd * v)))
         out.append((
             min(0.99, max(0.0, w)),
             min(0.995, max(0.0, t5)),
@@ -409,7 +418,37 @@ def calibrate_event_probs(
             min(0.999, max(0.0, t20)),
             min(1.0, max(0.0, mc)),
         ))
-    return out
+    thresholds = {
+        "t_win": t_win,
+        "t_5": t_5,
+        "t_10": t_10,
+        "t_20": t_20,
+        "t_cut": t_cut,
+        "sigma_win": sigma_win,
+        "sigma_4rd": sigma_4rd,
+        "sigma_2rd": sigma_2rd,
+    }
+    return out, thresholds
+
+
+def calibrate_event_probs(
+    mus: list[float],
+    play_probs: list[float],
+    field_size: int,
+    cut_size: int,
+    no_cut: bool,
+    var_mults: list[float] | None = None,
+) -> list[tuple[float, float, float, float, float]]:
+    """Backwards-compatible wrapper returning calibrated finish probabilities."""
+    probs, _ = calibrate_event_probs_and_thresholds(
+        mus=mus,
+        play_probs=play_probs,
+        field_size=field_size,
+        cut_size=cut_size,
+        no_cut=no_cut,
+        var_mults=var_mults,
+    )
+    return probs
 
 
 def solve_linear_assignment_max(score_matrix: list[list[float]]) -> list[tuple[int, int]]:
@@ -779,10 +818,18 @@ def build_one_and_done(
     n_events = len(events)
     n_golfers = len(golfers)
 
+    # Load recent golfer activity & personal volatility from season logs
+    act_by_id, act_by_key = vm.load_golfer_recent_activity(data_dir, as_of=today)
+
     # Per-golfer matrices across all events
     p_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
+    base_mu_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
     ev_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
     pts_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
+    floor_ev_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
+    ceil_ev_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
+    floor_pts_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
+    ceil_pts_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
     win_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
     top5_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
     top10_mat: list[list[float]] = [[0.0] * n_events for _ in range(n_golfers)]
@@ -897,6 +944,7 @@ def build_one_and_done(
 
             mu = g["sg_total"] + fit_adj + hist_adj
             mus.append(mu)
+            base_mu_mat[gi][ei] = mu
 
             if ei == 0:
                 current_details[gi] = {
@@ -919,19 +967,34 @@ def build_one_and_done(
             else "Light"
         )
 
-        # Calibrate finish probabilities
+    # Project per-(golfer, event) variance multipliers from actual last start + projected schedule
+    var_proj = vm.project_schedule_variance(events, golfers, p_mat, act_by_id, act_by_key)
+    var_mult_mat = var_proj["var_mult_mat"]
+    mean_decay_mat = var_proj["mean_decay_mat"]
+    weeks_off_mat = var_proj["weeks_off_mat"]
+    streak_mat = var_proj["streak_mat"]
+    label_mat = var_proj["label_mat"]
+    tip_mat = var_proj["tip_mat"]
+    golfer_var_meta = var_proj["golfer_meta"]
+
+    # Pass 2: Calibrate finish probabilities with golfer-specific SDs & compute EV + Floor/Ceiling
+    for ei, ev in enumerate(events):
         no_cut = ev["cut_rule"].lower() == "no cut"
-        probs_list = calibrate_event_probs(
-            mus=mus,
+        p_probs = [p_mat[gi][ei] for gi in range(n_golfers)]
+        mus_adj = [base_mu_mat[gi][ei] + mean_decay_mat[gi][ei] for gi in range(n_golfers)]
+        vms_col = [var_mult_mat[gi][ei] for gi in range(n_golfers)]
+
+        probs_list, th = calibrate_event_probs_and_thresholds(
+            mus=mus_adj,
             play_probs=p_probs,
             field_size=ev["field_size"],
             cut_size=ev["cut_size"],
             no_cut=no_cut,
+            var_mults=vms_col,
         )
 
         for gi, g in enumerate(golfers):
             w, t5, t10, t20, mc = probs_list[gi]
-            # Override current event with live pre-tournament model probabilities if available
             if ei == 0 and g["key"] in pre_probs_by_key:
                 pr = pre_probs_by_key[g["key"]]
                 if pr.get("win") is not None:
@@ -953,8 +1016,39 @@ def build_one_and_done(
 
             ev_dollars = expected_earnings(w, t5, t10, t20, mc, ev["purse"], ev["cut_size"])
             ev_p = expected_points(w, t5, t10, t20, mc, ev["winner_pts"])
+            fl_usd, ce_usd = vm.earnings_percentiles(
+                mu=mus_adj[gi],
+                sigma_4rd=th["sigma_4rd"],
+                t_win=th["t_win"],
+                t_5=th["t_5"],
+                t_10=th["t_10"],
+                t_20=th["t_20"],
+                t_cut=th["t_cut"],
+                make_cut=mc,
+                purse=ev["purse"],
+                cut_size=ev["cut_size"],
+                no_cut=no_cut,
+                var_mult=vms_col[gi],
+            )
+            fl_p, ce_p = vm.points_percentiles(
+                mu=mus_adj[gi],
+                sigma_4rd=th["sigma_4rd"],
+                t_win=th["t_win"],
+                t_5=th["t_5"],
+                t_10=th["t_10"],
+                t_20=th["t_20"],
+                t_cut=th["t_cut"],
+                make_cut=mc,
+                winner_pts=ev["winner_pts"],
+                no_cut=no_cut,
+                var_mult=vms_col[gi],
+            )
             ev_mat[gi][ei] = ev_dollars
             pts_mat[gi][ei] = ev_p
+            floor_ev_mat[gi][ei] = fl_usd
+            ceil_ev_mat[gi][ei] = ce_usd
+            floor_pts_mat[gi][ei] = fl_p
+            ceil_pts_mat[gi][ei] = ce_p
 
     # Solve default optimal season path (regular + playoff non-opposite events weighted by play_prob * ev)
     score_matrix: list[list[float]] = []
@@ -1013,7 +1107,7 @@ def build_one_and_done(
                 "ev": int(round(e_val)),
                 "weighted_ev": int(round(w_val)),
             }
-            for w_val, ei, p, e_val in future_spots[:4]
+            for w_val, ei, p, e_val in future_spots[:3]
         ]
 
         ratio = (curr_ev / best_future_ev) if best_future_ev > 1.0 else 9.99
@@ -1029,6 +1123,7 @@ def build_one_and_done(
         better_spot_prob_pct = round(100.0 * (1.0 - prob_no_better), 1)
 
         cd = current_details[gi] if n_events > 0 else {}
+        gvm = golfer_var_meta[gi] if gi < len(golfer_var_meta) else {}
         golfer_records.append({
             "id": g["dg_id"],
             "key": g["key"],
@@ -1037,6 +1132,9 @@ def build_one_and_done(
             "owgr": g["owgr"],
             "sg": g["sg_total"],
             "tier": g["tier"],
+            "vol_sd": gvm.get("vol_sd", vm.TOUR_AVG_ROUND_SD),
+            "last_start": gvm.get("last_start"),
+            "last_event": gvm.get("last_event", ""),
             "opt_event": optimal_event_for_golfer.get(gi),
             "now": {
                 "p": round(p_mat[gi][0], 3) if n_events else 0.0,
@@ -1047,6 +1145,15 @@ def build_one_and_done(
                 "cut": round(cut_mat[gi][0] * 100.0, 1) if n_events else 0.0,
                 "ev": int(round(curr_ev)),
                 "pts": round(curr_pts, 1),
+                "fl": int(round(floor_ev_mat[gi][0])) if n_events else 0,
+                "ce": int(round(ceil_ev_mat[gi][0])) if n_events else 0,
+                "fl_pts": round(floor_pts_mat[gi][0], 1) if n_events else 0.0,
+                "ce_pts": round(ceil_pts_mat[gi][0], 1) if n_events else 0.0,
+                "vm": var_mult_mat[gi][0] if n_events else 1.0,
+                "v_lbl": label_mat[gi][0] if n_events else "Med",
+                "v_tip": tip_mat[gi][0] if n_events else "",
+                "wks_off": weeks_off_mat[gi][0] if n_events else 0.0,
+                "streak": streak_mat[gi][0] if n_events else 1,
                 "fit": cd.get("fit_score"),
                 "hist": cd.get("hist_note", ""),
                 "reason": cd.get("field_reason", ""),
@@ -1059,13 +1166,18 @@ def build_one_and_done(
                 "best_future": best_future_list,
             },
             # Compact arrays across all remaining events for live JS recomputation & drill-down
-            # p: play prob * 1000 (0-1000), ev: expected earnings in $100s, pts: expected pts * 10,
-            # w: win% * 100, t10: top10% * 10
+            # p: play prob * 1000, ev: $100s, fl/ce: $1000s, pts: pts * 10, w: win% * 100, t10: top10% * 10,
+            # vm: variance mult * 100, wk: projected weeks off (int), st: projected streak (int)
             "p": [int(round(p_mat[gi][ei] * 1000)) for ei in range(n_events)],
             "ev": [int(round(ev_mat[gi][ei] / 100.0)) for ei in range(n_events)],
+            "fl": [int(round(floor_ev_mat[gi][ei] / 1000.0)) for ei in range(n_events)],
+            "ce": [int(round(ceil_ev_mat[gi][ei] / 1000.0)) for ei in range(n_events)],
             "pts": [int(round(pts_mat[gi][ei] * 10.0)) for ei in range(n_events)],
             "w": [int(round(win_mat[gi][ei] * 10000)) for ei in range(n_events)],
             "t10": [int(round(top10_mat[gi][ei] * 1000)) for ei in range(n_events)],
+            "vm": [int(round(var_mult_mat[gi][ei] * 100)) for ei in range(n_events)],
+            "wk": [int(round(weeks_off_mat[gi][ei])) for ei in range(n_events)],
+            "st": [int(streak_mat[gi][ei]) for ei in range(n_events)],
         })
 
     # Clean internal keys from events
@@ -1111,6 +1223,7 @@ def build_one_and_done(
                 "top6_10_avg": PAYOUT_6_10_AVG,
                 "top11_20_avg": PAYOUT_11_20_AVG,
             },
+            "variance_model": vm.calibration_summary(),
         },
         "events": clean_events,
         "golfers": golfer_records,

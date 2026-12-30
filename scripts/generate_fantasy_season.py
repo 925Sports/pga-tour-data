@@ -37,6 +37,7 @@ OUTPUT_PATH = DATA_DIR / "fantasy_season.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_one_and_done as oad  # noqa: E402
+import variance_model as vm  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -541,14 +542,20 @@ def build_fantasy_season(
         ev["sc_mult"] = round(event_scoring_multiplier(ev), 3)
         ev["no_cut"] = ev["cut_rule"].lower() == "no cut"
 
+    # Load recent golfer activity & personal volatility from season logs
+    act_by_id, act_by_key = vm.load_golfer_recent_activity(data_dir, as_of=today)
+
     # Matrices
     p_mat = [[0.0] * n_events for _ in range(n_golfers)]
+    base_mu_mat = [[0.0] * n_events for _ in range(n_golfers)]
     w_mat = [[0.0] * n_events for _ in range(n_golfers)]
     t5_mat = [[0.0] * n_events for _ in range(n_golfers)]
     t10_mat = [[0.0] * n_events for _ in range(n_golfers)]
     t20_mat = [[0.0] * n_events for _ in range(n_golfers)]
     mc_mat = [[0.0] * n_events for _ in range(n_golfers)]
     fpts_mat = [[0.0] * n_events for _ in range(n_golfers)]
+    fl_mat = [[0.0] * n_events for _ in range(n_golfers)]
+    ce_mat = [[0.0] * n_events for _ in range(n_golfers)]
 
     round_profiles = [
         build_round_profile(g["sg_total"], round_stats.get(g["key"]))
@@ -644,7 +651,9 @@ def build_fantasy_season(
                 shrink = starts / (starts + 12.0)
                 hist_adj = max(-0.30, min(0.30, shrink * (ch_sg - g["sg_total"])))
 
-            mus.append(g["sg_total"] + fit_adj + hist_adj)
+            mu_val = g["sg_total"] + fit_adj + hist_adj
+            mus.append(mu_val)
+            base_mu_mat[gi][ei] = mu_val
             if ei == 0:
                 current_details[gi] = {
                     "fit": round(fit_score, 1) if fit_score is not None else None,
@@ -652,12 +661,29 @@ def build_fantasy_season(
                     "reason": reason,
                 }
 
-        probs_list = oad.calibrate_event_probs(
-            mus=mus,
+    # Project per-(golfer, event) variance multipliers from actual last start + projected schedule
+    var_proj = vm.project_schedule_variance(events, golfers, p_mat, act_by_id, act_by_key)
+    var_mult_mat = var_proj["var_mult_mat"]
+    mean_decay_mat = var_proj["mean_decay_mat"]
+    weeks_off_mat = var_proj["weeks_off_mat"]
+    streak_mat = var_proj["streak_mat"]
+    label_mat = var_proj["label_mat"]
+    tip_mat = var_proj["tip_mat"]
+    golfer_var_meta = var_proj["golfer_meta"]
+
+    # Pass 2: Calibrate finish probabilities with golfer-specific SDs & compute Fantasy EV + Floor/Ceiling
+    for ei, ev in enumerate(events):
+        p_probs = [p_mat[gi][ei] for gi in range(n_golfers)]
+        mus_adj = [base_mu_mat[gi][ei] + mean_decay_mat[gi][ei] for gi in range(n_golfers)]
+        vms_col = [var_mult_mat[gi][ei] for gi in range(n_golfers)]
+
+        probs_list, th = oad.calibrate_event_probs_and_thresholds(
+            mus=mus_adj,
             play_probs=p_probs,
             field_size=ev["field_size"],
             cut_size=ev["cut_size"],
             no_cut=ev["no_cut"],
+            var_mults=vms_col,
         )
 
         sc_mult = ev["sc_mult"]
@@ -684,6 +710,22 @@ def build_fantasy_season(
             fpts_mat[gi][ei] = expected_fantasy_points(
                 round_profiles[gi], w, t5, t10, t20, mc, default_scoring, sc_mult
             )
+            fl_p, ce_p = vm.fantasy_points_percentiles(
+                round_profile=round_profiles[gi],
+                mu=mus_adj[gi],
+                sigma_4rd=th["sigma_4rd"],
+                t_win=th["t_win"],
+                t_5=th["t_5"],
+                t_10=th["t_10"],
+                t_20=th["t_20"],
+                make_cut=mc,
+                scoring=default_scoring,
+                sc_mult=sc_mult,
+                no_cut=ev["no_cut"],
+                var_mult=vms_col[gi],
+            )
+            fl_mat[gi][ei] = fl_p
+            ce_mat[gi][ei] = ce_p
 
     # Solve default preset optimal capacitated plan (by segment, 3 segments, K=4, cap=3)
     k_starters = int(default_preset["starters_per_week"])
@@ -728,6 +770,7 @@ def build_fantasy_season(
     out_golfers = []
     for gi, g in enumerate(golfers):
         cd = current_details.get(gi, {})
+        gvm = golfer_var_meta[gi] if gi < len(golfer_var_meta) else {}
         out_golfers.append({
             "id": g["dg_id"],
             "key": g["key"],
@@ -736,6 +779,14 @@ def build_fantasy_season(
             "owgr": g["owgr"],
             "sg": round(g["sg_total"], 3),
             "tier": g["tier"],
+            "vol_sd": gvm.get("vol_sd", vm.TOUR_AVG_ROUND_SD),
+            "last_start": gvm.get("last_start"),
+            "last_event": gvm.get("last_event", ""),
+            "vm_now": var_mult_mat[gi][0] if n_events else 1.0,
+            "v_lbl": label_mat[gi][0] if n_events else "Med",
+            "v_tip": tip_mat[gi][0] if n_events else "",
+            "wks_off": weeks_off_mat[gi][0] if n_events else 0.0,
+            "streak": streak_mat[gi][0] if n_events else 1,
             "fit": cd.get("fit"),
             "hist": cd.get("hist") or "",
             "reason": cd.get("reason") or "",
@@ -747,6 +798,11 @@ def build_fantasy_season(
             "t20": [int(round(t20_mat[gi][ei] * 1000)) for ei in range(n_events)],
             "mc": [int(round(mc_mat[gi][ei] * 1000)) for ei in range(n_events)],
             "fpts": [int(round(fpts_mat[gi][ei] * 10)) for ei in range(n_events)],
+            "fl": [int(round(fl_mat[gi][ei] * 10)) for ei in range(n_events)],
+            "ce": [int(round(ce_mat[gi][ei] * 10)) for ei in range(n_events)],
+            "vm": [int(round(var_mult_mat[gi][ei] * 100)) for ei in range(n_events)],
+            "wk": [int(round(weeks_off_mat[gi][ei])) for ei in range(n_events)],
+            "st": [int(streak_mat[gi][ei]) for ei in range(n_events)],
         })
 
     default_plan_summary = []
@@ -772,6 +828,7 @@ def build_fantasy_season(
             "stats_matched": sum(1 for g in golfers if g["key"] in round_stats),
             "default_preset": "default_925",
             "default_total_weighted_pts": round(total_default_pts, 1),
+            "variance_model": vm.calibration_summary(),
         },
         "presets": SCORING_PRESETS,
         "events": out_events,
