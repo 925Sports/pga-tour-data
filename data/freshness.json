@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:21:54Z",
+  "generated_at": "2026-12-30T19:23:21Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -1057,10 +1057,10 @@
     "weather.csv": {
       "status": "ok",
       "rows": 170,
-      "bytes": 10271,
+      "bytes": 10274,
       "git_commit": "d9d59dd",
       "git_updated_at": "2026-12-30T19:14:56Z",
-      "source_updated_at": "2026-12-30T19:21:54Z",
+      "source_updated_at": "2026-12-30T18:21:59Z",
       "source_column": "Updated (sheet preamble)",
       "notes": []
     }
