@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-29T22:02:57Z",
+ "updated_at": "2026-12-30T05:26:10Z",
  "summary": {
   "golfers_with_news": 74,
-  "items": 184,
+  "items": 185,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 173,
+  "recent_items_matched": 172,
   "feed_items_seen": 245
  },
  "players": {
@@ -159,8 +159,14 @@
   "brookskoepka": {
    "name": "Brooks Koepka",
    "status": "Recent Note",
-   "latest_date": "2026-12-29",
+   "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Brooks Koepka Hints at Major Change Ahead of PGA Tour Season",
+     "summary": "Brooks Koepka's TGL debut offered an intriguing glimpse into his preparations for the upcoming PGA Tour campaign."
+    },
     {
      "date": "2026-12-29",
      "category": "news",
@@ -244,12 +250,6 @@
      "category": "news",
      "headline": "‘Less Travel for Us’: Rory McIlroy, Brooks Koepka Give Strong Backing to Tiger Woods’ Genesis Invitational Venue Shift",
      "summary": "The PGA Tour is about to enter one of the biggest changes in its history in 2028. With the two-tier model in place, PGA Tour events and venues will change."
-    },
-    {
-     "date": "2026-12-27",
-     "category": "news",
-     "headline": "Rory McIlroy, Brooks Koepka for PGA Tour upper-tier event in PB Gardens",
-     "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
     }
    ]
   },
@@ -275,6 +275,12 @@
      "category": "news",
      "headline": "DeChambeau forfeiting bankruptcy claims against LIV Golf",
      "summary": "Bryson DeChambeau and Talor Gooch are giving up their repayment claims from LIV Golf as the league winds down operations in a New Jersey bankruptcy court.In an agreement filed Monday, DeChambeau would subordinate nearly $15 million in an unsecured creditor claim, putting him at the back of the line for other creditors."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Bryson DeChambeau’s $15M LIV Golf Bankruptcy Claim",
+     "summary": "Bryson DeChambeau and Talor Gooch have reportedly filed to subordinate LIV Golf bankruptcy claims, with unpaid vendors potentially benefiting."
     },
     {
      "date": "2026-12-29",
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "Players claim £182m in lost earnings from LIV Golf",
      "summary": "A host of golfers, including Bryson DeChambeau and Dustin Johnson, as well as a number of companies, are claiming lost earnings of about $345m (£269m) as part of LIV Golf's bankruptcy proceedings."
-    },
-    {
-     "date": "2026-11-17",
-     "category": "news",
-     "headline": "Bryson DeChambeau leads 10 more ex-LIV Golf players joining DP World Tour amid rival tour's backruptcy",
-     "summary": "The DP World Tour has welcomed new and old faces back into the fold"
     }
    ]
   },
@@ -1065,7 +1065,7 @@
   },
   "nicolaivondellingshausen": {
    "name": "Nicolai Von Dellingshausen",
-   "status": "Recent Note",
+   "status": "Clear",
    "latest_date": "2026-11-29",
    "items": [
     {
@@ -1386,6 +1386,12 @@
      "category": "news",
      "headline": "DeChambeau forfeiting bankruptcy claims against LIV Golf",
      "summary": "Bryson DeChambeau and Talor Gooch are giving up their repayment claims from LIV Golf as the league winds down operations in a New Jersey bankruptcy court.In an agreement filed Monday, DeChambeau would subordinate nearly $15 million in an unsecured creditor claim, putting him at the back of the line for other creditors."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "Bryson DeChambeau’s $15M LIV Golf Bankruptcy Claim",
+     "summary": "Bryson DeChambeau and Talor Gooch have reportedly filed to subordinate LIV Golf bankruptcy claims, with unpaid vendors potentially benefiting."
     }
    ]
   },
@@ -1418,8 +1424,14 @@
   "tigerwoods": {
    "name": "Tiger Woods",
    "status": "Injury Watch",
-   "latest_date": "2026-12-29",
+   "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "Tiger Woods Turns 51 After a Tumultuous Year of Legal Trouble, Heartache and a Comeback",
+     "summary": "From some of the most difficult moments of his personal life to milestones worth celebrating, the golf legend has had quite a year."
+    },
     {
      "date": "2026-12-29",
      "category": "injury",
@@ -1429,8 +1441,20 @@
     {
      "date": "2026-12-29",
      "category": "news",
+     "headline": "Tiger Woods, Riviera and the Future of the Genesis Invitational",
+     "summary": "Tiger Woods hopes for another chance to win at Riviera as reports raise the possibility of a Genesis Invitational move to PGA National."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
      "headline": "Tiger Woods Sidesteps Riviera Future As Players Push For Florida Move",
      "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a potential Genesis move to PGA National."
+    },
+    {
+     "date": "2026-12-29",
+     "category": "news",
+     "headline": "10 Incredible Tiger Woods Stats as He Turns 51",
+     "summary": "Tiger Woods turns 51 on Dec. 30. These 10 verified career statistics put his historic PGA Tour dominance into perspective."
     },
     {
      "date": "2026-12-29",
@@ -1491,24 +1515,6 @@
      "category": "injury",
      "headline": "Tiger Woods Admits Back Limits Practice Hours Ahead Of 2027",
      "summary": "Tiger Woods speaks candidly about his back injuries and limited practice time. See his quotes on the future of the Genesis Invitational."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "10 Reasons Golf Is More Popular Than Ever in America",
-     "summary": "A record 30.8 million Americans played a round in 2026. It took 23 years to top the mark set during the Tiger Woods boom."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Gets Special Support From 2 Familiar Faces at TGL",
-     "summary": "After a challenging year on and off the golf course, Tiger Woods had two special supporters in the crowd just days before his 51st birthday."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Tiger Woods noncommittal about PGA Tour's future at Riviera amid reports of Genesis Invitational move",
-     "summary": "Riviera's place on the PGA Tour schedule beyond 2027 is unclear, and even Woods sounds unsure of what the future holds"
     }
    ]
   },
