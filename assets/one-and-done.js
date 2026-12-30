@@ -150,6 +150,14 @@
       ".oad-tag.use{background:#dff3f1;color:#145252;border:1px solid #9ad3ce}",
       ".oad-tag.consider{background:#f8eed8;color:#7a5b1b;border:1px solid #e1c586}",
       ".oad-tag.save{background:#f5e6e4;color:#7f2d28;border:1px solid #e3b7b2}",
+      ".oad-var{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;cursor:help}",
+      ".oad-var.low{background:#dff3f1;color:#145252;border:1px solid #9ad3ce}",
+      ".oad-var.med{background:#f5f0e2;color:#6d5a2e;border:1px solid #dfd3b2}",
+      ".oad-var.high{background:#fdf0e7;color:#9a4a1c;border:1px solid #ecc6aa}",
+      ".oad-strat-group{display:inline-flex;flex-wrap:wrap;background:#ECE7DB;border:1px solid #d6cfbf;border-radius:9px;padding:2px;gap:2px}",
+      ".oad-strat-btn{border:none;background:transparent;color:#3d5252;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:all .15s}",
+      ".oad-strat-btn.active{background:#174D4D;color:#FDFBF7;box-shadow:0 1px 3px rgba(23,77,77,.25)}",
+      ".oad-strat-btn:hover:not(.active){background:rgba(23,77,77,.08)}",
       ".oad-tier{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}",
       ".oad-tier.major{background:#C5A059;color:#142828}",
       ".oad-tier.players{background:#174D4D;color:#FDFBF7}",
@@ -186,6 +194,7 @@
       usedKeys: state.usedKeys,
       majorsDouble: state.majorsDouble,
       format: state.format,
+      strategy: state.strategy,
       includePlayoffs: state.includePlayoffs,
       includeOppositeTeam: state.includeOppositeTeam,
     });
@@ -784,7 +793,19 @@
       return;
     }
 
-    var expBtn = t.closest("[data-oad-export]");
+    var stratBtn = t.closest("[data-oad-strategy]");
+    if (stratBtn) {
+      var nextStrat = stratBtn.getAttribute("data-oad-strategy");
+      if (nextStrat === "ev" || nextStrat === "safer" || nextStrat === "upside") {
+        state.strategy = nextStrat;
+        savePersisted();
+        recompute();
+        render();
+      }
+      return;
+    }
+
+        var expBtn = t.closest("[data-oad-export]");
     if (expBtn) {
       e.preventDefault();
       triggerExport(expBtn.getAttribute("data-oad-export"));

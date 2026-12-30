@@ -404,13 +404,17 @@
           '<div class="fs-starter-meta">' +
             '<span>Play: <b>' + fmtPct(r.playProb * 100, 0) + "</b></span>" +
             '<span>· Cond: <b>' + r.condPts.toFixed(1) + "</b></span>" +
+            '<span>· 10–90%: <b>' + r.floorPts.toFixed(0) + "–" + r.ceilPts.toFixed(0) + "</b></span>" +
             '<span>· Uses: <b>' + r.usesLeft + "/" + r.cap + "</b></span>" +
             (g.fit != null ? '<span>· Fit: <b>' + g.fit + "</b></span>" : "") +
           "</div>" +
           '<div class="fs-starter-foot">' +
-            '<span class="fs-tag start">Optimal Start</span>' +
+            '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">' +
+              '<span class="fs-tag start">Optimal Start</span>' +
+              '<span class="oad-var ' + varCls(r.varLabel) + '" title="' + esc(r.varTip) + '">' + esc(r.varLabel) + " · " + esc(fmtCadence(r.wksOff, r.streak)) + "</span>" +
+            "</div>" +
             '<div style="display:flex;gap:5px">' +
-              '<button type="button" class="oad-btn small" data-fs-use-delta="' + esc(g.key) + ':1" title="Log 1 start used">+1 Use</button>' +
+              '<button type="button" class="oad-btn small" style="white-space:nowrap;flex-shrink:0" data-fs-use-delta="' + esc(g.key) + ':1" title="Log 1 start used">+1 Use</button>' +
             "</div>" +
           "</div>" +
         "</div>"
@@ -840,7 +844,19 @@
     var subBtn = t.closest("[data-fs-sub]");
     if (subBtn) { state.subTab = subBtn.getAttribute("data-fs-sub"); render(); return; }
 
-    var presetBtn = t.closest("[data-fs-preset]");
+    var stratBtn = t.closest("[data-fs-strategy]");
+    if (stratBtn) {
+      var nextStrat = stratBtn.getAttribute("data-fs-strategy");
+      if (nextStrat === "ev" || nextStrat === "safer" || nextStrat === "upside") {
+        state.strategy = nextStrat;
+        savePersisted();
+        recompute();
+        render();
+      }
+      return;
+    }
+
+        var presetBtn = t.closest("[data-fs-preset]");
     if (presetBtn) { applyPreset(presetBtn.getAttribute("data-fs-preset")); return; }
 
     var togBtn = t.closest("[data-fs-toggle]");
