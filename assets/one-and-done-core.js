@@ -117,6 +117,63 @@
     return ((golfer.ev && golfer.ev[evIdx]) || 0) * 100 * mult;
   }
 
+  function cellVarMult(golfer, evIdx) {
+    if (golfer.vm && golfer.vm[evIdx] != null) return golfer.vm[evIdx] / 100;
+    if (evIdx === 0 && golfer.now && golfer.now.vm != null) return Number(golfer.now.vm);
+    return 1.0;
+  }
+
+  function varLabel(vm) {
+    if (vm <= 0.965) return "Low";
+    if (vm >= 1.045) return "High";
+    return "Med";
+  }
+
+  function cellFloor(golfer, evIdx, ev, opts) {
+    var mult = eventMultiplier(ev, opts);
+    if (opts && opts.format === "points") {
+      if (evIdx === 0 && golfer.now && golfer.now.fl_pts != null) return Number(golfer.now.fl_pts) * mult;
+      var evUsd = ((golfer.ev && golfer.ev[evIdx]) || 0) * 100;
+      var flUsd = ((golfer.fl && golfer.fl[evIdx]) || 0) * 1000;
+      var ptsVal = ((golfer.pts && golfer.pts[evIdx]) || 0) * 0.1;
+      return evUsd > 0 ? (ptsVal * (flUsd / evUsd) * mult) : 0;
+    }
+    if (evIdx === 0 && golfer.now && golfer.now.fl != null) return Number(golfer.now.fl) * mult;
+    return ((golfer.fl && golfer.fl[evIdx]) || 0) * 1000 * mult;
+  }
+
+  function cellCeil(golfer, evIdx, ev, opts) {
+    var mult = eventMultiplier(ev, opts);
+    if (opts && opts.format === "points") {
+      if (evIdx === 0 && golfer.now && golfer.now.ce_pts != null) return Number(golfer.now.ce_pts) * mult;
+      var evUsd = ((golfer.ev && golfer.ev[evIdx]) || 0) * 100;
+      var ceUsd = ((golfer.ce && golfer.ce[evIdx]) || 0) * 1000;
+      var ptsVal = ((golfer.pts && golfer.pts[evIdx]) || 0) * 0.1;
+      return evUsd > 0 ? (ptsVal * (ceUsd / evUsd) * mult) : ptsVal * 3.0 * mult;
+    }
+    if (evIdx === 0 && golfer.now && golfer.now.ce != null) return Number(golfer.now.ce) * mult;
+    return ((golfer.ce && golfer.ce[evIdx]) || 0) * 1000 * mult;
+  }
+
+  function cellStrategyValue(golfer, evIdx, ev, opts) {
+    var baseVal = cellValue(golfer, evIdx, ev, opts);
+    var strat = (opts && opts.strategy) || "ev";
+    if (strat === "safer") {
+      var fl = cellFloor(golfer, evIdx, ev, opts);
+      var vm = Math.max(0.75, cellVarMult(golfer, evIdx));
+      var cutBonus = (evIdx === 0 && golfer.now && golfer.now.cut != null)
+        ? (0.70 + 0.30 * (Number(golfer.now.cut) / 100))
+        : 1.0;
+      return ((0.72 * baseVal + 0.28 * fl) / Math.pow(vm, 1.85)) * cutBonus;
+    }
+    if (strat === "upside") {
+      var ce = cellCeil(golfer, evIdx, ev, opts);
+      var vmU = Math.max(0.75, cellVarMult(golfer, evIdx));
+      return (0.45 * baseVal + 0.55 * ce) * Math.pow(vmU, 0.35);
+    }
+    return baseVal;
+  }
+
   function cellPlayProb(golfer, evIdx) {
     return ((golfer.p && golfer.p[evIdx]) || 0) / 1000;
   }
@@ -127,6 +184,7 @@
         usedKeys: {},
         majorsDouble: false,
         format: "earnings",
+        strategy: "ev", // "ev" | "safer" | "upside"
         includePlayoffs: true,
         includeOppositeTeam: false,
       },
@@ -160,7 +218,7 @@
       return availGolferIndices.map(function (gIdx) {
         var g = golfers[gIdx];
         var p = cellPlayProb(g, evIdx);
-        var val = cellValue(g, evIdx, ev, opts);
+        var val = cellStrategyValue(g, evIdx, ev, opts);
         return p * val;
       });
     });
@@ -195,6 +253,12 @@
         weighted_val: wVal,
         win_pct: ((gObj.w && gObj.w[realEvIdx]) || 0) / 100,
         top10_pct: ((gObj.t10 && gObj.t10[realEvIdx]) || 0) / 10,
+        floor_val: cellFloor(gObj, realEvIdx, evObj, opts),
+        ceil_val: cellCeil(gObj, realEvIdx, evObj, opts),
+        var_mult: cellVarMult(gObj, realEvIdx),
+        var_label: varLabel(cellVarMult(gObj, realEvIdx)),
+        wks_off: (gObj.wk && gObj.wk[realEvIdx] != null) ? gObj.wk[realEvIdx] : (realEvIdx === 0 && gObj.now ? gObj.now.wks_off : 0),
+        streak: (gObj.st && gObj.st[realEvIdx] != null) ? gObj.st[realEvIdx] : (realEvIdx === 0 && gObj.now ? gObj.now.streak : 1),
       };
       seasonPath.push(step);
       optimalByEvent[realEvIdx] = step;
@@ -208,6 +272,10 @@
       var isUsed = !!usedKeys[g.key];
       var pNow = currEv ? cellPlayProb(g, currEvIdx) : 0;
       var currVal = currEv ? cellValue(g, currEvIdx, currEv, opts) : 0;
+      var currStratVal = currEv ? cellStrategyValue(g, currEvIdx, currEv, opts) : 0;
+      var currFloor = currEv ? cellFloor(g, currEvIdx, currEv, opts) : 0;
+      var currCeil = currEv ? cellCeil(g, currEvIdx, currEv, opts) : 0;
+      var currVm = currEv ? cellVarMult(g, currEvIdx) : 1.0;
 
       var futureSpots = [];
       var futureWeightedSum = 0;
@@ -219,7 +287,8 @@
         var fEv = events[fIdx];
         var fp = cellPlayProb(g, fIdx);
         var fVal = cellValue(g, fIdx, fEv, opts);
-        var fw = fp * fVal;
+        var fStrat = cellStrategyValue(g, fIdx, fEv, opts);
+        var fw = fp * fStrat;
         futureWeightedSum += fw;
         if (fp >= 0.15) {
           futureSpots.push({
@@ -232,22 +301,22 @@
             weighted_val: fw,
           });
         }
-        if (fw >= currVal * 1.10 && fp >= 0.25) {
+        if (fw >= currStratVal * 1.10 && fp >= 0.25) {
           probNoBetter *= (1 - fp);
         }
-        if (fp >= 0.40 && fw >= Math.max(currVal * 0.90, 1)) {
+        if (fp >= 0.40 && fw >= Math.max(currStratVal * 0.90, 1)) {
           highValSpots += 1;
         }
       }
 
       futureSpots.sort(function (a, b) { return b.weighted_val - a.weighted_val; });
       var bestFutureVal = futureSpots.length ? futureSpots[0].weighted_val : 0;
-      var ratio = bestFutureVal > 1 ? currVal / bestFutureVal : 9.99;
+      var ratio = bestFutureVal > 1 ? currStratVal / bestFutureVal : 9.99;
       var tag = ratio >= 0.85 || bestFutureVal <= 1 ? "Use Now" : ratio >= 0.50 ? "Consider" : "Save";
-      var denom = currVal + futureWeightedSum;
+      var denom = currStratVal + futureWeightedSum;
       var futureShare = denom > 0 ? (100 * futureWeightedSum) / denom : 0;
       var betterProb = 100 * (1 - probNoBetter);
-      var oadScore = currVal * pNow * (0.40 + 0.60 * Math.min(ratio, 1.25));
+      var oadScore = currStratVal * pNow * (0.40 + 0.60 * Math.min(ratio, 1.25));
 
       return {
         golfer_idx: gi,
@@ -257,6 +326,14 @@
         optimal_event_idx: optimalEventByGolfer[gi] != null ? optimalEventByGolfer[gi] : null,
         play_prob: pNow,
         val: currVal,
+        strat_val: currStratVal,
+        floor_val: currFloor,
+        ceil_val: currCeil,
+        var_mult: currVm,
+        var_label: (g.now && g.now.v_lbl) || varLabel(currVm),
+        var_tip: (g.now && g.now.v_tip) || "",
+        wks_off: g.now && g.now.wks_off != null ? g.now.wks_off : ((g.wk && g.wk[currEvIdx]) || 0),
+        streak: g.now && g.now.streak != null ? g.now.streak : ((g.st && g.st[currEvIdx]) || 1),
         oad_score: oadScore,
         ratio: Math.min(ratio, 9.99),
         tag: tag,
@@ -338,6 +415,11 @@
     computePlan: computePlan,
     eventMultiplier: eventMultiplier,
     cellValue: cellValue,
+    cellStrategyValue: cellStrategyValue,
+    cellFloor: cellFloor,
+    cellCeil: cellCeil,
+    cellVarMult: cellVarMult,
+    varLabel: varLabel,
     cellPlayProb: cellPlayProb,
     fmtMoney: fmtMoney,
     fmtCompactMoney: fmtCompactMoney,

@@ -294,6 +294,7 @@
     var usedCounts = opts.usedCounts || {};
     var includePlayoffs = opts.includePlayoffs !== false;
     var includeOppositeTeam = !!opts.includeOppositeTeam;
+    var strategy = opts.strategy === "safer" || opts.strategy === "upside" ? opts.strategy : "ev";
 
     var events = (data && data.events) || [];
     var golfers = (data && data.golfers) || [];
@@ -326,21 +327,46 @@
       for (var gi2 = 0; gi2 < golfers.length; gi2++) eligibleIndices.push(gi2);
     }
 
-    // Precompute conditional & weighted fantasy points for all golfers x active events
+    // Precompute conditional, floor/ceiling, & strategy-weighted fantasy points
     var condMat = new Array(golfers.length);
     var wtdMat = new Array(golfers.length);
+    var stratWtdMat = new Array(golfers.length);
+    var floorMat = new Array(golfers.length);
+    var ceilMat = new Array(golfers.length);
     for (var g3 = 0; g3 < golfers.length; g3++) {
       condMat[g3] = new Float64Array(events.length);
       wtdMat[g3] = new Float64Array(events.length);
+      stratWtdMat[g3] = new Float64Array(events.length);
+      floorMat[g3] = new Float64Array(events.length);
+      ceilMat[g3] = new Float64Array(events.length);
       var gObj = golfers[g3];
       for (var a2 = 0; a2 < activeEventIndices.length; a2++) {
         var eIdx = activeEventIndices[a2];
         var eObj = events[eIdx];
         var mult = eObj.is_major ? majorsMultiplier : 1.0;
         var cp = expectedFantasyPoints(gObj, eObj, eIdx, scoring);
+        var baseFp = (gObj.fpts && gObj.fpts[eIdx] != null) ? (gObj.fpts[eIdx] / 10.0) : cp;
+        var scale = baseFp > 0.1 ? (cp / baseFp) : 1.0;
+        var rawFl = (gObj.fl && gObj.fl[eIdx] != null) ? (gObj.fl[eIdx] / 10.0) * scale : cp * 0.65;
+        var rawCe = (gObj.ce && gObj.ce[eIdx] != null) ? (gObj.ce[eIdx] / 10.0) * scale : cp * 1.45;
+        var vm = (gObj.vm && gObj.vm[eIdx] != null) ? (gObj.vm[eIdx] / 100.0) : 1.0;
         var pp = (gObj.p && gObj.p[eIdx] != null ? gObj.p[eIdx] : 0) / 1000.0;
-        condMat[g3][eIdx] = cp * mult;
-        wtdMat[g3][eIdx] = pp * cp * mult;
+
+        var cScaled = cp * mult;
+        var flScaled = rawFl * mult;
+        var ceScaled = rawCe * mult;
+        var sVal = cScaled;
+        if (strategy === "safer") {
+          sVal = (0.58 * cScaled + 0.42 * flScaled) / Math.pow(Math.max(0.75, vm), 1.45);
+        } else if (strategy === "upside") {
+          sVal = (0.45 * cScaled + 0.55 * ceScaled) * Math.pow(Math.max(0.75, vm), 0.25);
+        }
+
+        condMat[g3][eIdx] = cScaled;
+        wtdMat[g3][eIdx] = pp * cScaled;
+        stratWtdMat[g3][eIdx] = pp * sVal;
+        floorMat[g3][eIdx] = flScaled;
+        ceilMat[g3][eIdx] = ceScaled;
       }
     }
 
@@ -371,7 +397,7 @@
 
       var mat = segEvIndices.map(function (eIdx) {
         return eligibleIndices.map(function (gIdx) {
-          return wtdMat[gIdx][eIdx];
+          return stratWtdMat[gIdx][eIdx];
         });
       });
 
@@ -523,6 +549,14 @@
         playProb: playProb0,
         condPts: Math.round(condPts0 * 10) / 10,
         weightedPts: Math.round(wtdPts0 * 10) / 10,
+        stratPts: Math.round(stratWtdMat[gIdx5][currentEvIdx] * 10) / 10,
+        floorPts: Math.round(floorMat[gIdx5][currentEvIdx] * 10) / 10,
+        ceilPts: Math.round(ceilMat[gIdx5][currentEvIdx] * 10) / 10,
+        varMult: (g5.vm && g5.vm[currentEvIdx] != null) ? (g5.vm[currentEvIdx] / 100.0) : (g5.vm_now || 1.0),
+        varLabel: g5.v_lbl || "Med",
+        varTip: g5.v_tip || "",
+        wksOff: g5.wks_off != null ? g5.wks_off : ((g5.wk && g5.wk[currentEvIdx]) || 0),
+        streak: g5.streak != null ? g5.streak : ((g5.st && g5.st[currentEvIdx]) || 1),
         usesUsed: usedNow,
         usesLeft: usesLeft,
         cap: usageCap,
@@ -556,6 +590,7 @@
         rosterCount: rosterKeyList.length,
         includePlayoffs: includePlayoffs,
         includeOppositeTeam: includeOppositeTeam,
+        strategy: strategy,
       },
       currentEvent: events[currentEvIdx] || null,
       currentEventIdx: currentEvIdx,

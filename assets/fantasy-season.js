@@ -30,6 +30,7 @@
     majorsMultiplier: 1.0,
     includePlayoffs: true,
     includeOppositeTeam: false,
+    strategy: "ev",
     scoring: null, // overrides or preset copy
     rosterMode: "all", // "all" | "roster"
     rosterKeys: {}, // { golferKey: true }
@@ -110,6 +111,7 @@
         majorsMultiplier: state.majorsMultiplier,
         includePlayoffs: state.includePlayoffs,
         includeOppositeTeam: state.includeOppositeTeam,
+      strategy: state.strategy,
         scoring: state.scoring,
         rosterMode: state.rosterMode,
         rosterKeys: state.rosterKeys,
@@ -285,6 +287,18 @@
     }
   }
 
+  function varCls(lbl) {
+    return lbl === "Low" ? "low" : lbl === "High" ? "high" : "med";
+  }
+  function fmtCadence(wksOff, streak) {
+    var w = Math.max(0, Math.round(Number(wksOff) || 0));
+    var s = Math.max(1, Math.round(Number(streak) || 1));
+    if (s >= 2 && w <= 2) return s + (s === 2 ? "nd" : s === 3 ? "rd" : "th") + " straight";
+    return w + "w off · #" + s;
+  }
+  function stratLabel(s) {
+    return s === "safer" ? "Safer (Floor)" : s === "upside" ? "Upside (Ceiling)" : "Expected Value";
+  }
   function tagCls(tag) {
     if (tag === "Start") return "start";
     if (tag === "Save Use") return "save";
@@ -390,13 +404,17 @@
           '<div class="fs-starter-meta">' +
             '<span>Play: <b>' + fmtPct(r.playProb * 100, 0) + "</b></span>" +
             '<span>· Cond: <b>' + r.condPts.toFixed(1) + "</b></span>" +
+            '<span>· 10–90%: <b>' + r.floorPts.toFixed(0) + "–" + r.ceilPts.toFixed(0) + "</b></span>" +
             '<span>· Uses: <b>' + r.usesLeft + "/" + r.cap + "</b></span>" +
             (g.fit != null ? '<span>· Fit: <b>' + g.fit + "</b></span>" : "") +
           "</div>" +
           '<div class="fs-starter-foot">' +
-            '<span class="fs-tag start">Optimal Start</span>' +
+            '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">' +
+              '<span class="fs-tag start">Optimal Start</span>' +
+              '<span class="oad-var ' + varCls(r.varLabel) + '" title="' + esc(r.varTip) + '">' + esc(r.varLabel) + " · " + esc(fmtCadence(r.wksOff, r.streak)) + "</span>" +
+            "</div>" +
             '<div style="display:flex;gap:5px">' +
-              '<button type="button" class="oad-btn small" data-fs-use-delta="' + esc(g.key) + ':1" title="Log 1 start used">+1 Use</button>' +
+              '<button type="button" class="oad-btn small" style="white-space:nowrap;flex-shrink:0" data-fs-use-delta="' + esc(g.key) + ':1" title="Log 1 start used">+1 Use</button>' +
             "</div>" +
           "</div>" +
         "</div>"
@@ -434,8 +452,9 @@
           '<td><span class="fs-tag ' + tagCls(r.tag) + '">' + esc(r.tag) + "</span></td>" +
           '<td class="num"><b>' + r.usesLeft + "</b>/" + r.cap + "</td>" +
           '<td class="num">' + pPct + "%</td>" +
-          '<td class="num">' + r.condPts.toFixed(1) + "</td>" +
+          '<td class="num">' + r.condPts.toFixed(1) + '<div class="oad-subtxt" title="10th to 90th percentile fantasy points">' + r.floorPts.toFixed(0) + "–" + r.ceilPts.toFixed(0) + "</div></td>" +
           '<td class="num"><b>' + r.weightedPts.toFixed(1) + "</b></td>" +
+          '<td><span class="oad-var ' + varCls(r.varLabel) + '" title="' + esc(r.varTip) + '">' + esc(r.varLabel) + '</span><div class="oad-subtxt">' + esc(fmtCadence(r.wksOff, r.streak)) + "</div></td>" +
           '<td class="num">' + (r.marginalFuturePts > 0 ? r.marginalFuturePts.toFixed(1) : "—") + '<div class="oad-subtxt">' + bestSpot + "</div></td>" +
           '<td class="num">' + fmtPct(r.betterProb, 0) + "</td>" +
           '<td class="num">' + (g.fit != null ? g.fit : "—") + "</td>" +
@@ -467,6 +486,11 @@
           '<option value="likely"' + (state.fieldFilter === "likely" ? " selected" : "") + ">Likely in Field (≥40%)</option>" +
           '<option value="all"' + (state.fieldFilter === "all" ? " selected" : "") + ">All Golfers</option>" +
         "</select>" +
+        '<div class="oad-strat-group" role="group" aria-label="Fantasy strategy">' +
+          '<button type="button" class="oad-strat-btn ' + (state.strategy === "ev" ? "active" : "") + '" data-fs-strategy="ev" title="Optimize for Expected Fantasy Points (default)">Expected Value</button>' +
+          '<button type="button" class="oad-strat-btn ' + (state.strategy === "safer" ? "active" : "") + '" data-fs-strategy="safer" title="Weight 10th-percentile floor & penalize high variance">Safer</button>' +
+          '<button type="button" class="oad-strat-btn ' + (state.strategy === "upside" ? "active" : "") + '" data-fs-strategy="upside" title="Weight 90th-percentile ceiling for upside">Upside</button>' +
+        "</div>" +
         '<span class="oad-subtxt" style="margin-left:auto">Showing ' + rows.length + " golfers · Click any name for schedule &amp; per-round stats</span>" +
       "</div>" +
       '<div class="oad-card"><div class="oad-table-wrap"><table class="oad-table"><thead><tr>' +
@@ -474,13 +498,14 @@
         "<th>Action</th>" +
         thHtml("usesLeft", "Uses Left", true, "Remaining starts in active cap scope") +
         thHtml("playProb", "Play %", true, "Projected likelihood of playing this week") +
-        thHtml("condPts", "Cond. Pts", true, "Expected fantasy points if golfer plays") +
+        thHtml("condPts", "Cond. / 10–90%", true, "Expected fantasy points if golfer plays, with 10th–90th percentile range") +
         thHtml("weightedPts", "Wtd. Pts", true, "Play-weighted expected fantasy points") +
+        thHtml("varMult", "Variance", false, "Outcome volatility from weeks off, consecutive-start rhythm, and golfer round SD (hover badge)") +
         thHtml("marginalFuturePts", "Marg. Future", true, "Value of the R-th best future event in this scope (opportunity cost of burning a start now)") +
         thHtml("betterProb", "Better Future %", true, "Probability that at least R better future spots materialize in this scope") +
         thHtml("fit", "Fit", true, "925 Course Fit score") +
         '<th class="num">Manage</th>' +
-      "</tr></thead><tbody>" + (trs || '<tr><td colspan="10" style="text-align:center;padding:24px;color:#5f7474">No golfers match your current filters.</td></tr>') + "</tbody></table></div></div>"
+      "</tr></thead><tbody>" + (trs || '<tr><td colspan="11" style="text-align:center;padding:24px;color:#5f7474">No golfers match your current filters.</td></tr>') + "</tbody></table></div></div>"
     );
   }
 
@@ -643,13 +668,20 @@
       var wp = p.wtdMat[gIdx][ei];
       var startsHere = (p.startersByEvent[ei] || []).indexOf(gIdx) !== -1;
       var seg = p.evToSeg[ei] || 0;
+      var vmEv = (g.vm && g.vm[ei] != null) ? (g.vm[ei] / 100.0) : 1.0;
+      var vLblEv = vmEv <= 0.965 ? "Low" : vmEv >= 1.045 ? "High" : "Med";
+      var wkEv = (g.wk && g.wk[ei] != null) ? g.wk[ei] : 0;
+      var stEv = (g.st && g.st[ei] != null) ? g.st[ei] : 1;
+      var flEv = (g.fl && g.fl[ei] != null) ? (g.fl[ei] / 10.0) : cp * 0.65;
+      var ceEv = (g.ce && g.ce[ei] != null) ? (g.ce[ei] / 10.0) : cp * 1.45;
       return (
         "<tr" + (startsHere ? ' style="background:#e9f6f3"' : "") + ">" +
           '<td style="white-space:nowrap">' + esc(fmtDateShort(ev.start_date)) + "</td>" +
           '<td><b>' + esc(ev.short_name) + "</b>" + (startsHere ? ' <span class="fs-tag start" style="margin-left:4px">START</span>' : "") + "</td>" +
           "<td>Seg " + (seg + 1) + " · " + esc(tierLabel(ev.tier)) + "</td>" +
           '<td class="num">' + Math.round(pp * 100) + "%</td>" +
-          '<td class="num">' + cp.toFixed(1) + "</td>" +
+          '<td><span class="oad-var ' + varCls(vLblEv) + '" title="' + vmEv.toFixed(2) + 'x SD · ' + esc(fmtCadence(wkEv, stEv)) + '">' + esc(vLblEv) + '</span><div class="oad-subtxt">' + esc(fmtCadence(wkEv, stEv)) + "</div></td>" +
+          '<td class="num">' + cp.toFixed(1) + '<div class="oad-subtxt">' + flEv.toFixed(0) + "–" + ceEv.toFixed(0) + "</div></td>" +
           '<td class="num"><b>' + wp.toFixed(1) + "</b></td>" +
         "</tr>"
       );
@@ -671,9 +703,13 @@
               '<span class="oad-chip">Bogeys/Rd: <b>' + (rp[3] + rp[4]).toFixed(2) + "</b></span>" +
               '<span class="oad-chip">Bogey-Free Rd: <b>' + fmtPct(rp[5] * 100, 1) + "</b></span>" +
               '<span class="oad-chip">3-Birdie Streak/Rd: <b>' + rp[6].toFixed(2) + "</b></span>" +
+              (row ? '<span class="oad-var ' + varCls(row.varLabel) + '" title="' + esc(row.varTip) + '">' + esc(row.varLabel) + " Variance (" + row.varMult.toFixed(2) + "× SD)</span>" : "") +
+              (row ? '<span class="oad-chip">10th–90th: <b>' + row.floorPts.toFixed(1) + " – " + row.ceilPts.toFixed(1) + " pts</b></span>" : "") +
+              '<span class="oad-chip">Last Start: <b>' + (g.last_start ? esc(fmtDateShort(g.last_start)) + (g.last_event ? " · " + esc(g.last_event) : "") : "Off-season") + "</b></span>" +
+              (g.vol_sd ? '<span class="oad-chip">Round SG SD: <b>' + Number(g.vol_sd).toFixed(2) + "</b></span>" : "") +
             "</div>" +
             '<div class="oad-card"><div class="oad-table-wrap"><table class="oad-table" style="min-width:560px"><thead><tr>' +
-              '<th>Date</th><th>Tournament</th><th>Segment / Tier</th><th class="num">Play %</th><th class="num">Cond. Pts</th><th class="num">Wtd. Pts</th>' +
+              '<th>Date</th><th>Tournament</th><th>Segment / Tier</th><th class="num">Play %</th><th>Variance</th><th class="num">Cond. / 10–90%</th><th class="num">Wtd. Pts</th>' +
             "</tr></thead><tbody>" + schedRows + "</tbody></table></div></div>" +
           "</div>" +
         "</div>" +
@@ -808,7 +844,19 @@
     var subBtn = t.closest("[data-fs-sub]");
     if (subBtn) { state.subTab = subBtn.getAttribute("data-fs-sub"); render(); return; }
 
-    var presetBtn = t.closest("[data-fs-preset]");
+    var stratBtn = t.closest("[data-fs-strategy]");
+    if (stratBtn) {
+      var nextStrat = stratBtn.getAttribute("data-fs-strategy");
+      if (nextStrat === "ev" || nextStrat === "safer" || nextStrat === "upside") {
+        state.strategy = nextStrat;
+        savePersisted();
+        recompute();
+        render();
+      }
+      return;
+    }
+
+        var presetBtn = t.closest("[data-fs-preset]");
     if (presetBtn) { applyPreset(presetBtn.getAttribute("data-fs-preset")); return; }
 
     var togBtn = t.closest("[data-fs-toggle]");
