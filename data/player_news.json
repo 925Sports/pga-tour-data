@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-31T07:23:50Z",
+ "updated_at": "2026-12-31T08:24:39Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 198,
+  "items": 199,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
@@ -532,8 +532,14 @@
   "eugeniochacarra": {
    "name": "Eugenio Chacarra",
    "status": "Recent Note",
-   "latest_date": "2026-12-29",
+   "latest_date": "2026-12-30",
    "items": [
+    {
+     "date": "2026-12-30",
+     "category": "news",
+     "headline": "‘My Goal Is to Be World No. 1’: DP World Tour Champ Targets Scottie Scheffler's Spot Ahead of 2027 PGA Tour Move",
+     "summary": "Two years ago, Eugenio Chacarra was out of LIV Golf and searching for places to play. Now he has three fresh DP World Tour titles and a PGA Tour card."
+    },
     {
      "date": "2026-12-29",
      "category": "news",
@@ -1535,6 +1541,12 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "Y.E. Yang never hit a golf ball until age 19 and once aspired to be a bodybuilder; he beat Tiger Woods 280 to 283 to win the PGA Championship",
+     "summary": "Beating Tiger Woods, Y.E. Yang became the first Asian-born man to win a major championship"
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "‘Gotta Keep This Job’: Tiger Woods Left in Stitches as Reporter Makes Honest Plea After Unexpected Question",
      "summary": "Tiger Woods has faced some of golf’s toughest questions over the years. And he has answered them all."
     },
@@ -1615,12 +1627,6 @@
      "category": "news",
      "headline": "Tiger Woods, Riviera and the Future of the Genesis Invitational",
      "summary": "Tiger Woods hopes for another chance to win at Riviera as reports raise the possibility of a Genesis Invitational move to PGA National."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Sidesteps Riviera Future As Players Push For Florida Move",
-     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a potential Genesis move to PGA National."
     }
    ]
   },
