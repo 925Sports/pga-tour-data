@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T14:23:52Z",
+ "updated_at": "2026-12-31T15:24:02Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 199,
@@ -256,8 +256,14 @@
   "brysondechambeau": {
    "name": "Bryson DeChambeau",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
+     "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau expected to give up LIV bankruptcy claim to help vendors",
      "summary": "Bryson DeChambeau is expected to give up his LIV bankruptcy claim to help vendors still owed millions by the league, the Financial Times reported."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Bryson DeChambeau expected to subordinate $15 million LIV golf bankruptcy claim, opting to leave more in the payout pool for vendors",
-     "summary": "Two-time U.S. Open champion Bryson DeChambeau plans to walk away from pursuing roughly $15 million in LIV Golf bankruptcy claims to boost payouts for smaller creditors."
     }
    ]
   },
@@ -1276,8 +1276,20 @@
   "rorymcilroy": {
    "name": "Rory McIlroy",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
+     "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Rory McIlroy named the one current player he would turn around to watch hit golf balls on the range",
+     "summary": "Rory McIlroy is arguably the best golfer to watch in the current game when the six-time major champion is in full flight. McIlroy’s place in history is already secured."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -1293,14 +1305,14 @@
     {
      "date": "2026-12-30",
      "category": "news",
-     "headline": "Bryson DeChambeau Puts Bitter Rivalry Aside as He Names Rory McIlroy as Dream Guest for Break 50",
-     "summary": "It was 2016, and the PGA Tour stars we know today were still the new kids on the block. One of them was Bryson DeChambeau."
+     "headline": "McIlroy eyes Masters history in 2027 before home Ryder Cup",
+     "summary": "NI looks at a big year for Irish men's golf in 2027 as Rory McIlroy eyes Masters history before Adare Manor stages the Ryder Cup."
     },
     {
      "date": "2026-12-30",
      "category": "news",
-     "headline": "McIlroy eyes Masters history in 2027 before home Ryder Cup",
-     "summary": "NI looks at a big year for Irish men's golf in 2027 as Rory McIlroy eyes Masters history before Adare Manor stages the Ryder Cup."
+     "headline": "Bryson DeChambeau Puts Bitter Rivalry Aside as He Names Rory McIlroy as Dream Guest for Break 50",
+     "summary": "It was 2016, and the PGA Tour stars we know today were still the new kids on the block. One of them was Bryson DeChambeau."
     },
     {
      "date": "2026-12-30",
@@ -1355,18 +1367,6 @@
      "category": "news",
      "headline": "Woods Sidesteps Riviera Future As Genesis Moves To Florida?",
      "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a move to PGA National. Read the full analysis here."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "TGL is back! Latest results and schedule as McIlroy and Woods feature",
-     "summary": "A look at the full schedule for the 2027 TGL season, as Tiger Woods and Rory McIlroy return for the tech-infused golf league, with every match live on."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "misidentifies random TGL fan as Tiger Woods’ son",
-     "summary": "The TGL teed off its third season on Sunday with a star-studded doubleheader featuring Tiger Woods, Rory McIlroy, Brooks Koepka, and more. The massive simulator indoor golf league played its first two matches of the season at the SoFi Center in Florida, with on broadcasting duty. One particular miscue from reminded…"
     }
    ]
   },
@@ -1541,6 +1541,12 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "Tiger Woods & Vanessa Trump Share Personal Family Moment",
+     "summary": "Tiger Woods has spent decades building a legacy as one of golf’s greatest players. The 15-time major champion has also found an important connection away from competition through his relationship with Vanessa Trump, which became public in March 2025. Since then, the couple has faced difficult personal circumstances…"
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "Y.E. Yang never hit a golf ball until age 19 and once aspired to be a bodybuilder; he beat Tiger Woods 280 to 283 to win the PGA Championship",
      "summary": "Beating Tiger Woods, Y.E. Yang became the first Asian-born man to win a major championship"
     },
@@ -1621,12 +1627,6 @@
      "category": "injury",
      "headline": "As Tiger Woods begins latest comeback, here's how golf's brightest star performed in prior attempts",
      "summary": "Woods has made more than a dozen returns to golf -- all from injuries and personal issues -- many leading to mixed results"
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods, Riviera and the Future of the Genesis Invitational",
-     "summary": "Tiger Woods hopes for another chance to win at Riviera as reports raise the possibility of a Genesis Invitational move to PGA National."
     }
    ]
   },
