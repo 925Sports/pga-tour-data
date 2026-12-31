@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-31T15:24:02Z",
+ "updated_at": "2026-12-31T16:04:03Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 199,
+  "items": 200,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
   "recent_items_matched": 162,
-  "feed_items_seen": 244
+  "feed_items_seen": 245
  },
  "players": {
   "aaronrai": {
@@ -922,8 +922,14 @@
   "justinrose": {
    "name": "Justin Rose",
    "status": "Recent Note",
-   "latest_date": "2026-12-06",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Rory McIlroy Snubbed for Major Honor Despite Masters Repeat",
+     "summary": "Rory McIlroy completed the career Grand Slam in 2025, becoming the sixth man to achieve the feat after defeating Justin Rose in a playoff at the Masters. He followed that victory by helping Europe win the Ryder Cup at Bethpage Black and receiving the Sports Personality of the Year award.The Northern Irishman added…"
+    },
     {
      "date": "2026-12-06",
      "category": "news",
@@ -1281,6 +1287,12 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "Rory McIlroy Snubbed for Major Honor Despite Masters Repeat",
+     "summary": "Rory McIlroy completed the career Grand Slam in 2025, becoming the sixth man to achieve the feat after defeating Justin Rose in a playoff at the Masters. He followed that victory by helping Europe win the Ryder Cup at Bethpage Black and receiving the Sports Personality of the Year award.The Northern Irishman added…"
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
      "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
     },
@@ -1361,12 +1373,6 @@
      "category": "news",
      "headline": "Insider Reveals PGA Tour’s ‘Hazing’ Strategy For Brooks Koepka",
      "summary": "Golf insider Gabby Herzig claims the PGA Tour 'hazed' Brooks Koepka back into the fold, a move Rory McIlroy predicted 18 months before Koepka's TGL debut."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Woods Sidesteps Riviera Future As Genesis Moves To Florida?",
-     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a move to PGA National. Read the full analysis here."
     }
    ]
   },
