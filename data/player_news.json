@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-31T16:04:03Z",
+ "updated_at": "2026-12-31T18:23:37Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 200,
+  "items": 202,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
@@ -261,6 +261,12 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "DeChambeau And McIlroy Confirm For Dubai Desert Classic",
+     "summary": "Bryson DeChambeau and Rory McIlroy are set for the Hero Dubai Desert Classic. The settlement details and field strength reveal a shifting golf landscape."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
      "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
     },
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau Announces Career News After LIV Golf Collapse",
      "summary": "The professional golf landscape is heading toward another significant transition in 2027. Several prominent players are preparing for a new season across different tours, with questions surrounding player eligibility and tournament commitments. The future of LIV Golf has also created uncertainty for several of its…"
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Bryson DeChambeau expected to give up LIV bankruptcy claim to help vendors",
-     "summary": "Bryson DeChambeau is expected to give up his LIV bankruptcy claim to help vendors still owed millions by the league, the Financial Times reported."
     }
    ]
   },
@@ -660,6 +660,12 @@
    "status": "Recent Note",
    "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Ian Poulter Raises Record $2.2M For Children’s Charity Amid Career Uncertainty",
+     "summary": "Ian Poulter secured a record $2.2 million for Dreamflight at his Orlando event, marking his biggest fundraising night since 2012 while facing an uncertain competitive future."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1287,6 +1293,18 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "DeChambeau And McIlroy Confirm For Dubai Desert Classic",
+     "summary": "Bryson DeChambeau and Rory McIlroy are set for the Hero Dubai Desert Classic. The settlement details and field strength reveal a shifting golf landscape."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Rory McIlroy’s Dream Run Faces A Hard Reality Check In 2027",
+     "summary": "Rory McIlroy chases a historic third straight Masters, but Scottie Scheffler's dominance makes the 2027 season a battle for survival."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "Rory McIlroy Snubbed for Major Honor Despite Masters Repeat",
      "summary": "Rory McIlroy completed the career Grand Slam in 2025, becoming the sixth man to achieve the feat after defeating Justin Rose in a playoff at the Masters. He followed that victory by helping Europe win the Ryder Cup at Bethpage Black and receiving the Sports Personality of the Year award.The Northern Irishman added…"
     },
@@ -1361,18 +1379,6 @@
      "category": "news",
      "headline": "McIlroy Tells Chacarra He Forced Every Birdie In Race To Dubai",
      "summary": "Rory McIlroy revealed to Eugenio Chacarra that he forced the Spaniard to match every birdie during their tight Race to Dubai finale, securing his eighth title."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Rory McIlroy And Brooks Koepka Back Florida Move For Genesis",
-     "summary": "Rory McIlroy and Brooks Koepka want the Genesis Invitational to move to Florida in 2028, citing the high number of pros living near Palm Beach Gardens."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Insider Reveals PGA Tour’s ‘Hazing’ Strategy For Brooks Koepka",
-     "summary": "Golf insider Gabby Herzig claims the PGA Tour 'hazed' Brooks Koepka back into the fold, a move Rory McIlroy predicted 18 months before Koepka's TGL debut."
     }
    ]
   },
@@ -1392,8 +1398,14 @@
   "scottiescheffler": {
    "name": "Scottie Scheffler",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "In 2026, the PGA Tour's biggest earners made money differently",
+     "summary": "Scottie Scheffler was great in every stat last season, but other big money winners overcome clear weaknesses in their game."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
