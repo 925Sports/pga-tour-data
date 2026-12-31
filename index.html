@@ -3108,66 +3108,11 @@
                 </div>
             </div>
         </div>
-        <div id="dfs-sub-4" class="hidden p-4 sm:p-6 bg-slate-50 min-h-[70vh]">
-            <div class="max-w-7xl mx-auto space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">PGA DFS Lineup Builder (DraftKings &middot; $50,000 Cap)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Build 6-golfer lineups directly from loaded DK salaries, 925 projections, ownership, and model ranks.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="pgaLbAutoFill()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800">Auto-Fill Optimal</button>
-                        <button type="button" onclick="pgaLbClear()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50">Clear</button>
-                        <button type="button" onclick="pgaLbExportCsv()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Export DK CSV</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Rem Salary</div>
-                                <div id="pga-lb-rem" class="text-base font-bold text-slate-900 tabular-nums">$50,000</div>
-                            </div>
-                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Avg / Spot</div>
-                                <div id="pga-lb-avg" class="text-base font-bold text-teal-700 tabular-nums">$8,333</div>
-                            </div>
-                            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Proj FPTS / Own</div>
-                                <div id="pga-lb-proj" class="text-sm font-bold text-slate-900 tabular-nums">0.0 &middot; 0%</div>
-                            </div>
-                        </div>
-                        <div id="pga-lb-slots" class="space-y-2"></div>
-                        <div id="pga-lb-msg" class="text-xs text-slate-500 min-h-[1.2em]"></div>
-                    </div>
-                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <input type="search" id="pga-lb-search" placeholder="Search golfer…" oninput="renderPgaLineupBuilder()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 flex-1 min-w-[160px]">
-                            <select id="pga-lb-sort" onchange="renderPgaLineupBuilder()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
-                                <option value="salary">Sort: Salary</option>
-                                <option value="fpts">Sort: Proj FPTS</option>
-                                <option value="rank">Sort: 925 Model Rank</option>
-                                <option value="value">Sort: Value (FPTS/$K)</option>
-                                <option value="own">Sort: Proj Own</option>
-                            </select>
-                            <span id="pga-lb-pool-count" class="text-xs text-slate-500"></span>
-                        </div>
-                        <div class="overflow-auto max-h-[560px] border border-slate-200 rounded-xl">
-                            <table class="modern-table w-full text-left border-collapse">
-                                <thead>
-                                    <tr>
-                                        <th class="px-3 py-2">Player</th>
-                                        <th class="px-2 py-2 text-right">Salary</th>
-                                        <th class="px-2 py-2 text-right">Proj</th>
-                                        <th class="px-2 py-2 text-right">Own%</th>
-                                        <th class="px-2 py-2 text-right">925 Rk</th>
-                                        <th class="px-2 py-2 text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="pga-lb-pool" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
+        <div id="dfs-sub-4" class="hidden p-3 sm:p-6 bg-[#F6F4EE] min-h-[70vh]">
+            <div id="pga-lb-root" class="plb-root">
+                <div class="p-8 text-center text-slate-500">
+                    <div class="spinner mx-auto mb-3"></div>
+                    Loading PGA DFS Lineup Builder…
                 </div>
             </div>
         </div>
@@ -34397,186 +34342,47 @@ window.cmClearGroup = typeof cmClearGroup === "function" ? cmClearGroup : undefi
     ).join("") || '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No sportsbook rows match.</td></tr>';
   };
 
-  // ================= 5. IN-PAGE PGA DFS LINEUP BUILDER (#dfs-sub-4) =================
-  const LB_CAP = 50000;
-  const LB_SPOTS = 6;
-  let lbLineup = [];
-
-  function getLbPool() {
-    const sources = [];
-    if (typeof cheatRows !== "undefined" && Array.isArray(cheatRows) && cheatRows.length) sources.push(cheatRows);
-    if (typeof allPlayers !== "undefined" && Array.isArray(allPlayers) && allPlayers.length) sources.push(allPlayers);
-    if (typeof dkSalaries !== "undefined" && Array.isArray(dkSalaries) && dkSalaries.length) sources.push(dkSalaries);
-    const seen = new Set();
-    const out = [];
-    for (const src of sources) {
-      for (const r of src) {
-        const name = String(r.name_adjusted || r.player_name || r.name || r.Player || r["Player Name"] || "").trim();
-        if (!name || seen.has(name.toLowerCase())) continue;
-        const sal = Number(String(r.salary || r.dk_salary || r.Salary || 0).replace(/[^0-9.]/g, ""));
-        if (!Number.isFinite(sal) || sal < 4000) continue;
-        seen.add(name.toLowerCase());
-        const fpts = Number(r.fpts || r.proj_fpts || r.fantasy_points || r["Fantasy Points"] || 0) || 0;
-        const own = Number(r.own || r.proj_own || r.ownership || r["Ownership"] || 0) || 0;
-        const rank = Number(r.rank925 || r.model_rank || r.value_rank || 999) || 999;
-        out.push({ name, sal, fpts, own, rank, val: sal > 0 ? (fpts / (sal / 1000)) : 0 });
-      }
-      if (out.length >= 6) break;
+  // ================= 5. IN-PAGE PGA DFS LINEUP BUILDER (#dfs-sub-4, lazy-loaded) =================
+  let pgaLbAssetsLoading = false;
+  function ensurePgaLbAssets(cb) {
+    if (window.__pgaLbLoaded) { if (cb) cb(); return; }
+    if (pgaLbAssetsLoading) return;
+    pgaLbAssetsLoading = true;
+    if (!document.getElementById("pga-lb-css")) {
+      const link = document.createElement("link");
+      link.id = "pga-lb-css";
+      link.rel = "stylesheet";
+      link.href = "assets/lineup-builder.css";
+      document.head.appendChild(link);
     }
-    return out;
-  }
-
-  window.renderPgaLineupBuilder = function () {
-    const slotsEl = document.getElementById("pga-lb-slots");
-    const poolEl = document.getElementById("pga-lb-pool");
-    const remEl = document.getElementById("pga-lb-rem");
-    const avgEl = document.getElementById("pga-lb-avg");
-    const projEl = document.getElementById("pga-lb-proj");
-    const cntEl = document.getElementById("pga-lb-pool-count");
-    if (!slotsEl || !poolEl) return;
-
-    const pool = getLbPool();
-    const usedSal = lbLineup.reduce((s, p) => s + p.sal, 0);
-    const remSal = LB_CAP - usedSal;
-    const spotsLeft = LB_SPOTS - lbLineup.length;
-    const avgSpot = spotsLeft > 0 ? Math.floor(remSal / spotsLeft) : 0;
-    const totFpts = lbLineup.reduce((s, p) => s + p.fpts, 0);
-    const totOwn = lbLineup.reduce((s, p) => s + p.own, 0);
-
-    if (remEl) {
-      remEl.textContent = "$" + remSal.toLocaleString();
-      remEl.className = "text-base font-bold tabular-nums " + (remSal < 0 ? "text-rose-600" : "text-slate-900");
-    }
-    if (avgEl) avgEl.textContent = spotsLeft > 0 ? ("$" + avgSpot.toLocaleString()) : "Full";
-    if (projEl) projEl.textContent = totFpts.toFixed(1) + " · " + totOwn.toFixed(1) + "%";
-
-    const slotRows = [];
-    for (let i = 0; i < LB_SPOTS; i++) {
-      const p = lbLineup[i];
-      if (p) {
-        slotRows.push(
-          '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/60">' +
-            '<div class="min-w-0">' +
-              '<div class="text-sm font-semibold text-slate-900 truncate"><span class="text-xs font-bold text-teal-700 mr-1.5">G' + (i + 1) + '</span>' + escHtml(p.name) + '</div>' +
-              '<div class="text-[11px] text-slate-500">Proj ' + p.fpts.toFixed(1) + ' · Own ' + p.own.toFixed(1) + '% · Rk ' + (p.rank < 999 ? p.rank : "—") + '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-2 flex-shrink-0">' +
-              '<span class="text-sm font-bold text-slate-800 tabular-nums">$' + p.sal.toLocaleString() + '</span>' +
-              '<button type="button" onclick="pgaLbRemove(' + i + ')" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-xs font-bold">&times;</button>' +
-            '</div>' +
-          '</div>'
-        );
-      } else {
-        slotRows.push(
-          '<div class="flex items-center justify-between px-3 py-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400">' +
-            '<span>G' + (i + 1) + ' &mdash; Empty golfer slot</span><span>Select from pool &rarr;</span>' +
-          '</div>'
-        );
-      }
-    }
-    slotsEl.innerHTML = slotRows.join("");
-
-    const q = (document.getElementById("pga-lb-search")?.value || "").trim().toLowerCase();
-    const srt = document.getElementById("pga-lb-sort")?.value || "salary";
-    const inNames = new Set(lbLineup.map((p) => p.name.toLowerCase()));
-
-    let filtered = pool.filter((p) => !q || p.name.toLowerCase().includes(q));
-    filtered.sort((a, b) => {
-      if (srt === "fpts") return b.fpts - a.fpts;
-      if (srt === "rank") return a.rank - b.rank;
-      if (srt === "value") return b.val - a.val;
-      if (srt === "own") return b.own - a.own;
-      return b.sal - a.sal;
+    const loadJs = (src, next) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = false;
+      s.onload = next || null;
+      document.body.appendChild(s);
+    };
+    loadJs("assets/lineup-builder-core.js", () => {
+      loadJs("assets/lineup-builder.js", () => {
+        if (cb) cb();
+      });
     });
-    if (cntEl) cntEl.textContent = filtered.length + " golfers";
-
-    poolEl.innerHTML = filtered.slice(0, 180).map((p) => {
-      const added = inNames.has(p.name.toLowerCase());
-      const tooExp = !added && (spotsLeft <= 0 || p.sal > remSal);
-      return '<tr class="' + (added ? "bg-teal-50/60" : "") + '">' +
-        '<td class="px-3 py-2 font-medium text-slate-900">' + escHtml(p.name) + '</td>' +
-        '<td class="px-2 py-2 text-right tabular-nums font-semibold">$' + p.sal.toLocaleString() + '</td>' +
-        '<td class="px-2 py-2 text-right tabular-nums">' + (p.fpts ? p.fpts.toFixed(1) : "—") + '</td>' +
-        '<td class="px-2 py-2 text-right tabular-nums">' + (p.own ? p.own.toFixed(1) + "%" : "—") + '</td>' +
-        '<td class="px-2 py-2 text-right tabular-nums text-teal-700 font-semibold">' + (p.rank < 999 ? p.rank : "—") + '</td>' +
-        '<td class="px-2 py-2 text-center">' +
-          (added
-            ? '<button type="button" onclick="pgaLbRemoveByName(' + JSON.stringify(p.name) + ')" class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">Remove</button>'
-            : '<button type="button" ' + (tooExp ? "disabled " : "") + 'onclick="pgaLbAdd(' + JSON.stringify(p.name) + ')" class="px-2.5 py-0.5 rounded text-xs font-semibold ' + (tooExp ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-teal-700 text-white hover:bg-teal-800") + '">+ Add</button>') +
-        '</td>' +
-      '</tr>';
-    }).join("") || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No DK salary pool loaded yet.</td></tr>';
-  };
-
+  }
+  window.renderPgaLineupBuilder = function () { ensurePgaLbAssets(); };
   window.pgaLbAdd = function (name) {
-    if (lbLineup.length >= LB_SPOTS) return;
-    const pool = getLbPool();
-    const p = pool.find((x) => x.name === name);
-    if (!p) return;
-    if (lbLineup.some((x) => x.name === name)) return;
-    lbLineup.push(p);
-    window.renderPgaLineupBuilder();
+    window.__pgaLbPendingActions = window.__pgaLbPendingActions || [];
+    window.__pgaLbPendingActions.push({ type: "lock", name });
+    ensurePgaLbAssets();
   };
-  window.pgaLbRemove = function (idx) {
-    lbLineup.splice(idx, 1);
-    window.renderPgaLineupBuilder();
+  window.pgaLbLock = window.pgaLbAdd;
+  window.pgaLbBoost = function (name) {
+    window.__pgaLbPendingActions = window.__pgaLbPendingActions || [];
+    window.__pgaLbPendingActions.push({ type: "boost", name });
+    ensurePgaLbAssets();
   };
-  window.pgaLbRemoveByName = function (name) {
-    lbLineup = lbLineup.filter((p) => p.name !== name);
-    window.renderPgaLineupBuilder();
-  };
-  window.pgaLbClear = function () {
-    lbLineup = [];
-    const m = document.getElementById("pga-lb-msg");
-    if (m) m.textContent = "";
-    window.renderPgaLineupBuilder();
-  };
-  window.pgaLbAutoFill = function () {
-    const pool = getLbPool();
-    const m = document.getElementById("pga-lb-msg");
-    if (pool.length < LB_SPOTS) {
-      if (m) m.textContent = "Need at least 6 golfers with DK salaries loaded.";
-      return;
-    }
-    const lockedNames = new Set(lbLineup.map((p) => p.name));
-    const remSpots = LB_SPOTS - lbLineup.length;
-    if (remSpots <= 0) {
-      if (m) m.textContent = "Lineup already has 6 golfers.";
-      return;
-    }
-    const avail = pool.filter((p) => !lockedNames.has(p.name));
-    const scoreOf = (p) => p.fpts > 0 ? p.fpts : Math.max(1, 200 - p.rank);
-    avail.sort((a, b) => (scoreOf(b) / b.sal) - (scoreOf(a) / a.sal));
-    const minSal = Math.min(...avail.map((p) => p.sal));
-    const picked = lbLineup.slice();
-    let capLeft = LB_CAP - picked.reduce((s, p) => s + p.sal, 0);
-    for (let s = 0; s < remSpots; s++) {
-      const reserve = (remSpots - 1 - s) * minSal;
-      const cand = avail.find((p) => !picked.includes(p) && p.sal <= (capLeft - reserve));
-      if (!cand) break;
-      picked.push(cand);
-      capLeft -= cand.sal;
-    }
-    lbLineup = picked;
-    if (m) m.textContent = lbLineup.length === LB_SPOTS ? "Auto-filled optimal 6-golfer lineup under $50,000." : "Could not complete 6 golfers under remaining cap.";
-    window.renderPgaLineupBuilder();
-  };
-  window.pgaLbExportCsv = function () {
-    const m = document.getElementById("pga-lb-msg");
-    if (lbLineup.length !== LB_SPOTS) {
-      if (m) m.textContent = "Add all 6 golfers before exporting CSV.";
-      return;
-    }
-    const csv = "G,G,G,G,G,G\n" + lbLineup.map((p) => '"' + p.name.replace(/"/g, '""') + '"').join(",") + "\n";
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "925-pga-dk-lineup.csv";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    if (m) m.textContent = "Exported 925-pga-dk-lineup.csv";
-  };
+  window.pgaLbClear = function () { ensurePgaLbAssets(); };
+  window.pgaLbAutoFill = function () { ensurePgaLbAssets(); };
+  window.pgaLbExportCsv = function () { ensurePgaLbAssets(); };
 })();
 
 </script>
