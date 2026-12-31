@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-30T21:54:26Z",
+ "updated_at": "2026-12-31T03:24:17Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 197,
+  "items": 198,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 167,
+  "recent_items_matched": 168,
   "feed_items_seen": 245
  },
  "players": {
@@ -652,8 +652,14 @@
   "ianpoulter": {
    "name": "Ian Poulter",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Ian Poulter Hits $2.2M Dreamflight Charity Record With Live Auction",
+     "summary": "Ian Poulter cleared his Orlando home to raise a record $2.2 million for sick children, proving his impact goes far beyond the fairway."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -1524,8 +1530,26 @@
   "tigerwoods": {
    "name": "Tiger Woods",
    "status": "Injury Watch",
-   "latest_date": "2026-12-30",
+   "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "‘Gotta Keep This Job’: Tiger Woods Left in Stitches as Reporter Makes Honest Plea After Unexpected Question",
+     "summary": "Tiger Woods has faced some of golf’s toughest questions over the years. And he has answered them all."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "At 51, Tiger Woods’ Greatest Legacy Is Bigger Than Golf",
+     "summary": "On Tiger Woods’ 51st birthday, explore how his influence reshaped golf and how TGR Foundation is opening doors for a generation of students."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Tiger Woods Gets Blunt Reality Check on 51st Birthday",
+     "summary": "One fellow professional has some serious doubts about Tiger Woods' future, along with an interesting theory about his comeback."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -1597,24 +1621,6 @@
      "category": "news",
      "headline": "Tiger Woods Sidesteps Riviera Future As Players Push For Florida Move",
      "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a potential Genesis move to PGA National."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "10 Incredible Tiger Woods Stats as He Turns 51",
-     "summary": "Tiger Woods turns 51 on Dec. 30. These 10 verified career statistics put his historic PGA Tour dominance into perspective."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "‘Should Hang Up His Clubs’: Tiger Woods Gets Blunt Verdict From TV Personality Over 2027 Plans",
-     "summary": "It took over two years for Tiger Woodsto return to competitive golf. Many were excited while others were skeptical about whether the 15-time major champion had anything left in the tank."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods' rollercoaster year ended with a hint of hope",
-     "summary": "Tiger Woods' turbulent 2026 ended with his first tournament start in more than two years and something to chase in 2027."
     }
    ]
   },
