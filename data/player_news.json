@@ -1,8 +1,8 @@
 {
- "updated_at": "2027-01-01T03:24:31Z",
+ "updated_at": "2027-01-01T06:24:32Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 208,
+  "items": 209,
   "wd_alerts": 13,
   "injury_watch": 0,
   "active_alerts": 13,
@@ -256,8 +256,14 @@
   "brysondechambeau": {
    "name": "Bryson DeChambeau",
    "status": "Recent Note",
-   "latest_date": "2026-12-31",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Bryson DeChambeau Has One Advantage Over Jon Rahm Amid LIV Golf Exit",
+     "summary": "A significant difference between Bryson DeChambeau and Jon Rahm's LIV Golf exit agreements could have implications for Tiger Woods and Rory McIlroy's indoor golf league."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau’s $15M LIV Golf Bankruptcy Claim",
      "summary": "Bryson DeChambeau and Talor Gooch have reportedly filed to subordinate LIV Golf bankruptcy claims, with unpaid vendors potentially benefiting."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "How Scottie Scheffler’s earnings per PGA Tour start since 2022 compare with Bryson DeChambeau and Jon Rahm on LIV",
-     "summary": "Scottie Scheffler now leads the way on the list for all-time earnings on the PGA Tour, with the world number one receiving more than $130 million in prize money during his career. Scheffler has been a dominant force in recent years."
     }
    ]
   },
@@ -866,8 +866,14 @@
   "jonrahm": {
    "name": "Jon Rahm",
    "status": "WD",
-   "latest_date": "2026-12-31",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Bryson DeChambeau Has One Advantage Over Jon Rahm Amid LIV Golf Exit",
+     "summary": "A significant difference between Bryson DeChambeau and Jon Rahm's LIV Golf exit agreements could have implications for Tiger Woods and Rory McIlroy's indoor golf league."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1590,8 +1596,20 @@
   "tigerwoods": {
    "name": "Tiger Woods",
    "status": "Recent Note",
-   "latest_date": "2026-12-31",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Bryson DeChambeau Has One Advantage Over Jon Rahm Amid LIV Golf Exit",
+     "summary": "A significant difference between Bryson DeChambeau and Jon Rahm's LIV Golf exit agreements could have implications for Tiger Woods and Rory McIlroy's indoor golf league."
+    },
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Tiger Woods’ Vision for Golf Draws Word of Caution From Major Champion",
+     "summary": "A fellow major champion supports Tiger Woods' vision for the future of golf but believes the sport cannot afford to overlook one important consideration."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1669,18 +1687,6 @@
      "category": "news",
      "headline": "Tiger Woods turns 51: His incredible career by the numbers, from 82 PGA Tour wins to $1.5 billion",
      "summary": "Tiger Woods has 82 PGA Tour victories, tied for the most all-time. That's just one of the many amazing numbers Woods has stacked up in his career."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "‘Would Be a Big Blow’: Tiger Woods’ Genesis Invitational Receives Message for Saving Riviera Amid Venue Uncertainty",
-     "summary": "Just the other day, Tiger Woods was reminiscing about the good old days at Riviera Country Club. The Genesis Invitational host was asked about the speculation that the iconic venue could be dropped from the PGA Tour schedule as early as 2028, when the Tour transitions to its new two-tier system."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "Tiger Woods Turns 51 After a Tumultuous Year of Legal Trouble, Heartache and a Comeback",
-     "summary": "From some of the most difficult moments of his personal life to milestones worth celebrating, the golf legend has had quite a year."
     }
    ]
   },
