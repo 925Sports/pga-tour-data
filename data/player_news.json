@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-01T21:23:55Z",
+ "updated_at": "2027-01-01T22:00:26Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 210,
+  "items": 211,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 159,
+  "recent_items_matched": 157,
   "feed_items_seen": 245
  },
  "players": {
@@ -639,8 +639,14 @@
   "hidekimatsuyama": {
    "name": "Hideki Matsuyama",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "‘Win All the Courses’: Tiger Woods’ Legacy at 3 Iconic PGA Tour Venues Becomes Major Champion’s Target",
+     "summary": "Hideki Matsuyama finished four places ahead of Tiger Woods at the Hero World Challenge. But the Japanese star isn’t content with simply getting the better of the 15-time major champion once."
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -1612,6 +1618,12 @@
     },
     {
      "date": "2027-01-01",
+     "category": "news",
+     "headline": "‘Win All the Courses’: Tiger Woods’ Legacy at 3 Iconic PGA Tour Venues Becomes Major Champion’s Target",
+     "summary": "Hideki Matsuyama finished four places ahead of Tiger Woods at the Hero World Challenge. But the Japanese star isn’t content with simply getting the better of the 15-time major champion once."
+    },
+    {
+     "date": "2027-01-01",
      "category": "injury",
      "headline": "Kai Trump’s Sweet Birthday Love For Tiger Woods Shines Bright",
      "summary": "See why 19-year-old Kai Trump called Tiger Woods the 'Goat' in a touching birthday post. Read about their bond, her injury, and family support."
@@ -1687,12 +1699,6 @@
      "category": "news",
      "headline": "DeChambeau Targets Woods And McIlroy For Break 50 YouTube Series",
      "summary": "Bryson DeChambeau names Tiger Woods and Rory McIlroy as dream guests for his Break 50 series, despite past tensions and LIV Golf fallout."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "Tiger Woods turns 51: Ranking all 15 of his major championship victories, from worst to best",
-     "summary": "Tiger Woods has won 15 major championships, second to only Jack Nicklaus all-time. But which wins are the best of his career?"
     }
    ]
   },
@@ -1843,16 +1849,16 @@
    "summary": "Justin Thomas and wife Jill are preparing for a major family milestone as the PGA Tour star recovers from a back injury."
   },
   {
-   "player": "Neal Shipley",
-   "key": "nealshipley",
+   "player": "Aaron Wise",
+   "key": "aaronwise",
    "date": "2026-12-13",
    "category": "wd",
    "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
    "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
   },
   {
-   "player": "Aaron Wise",
-   "key": "aaronwise",
+   "player": "Neal Shipley",
+   "key": "nealshipley",
    "date": "2026-12-13",
    "category": "wd",
    "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
