@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-01T13:24:03Z",
+ "updated_at": "2027-01-01T14:23:31Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 209,
   "wd_alerts": 13,
   "injury_watch": 0,
   "active_alerts": 13,
-  "recent_items_matched": 160,
+  "recent_items_matched": 162,
   "feed_items_seen": 245
  },
  "players": {
@@ -1428,8 +1428,14 @@
   "scottiescheffler": {
    "name": "Scottie Scheffler",
    "status": "Recent Note",
-   "latest_date": "2026-12-31",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Scottie Scheffler should have one big concern ahead of the 2027 PGA Tour season",
+     "summary": "There is no doubt that Scottie Scheffler has been the dominant player in professional golf over the past five years. Since February 2022, Scheffler has won 22 PGA Tour titles, including an impressive four major championships."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1513,12 +1519,6 @@
      "category": "news",
      "headline": "2026 Hero World Challenge predictions, preview, picks: Tiger Woods, Scottie Scheffler headline Bahamas field",
      "summary": "Woods welcomes 20 players to The Bahamas for his annual event in December"
-    },
-    {
-     "date": "2026-11-24",
-     "category": "news",
-     "headline": "Scottie Scheffler, Cameron Young and Wyndham Clark headline PGA Tour Player of the Year award nominees",
-     "summary": "Scheffler can join Tiger Woods as the only player to win the award in five straight seasons"
     }
    ]
   },
