@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-01T14:23:31Z",
+ "updated_at": "2027-01-01T15:23:47Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 209,
   "wd_alerts": 13,
   "injury_watch": 0,
   "active_alerts": 13,
-  "recent_items_matched": 162,
+  "recent_items_matched": 161,
   "feed_items_seen": 245
  },
  "players": {
@@ -1323,6 +1323,12 @@
     {
      "date": "2027-01-01",
      "category": "news",
+     "headline": "2027 New Year’s resolutions: Our picks for Charley Hull to Rory McIlroy",
+     "summary": "Before we sign the 2026 scorecard, let’s revisit a few moments that some of the world’s best golfers gave us and provide some friendly resolutions for the New Year."
+    },
+    {
+     "date": "2027-01-01",
+     "category": "news",
      "headline": "Rory McIlroy Suffers Knighthood Snub Again Despite Getting Tax Clearance",
      "summary": "Rory McIlroy has completed golf. From major titles to a career Grand Slam and Ryder Cup triumphs, the Northern Irishman has won almost everything most golfers can only dream of."
     },
@@ -1403,12 +1409,6 @@
      "category": "news",
      "headline": "McIlroy: DeChambeau would bring 'eyeballs' to DP World Tour",
      "summary": ""
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Tiger Woods Sidesteps Riviera Future As Players Push For Florida Move",
-     "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a potential Genesis move to PGA National."
     }
    ]
   },
@@ -1611,6 +1611,12 @@
      "summary": "A fellow major champion supports Tiger Woods' vision for the future of golf but believes the sport cannot afford to overlook one important consideration."
     },
     {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "These 8 things will make 2027 the best golf year yet",
+     "summary": "St. Andrews, Pebble Beach, Tiger Woods and an Irish Ryder Cup headline 2027. Smash them all together and we might have golf's best year yet."
+    },
+    {
      "date": "2026-12-31",
      "category": "news",
      "headline": "Tiger Woods Leaves Reporter Pleading for His Job in Hilarious Exchange",
@@ -1681,12 +1687,6 @@
      "category": "news",
      "headline": "Tiger Woods 51st birthday: What can legendary player achieve next in 2027?",
      "summary": "Tiger Woods celebrates his 51st birthday on Wednesday. Here's a timeline of events that made up his last year and a look forward to 2027 as he continues to ramp up toward a competitive playing schedule."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "Tiger Woods turns 51: His incredible career by the numbers, from 82 PGA Tour wins to $1.5 billion",
-     "summary": "Tiger Woods has 82 PGA Tour victories, tied for the most all-time. That's just one of the many amazing numbers Woods has stacked up in his career."
     }
    ]
   },
