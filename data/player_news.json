@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-01T15:23:47Z",
+ "updated_at": "2027-01-01T18:23:49Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 209,
   "wd_alerts": 13,
-  "injury_watch": 0,
-  "active_alerts": 13,
-  "recent_items_matched": 161,
+  "injury_watch": 1,
+  "active_alerts": 14,
+  "recent_items_matched": 162,
   "feed_items_seen": 245
  },
  "players": {
@@ -261,6 +261,12 @@
     {
      "date": "2027-01-01",
      "category": "news",
+     "headline": "Bryson DeChambeau Has Personal News Emerge After LIV Golf Exit",
+     "summary": "With the LIV Golf drama behind him, Bryson DeChambeau is entering the next phase of his career. Now focused on the future, DeChambeau, a two-time U.S. Open winner, is building a new competitive schedule leading up to 2027 after LIV Golf collapsed.His upcoming return to the DP World Tour has also sparked interest…"
+    },
+    {
+     "date": "2027-01-01",
+     "category": "news",
      "headline": "Bryson DeChambeau Has One Advantage Over Jon Rahm Amid LIV Golf Exit",
      "summary": "A significant difference between Bryson DeChambeau and Jon Rahm's LIV Golf exit agreements could have implications for Tiger Woods and Rory McIlroy's indoor golf league."
     },
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "DeChambeau forfeiting bankruptcy claims against LIV Golf",
      "summary": "Bryson DeChambeau and Talor Gooch are giving up their repayment claims from LIV Golf as the league winds down operations in a New Jersey bankruptcy court.In an agreement filed Monday, DeChambeau would subordinate nearly $15 million in an unsecured creditor claim, putting him at the back of the line for other creditors."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Bryson DeChambeau’s $15M LIV Golf Bankruptcy Claim",
-     "summary": "Bryson DeChambeau and Talor Gooch have reportedly filed to subordinate LIV Golf bankruptcy claims, with unpaid vendors potentially benefiting."
     }
    ]
   },
@@ -1323,6 +1323,18 @@
     {
      "date": "2027-01-01",
      "category": "news",
+     "headline": "Rory McIlroy’s 2026 Fitness Data Changes How We View Golf",
+     "summary": "Rory McIlroy walked 45.5 miles at the 2026 Masters. New WHOOP data shows his physical load is unmatched, proving he wins despite putting struggles."
+    },
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Rory McIlroy Has Eye-Opening Numbers Emerge From 2026 Season",
+     "summary": "Rory McIlroy is preparing for another significant year as professional golf enters 2027. The Northern Irishman faces several major challenges, including prestigious tournaments and another Ryder Cup appearance.McIlroy enjoyed another memorable campaign in 2026, collecting important achievements across the PGA Tour…"
+    },
+    {
+     "date": "2027-01-01",
+     "category": "news",
      "headline": "2027 New Year’s resolutions: Our picks for Charley Hull to Rory McIlroy",
      "summary": "Before we sign the 2026 scorecard, let’s revisit a few moments that some of the world’s best golfers gave us and provide some friendly resolutions for the New Year."
     },
@@ -1397,18 +1409,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau Puts Bitter Rivalry Aside as He Names Rory McIlroy as Dream Guest for Break 50",
      "summary": "It was 2016, and the PGA Tour stars we know today were still the new kids on the block. One of them was Bryson DeChambeau."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "McIlroy eyes Masters history before home Ryder Cup",
-     "summary": "NI looks at a big year for Irish men's golf in 2027 as Rory McIlroy eyes Masters history before Adare Manor stages the Ryder Cup."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "McIlroy: DeChambeau would bring 'eyeballs' to DP World Tour",
-     "summary": ""
     }
    ]
   },
@@ -1595,9 +1595,15 @@
   },
   "tigerwoods": {
    "name": "Tiger Woods",
-   "status": "Recent Note",
+   "status": "Injury Watch",
    "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "injury",
+     "headline": "Kai Trump’s Sweet Birthday Love For Tiger Woods Shines Bright",
+     "summary": "See why 19-year-old Kai Trump called Tiger Woods the 'Goat' in a touching birthday post. Read about their bond, her injury, and family support."
+    },
     {
      "date": "2027-01-01",
      "category": "news",
@@ -1681,12 +1687,6 @@
      "category": "news",
      "headline": "Tiger Woods turns 51: Ranking all 15 of his major championship victories, from worst to best",
      "summary": "Tiger Woods has won 15 major championships, second to only Jack Nicklaus all-time. But which wins are the best of his career?"
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "Tiger Woods 51st birthday: What can legendary player achieve next in 2027?",
-     "summary": "Tiger Woods celebrates his 51st birthday on Wednesday. Here's a timeline of events that made up his last year and a look forward to 2027 as he continues to ramp up toward a competitive playing schedule."
     }
    ]
   },
@@ -1812,6 +1812,14 @@
   }
  },
  "recent_alerts": [
+  {
+   "player": "Tiger Woods",
+   "key": "tigerwoods",
+   "date": "2027-01-01",
+   "category": "injury",
+   "headline": "Kai Trump’s Sweet Birthday Love For Tiger Woods Shines Bright",
+   "summary": "See why 19-year-old Kai Trump called Tiger Woods the 'Goat' in a touching birthday post. Read about their bond, her injury, and family support."
+  },
   {
    "player": "Jon Rahm",
    "key": "jonrahm",
