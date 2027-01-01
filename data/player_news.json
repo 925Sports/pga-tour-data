@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-31T21:24:03Z",
+ "updated_at": "2027-01-01T01:15:59Z",
  "summary": {
   "golfers_with_news": 78,
-  "items": 207,
+  "items": 208,
   "wd_alerts": 13,
-  "injury_watch": 1,
-  "active_alerts": 14,
-  "recent_items_matched": 163,
+  "injury_watch": 0,
+  "active_alerts": 13,
+  "recent_items_matched": 161,
   "feed_items_seen": 245
  },
  "players": {
@@ -1317,6 +1317,12 @@
     {
      "date": "2026-12-31",
      "category": "news",
+     "headline": "'He Went Over and Above': Rory McIlroy's Hidden Class Act Comes to Light After Former Tour Pro Claps Back at Criticism",
+     "summary": "Rory McIlroy has always been outspoken about his opinions. Often, many people disagree with his views, which is why they may start to dislike him."
+    },
+    {
+     "date": "2026-12-31",
+     "category": "news",
      "headline": "DeChambeau And McIlroy Lock In Dubai Desert Classic Lineup",
      "summary": "Bryson DeChambeau and Rory McIlroy confirm their spots for the Hero Dubai Desert Classic, marking a major field for the January 2027 event."
     },
@@ -1397,12 +1403,6 @@
      "category": "news",
      "headline": "Rory McIlroy Praises Eugenio Chacarra After Race To Dubai Thriller",
      "summary": "Rory McIlroy shares private words with Eugenio Chacarra after a tight season finale. See how the Ryder Cup future looks for the Spanish star."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Insider Says PGA Tour Almost Hazed Brooks Koepka Back",
-     "summary": "An insider claims the PGA Tour nearly hazed Brooks Koepka during his return, while Rory McIlroy admits he knew Koepka was joining TGL months in advance."
     }
    ]
   },
@@ -1424,6 +1424,12 @@
    "status": "Recent Note",
    "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Scottie Scheffler Gets ‘Bold’ 2027 Prediction, But With 1 Cruel Twist",
+     "summary": "Scottie Scheffler has set an extraordinarily high standard for himself on the PGA Tour, and a bold new prediction from sees the golf superstar enjoying more success in 2027. But the prediction comes with one particularly cruel twist that could overshadow even an otherwise stellar season. For all the success…"
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1583,9 +1589,15 @@
   },
   "tigerwoods": {
    "name": "Tiger Woods",
-   "status": "Injury Watch",
+   "status": "Recent Note",
    "latest_date": "2026-12-31",
    "items": [
+    {
+     "date": "2026-12-31",
+     "category": "news",
+     "headline": "Tiger Woods Leaves Reporter Pleading for His Job in Hilarious Exchange",
+     "summary": "As it turns out, some of Tiger Woods' former Ryder Cup teammates might understand why he was so reluctant to answer."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1669,12 +1681,6 @@
      "category": "news",
      "headline": "Tiger Woods Turns 51 After a Tumultuous Year of Legal Trouble, Heartache and a Comeback",
      "summary": "From some of the most difficult moments of his personal life to milestones worth celebrating, the golf legend has had quite a year."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "injury",
-     "headline": "As Tiger Woods begins latest comeback, here's how golf's brightest star performed in prior attempts",
-     "summary": "Woods has made more than a dozen returns to golf -- all from injuries and personal issues -- many leading to mixed results"
     }
    ]
   },
@@ -1800,14 +1806,6 @@
   }
  },
  "recent_alerts": [
-  {
-   "player": "Tiger Woods",
-   "key": "tigerwoods",
-   "date": "2026-12-29",
-   "category": "injury",
-   "headline": "As Tiger Woods begins latest comeback, here's how golf's brightest star performed in prior attempts",
-   "summary": "Woods has made more than a dozen returns to golf -- all from injuries and personal issues -- many leading to mixed results"
-  },
   {
    "player": "Jon Rahm",
    "key": "jonrahm",
