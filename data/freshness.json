@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:08:07Z",
+  "generated_at": "2027-01-01T00:09:30Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -164,25 +164,25 @@
     },
     "dg_schedule.csv": {
       "status": "ok",
-      "rows": 93,
-      "bytes": 14846,
+      "rows": 165,
+      "bytes": 29029,
       "git_commit": "24a763c",
       "git_updated_at": "2026-12-31T23:54:08Z",
       "latest_date": "2027-11-11",
       "latest_date_column": "start_date",
-      "event": "The American Express",
+      "event": "Sony Open in Hawaii",
       "event_column": "event_name",
       "events_all": [
-        "The American Express",
+        "Sony Open in Hawaii",
         "3M Open",
         "AT&T Pebble Beach Pro-Am",
-        "Arnold Palmer Invitational presented by Mastercard",
+        "Arnold Palmer Invitational",
+        "Austin Championship",
         "BMW Championship",
-        "Cadillac Championship",
-        "Charles Schwab Challenge",
-        "Cognizant Classic in The Palm Beaches",
-        "Corales Puntacana Championship",
-        "FedEx St. Jude Championship"
+        "Bank of Utah Championship",
+        "Baycurrent Classic",
+        "Biltmore Championship Asheville",
+        "Butterfield Bermuda Championship"
       ],
       "notes": []
     },
@@ -237,7 +237,7 @@
     "exchange_odds.csv": {
       "status": "ok",
       "rows": 108,
-      "bytes": 17348,
+      "bytes": 17345,
       "git_commit": "24a763c",
       "git_updated_at": "2026-12-31T23:54:08Z",
       "event": "Masters Tournament",
@@ -1021,7 +1021,7 @@
     "upcoming_event_previews.json": {
       "status": "ok",
       "rows": 6,
-      "bytes": 455649,
+      "bytes": 440117,
       "git_commit": "24a763c",
       "git_updated_at": "2026-12-31T23:54:08Z",
       "notes": []
