@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T06:24:32Z",
+ "updated_at": "2027-01-01T07:23:40Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 209,
@@ -1318,8 +1318,14 @@
   "rorymcilroy": {
    "name": "Rory McIlroy",
    "status": "Recent Note",
-   "latest_date": "2026-12-31",
+   "latest_date": "2027-01-01",
    "items": [
+    {
+     "date": "2027-01-01",
+     "category": "news",
+     "headline": "Rory McIlroy Suffers Knighthood Snub Again Despite Getting Tax Clearance",
+     "summary": "Rory McIlroy has completed golf. From major titles to a career Grand Slam and Ryder Cup triumphs, the Northern Irishman has won almost everything most golfers can only dream of."
+    },
     {
      "date": "2026-12-31",
      "category": "news",
@@ -1403,12 +1409,6 @@
      "category": "news",
      "headline": "Tiger Woods Sidesteps Riviera Future As Players Push For Florida Move",
      "summary": "Tiger Woods dodges questions about Riviera's future while Rory McIlroy and Brooks Koepka back a potential Genesis move to PGA National."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "Rory McIlroy Praises Eugenio Chacarra After Race To Dubai Thriller",
-     "summary": "Rory McIlroy shares private words with Eugenio Chacarra after a tight season finale. See how the Ryder Cup future looks for the Spanish star."
     }
    ]
   },
