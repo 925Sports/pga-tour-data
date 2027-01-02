@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:07:28Z",
+  "generated_at": "2027-01-02T14:08:55Z",
   "note": "git_updated_at = last commit touching the file. source_updated_at = timestamp column inside the file (may be the pipeline run time). latest_date / event = content-based signals of which slate/date the data actually covers.",
   "files": {
     "betting_odds.csv": {
@@ -237,7 +237,7 @@
     "exchange_odds.csv": {
       "status": "ok",
       "rows": 108,
-      "bytes": 17336,
+      "bytes": 17337,
       "git_commit": "e87299a",
       "git_updated_at": "2027-01-02T13:54:31Z",
       "event": "Masters Tournament",
