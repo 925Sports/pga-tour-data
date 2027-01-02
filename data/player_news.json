@@ -1,8 +1,8 @@
 {
- "updated_at": "2027-01-02T12:23:28Z",
+ "updated_at": "2027-01-02T15:11:13Z",
  "summary": {
-  "golfers_with_news": 81,
-  "items": 215,
+  "golfers_with_news": 82,
+  "items": 216,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
@@ -65,6 +65,19 @@
      "category": "news",
      "headline": "Fitzpatrick & Woad win Grant Thornton Invitational",
      "summary": "English pair Alex Fitzpatrick and Lottie Woad finish 28 under to win the 2026 Grant Thornton Invitational."
+    }
+   ]
+  },
+  "anthonykim": {
+   "name": "Anthony Kim",
+   "status": "Recent Note",
+   "latest_date": "2027-01-02",
+   "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "The most memorable victories of 2026: Rory, Nelly, Anthony Kim and more",
+     "summary": "Here are the most memorable victories of 2026. Among the winners are Rory McIlroy, Nelly Korda and Anthony Kim."
     }
    ]
   },
@@ -1384,6 +1397,12 @@
      "summary": "Rory McIlroy has already written his name in the golf history books. McIlroy became only the sixth man in history to complete the career Grand Slam after winning The Masters in 2025."
     },
     {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "The most memorable victories of 2026: Rory, Nelly, Anthony Kim and more",
+     "summary": "Here are the most memorable victories of 2026. Among the winners are Rory McIlroy, Nelly Korda and Anthony Kim."
+    },
+    {
      "date": "2027-01-01",
      "category": "news",
      "headline": "Rory McIlroy Leads Scheffler And Rahm With 50 Million Off Course",
@@ -1460,12 +1479,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
      "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
-    },
-    {
-     "date": "2026-12-31",
-     "category": "news",
-     "headline": "Rory McIlroy named the one current player he would turn around to watch hit golf balls on the range",
-     "summary": "Rory McIlroy is arguably the best golfer to watch in the current game when the six-time major champion is in full flight. McIlroy’s place in history is already secured."
     }
    ]
   },
