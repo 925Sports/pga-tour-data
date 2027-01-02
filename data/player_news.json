@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T09:24:25Z",
+ "updated_at": "2027-01-02T12:23:28Z",
  "summary": {
   "golfers_with_news": 81,
   "items": 215,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 159,
+  "recent_items_matched": 160,
   "feed_items_seen": 245
  },
  "players": {
@@ -1375,8 +1375,14 @@
   "rorymcilroy": {
    "name": "Rory McIlroy",
    "status": "Recent Note",
-   "latest_date": "2027-01-01",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Trey Wingo says whether Rory McIlroy will win at least 10 major championships",
+     "summary": "Rory McIlroy has already written his name in the golf history books. McIlroy became only the sixth man in history to complete the career Grand Slam after winning The Masters in 2025."
+    },
     {
      "date": "2027-01-01",
      "category": "news",
@@ -1460,12 +1466,6 @@
      "category": "news",
      "headline": "Rory McIlroy named the one current player he would turn around to watch hit golf balls on the range",
      "summary": "Rory McIlroy is arguably the best golfer to watch in the current game when the six-time major champion is in full flight. McIlroy’s place in history is already secured."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "McIlroy eyes Masters history in 2027 before home Ryder Cup",
-     "summary": "NI looks at a big year for Irish men's golf in 2027 as Rory McIlroy eyes Masters history before Adare Manor stages the Ryder Cup."
     }
    ]
   },
