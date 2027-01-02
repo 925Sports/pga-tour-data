@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T20:34:23Z",
+ "updated_at": "2027-01-02T21:23:46Z",
  "summary": {
   "golfers_with_news": 84,
   "items": 222,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 161,
+  "recent_items_matched": 162,
   "feed_items_seen": 245
  },
  "players": {
@@ -1430,6 +1430,12 @@
     {
      "date": "2027-01-02",
      "category": "news",
+     "headline": "‘We’ve Lost the Plot a Little’: Golf Pro Takes Subtle Dig at Rory McIlroy While Explaining YouTube Golf’s Appeal",
+     "summary": "Sean Walsh spent years chasing a place on the PGA Tour before finding another route through YouTube golf. Now competing on Your Golf Tour (YGT), he has a different perspective on what makes professional golf entertaining."
+    },
+    {
+     "date": "2027-01-02",
+     "category": "news",
      "headline": "DeChambeau Signals LIV Exit With Nostalgic 2026 Tribute And New Media Push",
      "summary": "Bryson DeChambeau reflects on a historic 2026 with an emotional Instagram post while eyeing Tiger Woods and Rory McIlroy for his growing YouTube channel."
     },
@@ -1510,12 +1516,6 @@
      "category": "news",
      "headline": "DeChambeau And McIlroy Confirm For Dubai Desert Classic",
      "summary": "Bryson DeChambeau and Rory McIlroy are set for the Hero Dubai Desert Classic. The settlement details and field strength reveal a shifting golf landscape."
-    },
-    {
-     "date": "2026-12-31",
-     "category": "news",
-     "headline": "Rory McIlroy’s Dream Run Faces A Hard Reality Check In 2027",
-     "summary": "Rory McIlroy chases a historic third straight Masters, but Scottie Scheffler's dominance makes the 2027 season a battle for survival."
     }
    ]
   },
