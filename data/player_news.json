@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T02:23:27Z",
+ "updated_at": "2027-01-02T05:14:40Z",
  "summary": {
-  "golfers_with_news": 78,
-  "items": 211,
+  "golfers_with_news": 79,
+  "items": 213,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 156,
+  "recent_items_matched": 158,
   "feed_items_seen": 245
  },
  "players": {
@@ -256,8 +256,14 @@
   "brysondechambeau": {
    "name": "Bryson DeChambeau",
    "status": "Recent Note",
-   "latest_date": "2027-01-01",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Bryson DeChambeau Offered to Help Raise Money for LIV Golf, Report Says",
+     "summary": "Bryson DeChambeau offered to join BC Partners at fundraising meetings, the Financial Times reports. Why the proposed LIV Golf roster was so hard to pin down."
+    },
     {
      "date": "2027-01-01",
      "category": "news",
@@ -341,12 +347,6 @@
      "category": "news",
      "headline": "Bryson DeChambeau reaches bankruptcy settlement with LIV Golf",
      "summary": "Bryson DeChambeau reached a settlement to subordinate his bankruptcy claim against LIV Golf and is \"discharged from any and all service\" to the defunct league."
-    },
-    {
-     "date": "2026-12-29",
-     "category": "news",
-     "headline": "McIlroy: DeChambeau would bring 'eyeballs' to DP World Tour",
-     "summary": ""
     }
    ]
   },
@@ -1031,6 +1031,19 @@
     }
    ]
   },
+  "lucasglover": {
+   "name": "Lucas Glover",
+   "status": "Recent Note",
+   "latest_date": "2027-01-02",
+   "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Lucas Glover Gets a Vote on the PGA Tour and a Fight for Starts",
+     "summary": "Lucas Glover starts a four-year PGA Tour board term after finishing 121st. Here’s how 15 starts could help him get into the 2028 Championship Series."
+    }
+   ]
+  },
   "lukedonald": {
    "name": "Luke Donald",
    "status": "Recent Note",
@@ -1150,8 +1163,14 @@
   "michaelkim": {
    "name": "Michael Kim",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "A PGA Tour pro decided to play a round left-handed. Guess what he shot",
+     "summary": "Michael Kim spent New Year's Day playing left-handed at his home course in Texas, and it was an entertaining ride to see what he scored"
+    },
     {
      "date": "2026-12-30",
      "category": "news",
