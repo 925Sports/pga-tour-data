@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T06:24:14Z",
+ "updated_at": "2027-01-02T07:23:59Z",
  "summary": {
   "golfers_with_news": 81,
   "items": 215,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 158,
+  "recent_items_matched": 159,
   "feed_items_seen": 245
  },
  "players": {
@@ -1658,6 +1658,12 @@
     {
      "date": "2027-01-02",
      "category": "news",
+     "headline": "The biggest sporting comeback of 2027? It’s Tiger Woods",
+     "summary": "The 15-time major champion and greatest golfer of all time looks set to get back on the course at The Masters and delight fans with a tantalising glimpse of a glorious past"
+    },
+    {
+     "date": "2027-01-02",
+     "category": "news",
      "headline": "‘Have a Real Chance’: Tiger Woods Still Believes His 2027 Schedule Can Deliver Another PGA Tour Win, Per Analyst",
      "summary": "Tiger Woods is officially set to compete in 2027. But does the 15-time major champion still have a win left in him? Based on what he showed at last month’s Hero World Challenge in Albany, a victory seems like a distant possibility."
     },
@@ -1738,12 +1744,6 @@
      "category": "news",
      "headline": "Tiger Woods: Biography, timeline and highlights from legendary career",
      "summary": "Tiger Woods turned 50 on Tuesday, Dec. 30, and the life of one of the greatest golfers of all-time is officially over the hill."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "“Can’t See How He Can Overcome Scottie or Rory”: Tiger Woods’ 2027 Comeback Hopes Face Harsh Reality Check From DP World Tour Winner",
-     "summary": "The majors are still the goal. Tiger Woods turns 51 today, 30 years after turning pro, and an eventful 2026 did not slow him down."
     }
    ]
   },
