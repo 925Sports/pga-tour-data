@@ -1,8 +1,8 @@
 {
- "updated_at": "2027-01-02T15:23:50Z",
+ "updated_at": "2027-01-02T18:23:58Z",
  "summary": {
   "golfers_with_news": 82,
-  "items": 216,
+  "items": 218,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
@@ -77,7 +77,7 @@
      "date": "2027-01-02",
      "category": "news",
      "headline": "The most memorable victories of 2026: Rory, Nelly, Anthony Kim and more",
-     "summary": "Here are the most memorable victories of 2026. Among the winners are Rory McIlroy, Nelly Korda and Anthony Kim."
+     "summary": "Here are the most memorable victories of 2026."
     }
    ]
   },
@@ -172,8 +172,14 @@
   "brookskoepka": {
    "name": "Brooks Koepka",
    "status": "Recent Note",
-   "latest_date": "2026-12-30",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Brooks Koepka & Wife Jena Sims Has Personal News Emerge After TGL Win",
+     "summary": "Brooks Koepka and his wife, Jena Sims, are entering 2027 after spending the holiday period together in Turks and Caicos. The couple enjoyed a tropical getaway at an oceanfront villa in Turtle Tail, where they celebrated Sims’s 38th birthday on December 30.Sims shared a few shots from the holiday, including some…"
+    },
     {
      "date": "2026-12-30",
      "category": "news",
@@ -257,12 +263,6 @@
      "category": "news",
      "headline": "Rory McIlroy, Brooks Koepka embrace possibility of PGA Tour bringing Genesis to Florida",
      "summary": "Rory McIlroy, Brooks Koepka want to see Tiger Woods' Genesis Invitational at PGA National, giving Palm Beach County a PGA Tour Championship Series event."
-    },
-    {
-     "date": "2026-12-28",
-     "category": "news",
-     "headline": "Rory McIlroy Makes Surprising Brooks Koepka Admission After TGL Loss",
-     "summary": "Rory McIlroy revealed what he already knew about Brooks Koepka months before the five-time major champion left LIV Golf."
     }
    ]
   },
@@ -952,8 +952,14 @@
   "jordanspieth": {
    "name": "Jordan Spieth",
    "status": "Recent Note",
-   "latest_date": "2026-12-28",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "‘One of the Most Valuable Assets’: Jordan Spieth Earns High Praise From Golf Analyst Despite Winless Drought",
+     "summary": "Since Jordan Spieth last won a professional golf tournament, a lot has taken place. For starters, Donald Trump returned to the White House and Rory McIlroy completed his Career Grand Slam."
+    },
     {
      "date": "2026-12-28",
      "category": "news",
@@ -1297,8 +1303,14 @@
   "philmickelson": {
    "name": "Phil Mickelson",
    "status": "Recent Note",
-   "latest_date": "2026-12-27",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Tiger Woods Eyes Phil Mickelson Feat After PGA Tour Decision",
+     "summary": "Tiger Woods has secured PGA Tour playing status for the 2027 season after using his Top 25 Career Money List exemption. The decision gives the 15-time major champion another chance to compete on the regular Tour while letting him plan his appearances around his physical condition.Woods has not won a tournament…"
+    },
     {
      "date": "2026-12-27",
      "category": "news",
@@ -1393,6 +1405,12 @@
     {
      "date": "2027-01-02",
      "category": "news",
+     "headline": "‘One of the Most Valuable Assets’: Jordan Spieth Earns High Praise From Golf Analyst Despite Winless Drought",
+     "summary": "Since Jordan Spieth last won a professional golf tournament, a lot has taken place. For starters, Donald Trump returned to the White House and Rory McIlroy completed his Career Grand Slam."
+    },
+    {
+     "date": "2027-01-02",
+     "category": "news",
      "headline": "Trey Wingo says whether Rory McIlroy will win at least 10 major championships",
      "summary": "Rory McIlroy has already written his name in the golf history books. McIlroy became only the sixth man in history to complete the career Grand Slam after winning The Masters in 2025."
     },
@@ -1473,12 +1491,6 @@
      "category": "news",
      "headline": "Rory McIlroy Snubbed for Major Honor Despite Masters Repeat",
      "summary": "Rory McIlroy completed the career Grand Slam in 2025, becoming the sixth man to achieve the feat after defeating Justin Rose in a playoff at the Masters. He followed that victory by helping Europe win the Ryder Cup at Bethpage Black and receiving the Sports Personality of the Year award.The Northern Irishman added…"
-    },
-    {
-     "date": "2026-12-31",
-     "category": "news",
-     "headline": "Bryson DeChambeau Sends Rory McIlroy Unexpected Invite Amid Feud",
-     "summary": "Bryson DeChambeau has built a significant following beyond professional golf through his growing YouTube presence. The two-time U.S. Open champion has turned his digital platform into another major part of his career.His channel now has over 3 million subscribers, and the Break 50 series has been a massive driver…"
     }
    ]
   },
@@ -1671,6 +1683,12 @@
     {
      "date": "2027-01-02",
      "category": "news",
+     "headline": "Tiger Woods Eyes Phil Mickelson Feat After PGA Tour Decision",
+     "summary": "Tiger Woods has secured PGA Tour playing status for the 2027 season after using his Top 25 Career Money List exemption. The decision gives the 15-time major champion another chance to compete on the regular Tour while letting him plan his appearances around his physical condition.Woods has not won a tournament…"
+    },
+    {
+     "date": "2027-01-02",
+     "category": "news",
      "headline": "The biggest sporting comeback of 2027? It’s Tiger Woods",
      "summary": "The 15-time major champion and greatest golfer of all time looks set to get back on the course at The Masters and delight fans with a tantalising glimpse of a glorious past"
     },
@@ -1751,12 +1769,6 @@
      "category": "news",
      "headline": "Tiger Woods in 2027: What to expect as the 15-time major champion plans to play more in latest comeback",
      "summary": "Woods has looked better in recent months in completing four full rounds, but with memorable majors ahead, can he put it all together again?"
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "Tiger Woods: Biography, timeline and highlights from legendary career",
-     "summary": "Tiger Woods turned 50 on Tuesday, Dec. 30, and the life of one of the greatest golfers of all-time is officially over the hill."
     }
    ]
   },
