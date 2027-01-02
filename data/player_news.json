@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T19:23:53Z",
+ "updated_at": "2027-01-02T20:24:06Z",
  "summary": {
-  "golfers_with_news": 83,
-  "items": 221,
+  "golfers_with_news": 84,
+  "items": 222,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
-  "recent_items_matched": 162,
+  "recent_items_matched": 161,
   "feed_items_seen": 245
  },
  "players": {
@@ -1124,6 +1124,19 @@
      "category": "wd",
      "headline": "Withdrew from PGA TOUR Q-School presented by Korn Ferry",
      "summary": "Listed as withdrawn (WD) from PGA TOUR Q-School presented by Korn Ferry on the official leaderboard."
+    }
+   ]
+  },
+  "mattevery": {
+   "name": "Matt Every",
+   "status": "Recent Note",
+   "latest_date": "2027-01-02",
+   "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Every USGA championship venue in 2027: Oak Hill, Pinehurst, Chambers Bay return to lineup",
+     "summary": "Check out the host courses for each of the USGA's 16 championship tournaments in 2027."
     }
    ]
   },
