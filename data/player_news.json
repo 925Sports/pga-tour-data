@@ -1,8 +1,8 @@
 {
- "updated_at": "2027-01-02T05:14:40Z",
+ "updated_at": "2027-01-02T06:24:14Z",
  "summary": {
-  "golfers_with_news": 79,
-  "items": 213,
+  "golfers_with_news": 81,
+  "items": 215,
   "wd_alerts": 13,
   "injury_watch": 1,
   "active_alerts": 14,
@@ -1044,6 +1044,19 @@
     }
    ]
   },
+  "ludvigaberg": {
+   "name": "Ludvig Aberg",
+   "status": "Recent Note",
+   "latest_date": "2027-01-02",
+   "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Rickie Fowler Gets the Same 184 Yards That Nearly Gave Wie West an Ace",
+     "summary": "Rickie Fowler and Ludvig Aberg get the 184-yard shot Michelle Wie West nearly aced in WTGL. When to watch and how Sorenstam’s SOS works."
+    }
+   ]
+  },
   "lukedonald": {
    "name": "Luke Donald",
    "status": "Recent Note",
@@ -1330,6 +1343,19 @@
      "category": "news",
      "headline": "Rasmus Neergaard-Petersen shares lead at Sea Island; Horschel loses full cards",
      "summary": "Rasmus Neergaard-Petersen, Marco Penge and Michael Thorbjornsen share the lead at the RSM Classic."
+    }
+   ]
+  },
+  "rickiefowler": {
+   "name": "Rickie Fowler",
+   "status": "Recent Note",
+   "latest_date": "2027-01-02",
+   "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "Rickie Fowler Gets the Same 184 Yards That Nearly Gave Wie West an Ace",
+     "summary": "Rickie Fowler and Ludvig Aberg get the 184-yard shot Michelle Wie West nearly aced in WTGL. When to watch and how Sorenstam’s SOS works."
     }
    ]
   },
