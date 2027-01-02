@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T00:23:40Z",
+ "updated_at": "2027-01-02T01:25:12Z",
  "summary": {
   "golfers_with_news": 78,
   "items": 211,
@@ -1608,8 +1608,14 @@
   "tigerwoods": {
    "name": "Tiger Woods",
    "status": "Injury Watch",
-   "latest_date": "2027-01-01",
+   "latest_date": "2027-01-02",
    "items": [
+    {
+     "date": "2027-01-02",
+     "category": "news",
+     "headline": "‘Have a Real Chance’: Tiger Woods Still Believes His 2027 Schedule Can Deliver Another PGA Tour Win, Per Analyst",
+     "summary": "Tiger Woods is officially set to compete in 2027. But does the 15-time major champion still have a win left in him? Based on what he showed at last month’s Hero World Challenge in Albany, a victory seems like a distant possibility."
+    },
     {
      "date": "2027-01-01",
      "category": "news",
@@ -1693,12 +1699,6 @@
      "category": "news",
      "headline": "“Can’t See How He Can Overcome Scottie or Rory”: Tiger Woods’ 2027 Comeback Hopes Face Harsh Reality Check From DP World Tour Winner",
      "summary": "The majors are still the goal. Tiger Woods turns 51 today, 30 years after turning pro, and an eventful 2026 did not slow him down."
-    },
-    {
-     "date": "2026-12-30",
-     "category": "news",
-     "headline": "DeChambeau Targets Woods And McIlroy For Break 50 YouTube Series",
-     "summary": "Bryson DeChambeau names Tiger Woods and Rory McIlroy as dream guests for his Break 50 series, despite past tensions and LIV Golf fallout."
     }
    ]
   },
